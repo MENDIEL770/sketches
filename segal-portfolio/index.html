@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שניאור זלמן סגל · מעמד ספרים</title>
+<style>
+@font-face{font-family:Ploni;src:url(fonts/Ploni-Regular.otf) format("opentype");font-weight:400;font-display:swap}
+@font-face{font-family:Ploni;src:url(fonts/Ploni-Medium.otf) format("opentype");font-weight:500;font-display:swap}
+@font-face{font-family:Ploni;src:url(fonts/Ploni-DemiBold.otf) format("opentype");font-weight:600;font-display:swap}
+@font-face{font-family:Ploni;src:url(fonts/Ploni-Bold.otf) format("opentype");font-weight:700;font-display:swap}
+@font-face{font-family:Ploni;src:url(fonts/Ploni-UltraBold.otf) format("opentype");font-weight:800;font-display:swap}
+@font-face{font-family:Ploni;src:url(fonts/Ploni-Black.otf) format("opentype");font-weight:900;font-display:swap}
+
+:root{
+  --bg:#f4f1ea; --ink:#16140f; --ac:#b3261e;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --pad:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-snap-type:y proximity}
+.hero,.work,.contact{scroll-snap-align:start;scroll-snap-stop:always}
+body{
+  font-family:Ploni,system-ui,sans-serif;font-weight:400;
+  background:var(--bg);color:var(--ink);
+  transition:background-color .9s var(--ease),color .9s var(--ease);
+  line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased;
+}
+button,a,input{font-family:inherit}
+a{color:inherit}
+img{display:block;max-width:100%}
+::selection{background:var(--ac);color:var(--bg)}
+
+/* ---------- nav ---------- */
+.nav{
+  position:fixed;inset-block-start:14px;inset-inline:0;margin-inline:auto;z-index:50;
+  width:min(760px,calc(100% - 28px));
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:9px 10px 9px 20px;border-radius:999px;
+  background:color-mix(in srgb,var(--bg) 62%,transparent);
+  -webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);
+  border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);
+  box-shadow:0 10px 40px -18px rgba(0,0,0,.35);
+  transition:background-color .9s var(--ease),border-color .9s var(--ease);
+}
+.nav .who{font-weight:800;font-size:1.02rem;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;padding-inline-start:6px}
+.nav .links{display:flex;align-items:center;gap:2px}
+.nav .links a{
+  text-decoration:none;font-weight:600;font-size:.95rem;padding:7px 13px;border-radius:999px;
+  transition:background-color .2s ease,transform .1s ease-out;
+}
+.nav .links a:hover{background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.nav .links a:active{transform:scale(.96)}
+.nav .links a.cta{background:var(--ink);color:var(--bg);transition:background-color .9s var(--ease),color .9s var(--ease),transform .1s ease-out}
+@media (max-width:520px){.nav .links a.hide-s{display:none}}
+
+/* ---------- folio (page number) ---------- */
+.folio{
+  position:fixed;z-index:40;inset-block-end:20px;inset-inline-end:20px;
+  display:flex;align-items:baseline;gap:10px;font-weight:600;font-size:.9rem;
+  padding:8px 18px;border-radius:999px;background:color-mix(in srgb,var(--bg) 70%,transparent);
+  -webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);
+  border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);
+  opacity:0;transform:translateY(8px);transition:opacity .4s ease,transform .5s var(--ease);
+  pointer-events:none;font-variant-numeric:tabular-nums;
+}
+.folio.on{opacity:1;transform:none}
+.folio{transition:opacity .4s ease,transform .5s var(--ease),background-color .9s var(--ease)}
+.folio b{font-weight:900;font-size:1.5rem;letter-spacing:-.02em}
+.folio i{font-style:normal;opacity:.55}
+.folio .bar{width:72px;height:2px;background:color-mix(in srgb,var(--ink) 18%,transparent);align-self:center;position:relative;border-radius:2px;overflow:hidden}
+.folio .bar s{position:absolute;inset:0;background:var(--ac);transform-origin:right center;transform:scaleX(0);transition:transform .5s var(--ease),background-color .9s var(--ease)}
+@media (max-width:860px){.folio{display:none}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:120px var(--pad) 0;overflow:hidden}
+.guides{position:absolute;inset:0;pointer-events:none}
+.guides i{position:absolute;background:color-mix(in srgb,var(--ac) 55%,transparent)}
+.guides .v{inset-block:0;width:1px;transform:scaleY(0);transform-origin:top;animation:gv 1.4s var(--ease) .15s forwards}
+.guides .h{inset-inline:0;height:1px;transform:scaleX(0);transform-origin:right;animation:gh 1.4s var(--ease) .3s forwards}
+.guides .v1{inset-inline-start:var(--pad)} .guides .v2{inset-inline-end:var(--pad)}
+.guides .h1{inset-block-start:96px}
+.guides .c{background:color-mix(in srgb,#19a7c9 50%,transparent)}
+.guides .v3{inset-inline-start:50%}
+@keyframes gv{to{transform:scaleY(1)}} @keyframes gh{to{transform:scaleX(1)}}
+.hero .meta{display:flex;justify-content:space-between;gap:20px;font-weight:600;font-size:.95rem;opacity:.75;margin-block-end:clamp(16px,3vh,32px);position:relative}
+.hero h1{
+  position:relative;font-weight:900;line-height:.86;letter-spacing:-.045em;
+  font-size:clamp(3rem,13.2vw,13.5rem);
+}
+.hero h1 .ln{display:block;overflow:hidden;padding:.06em .05em .12em;margin:-.06em -.05em -.12em}
+.hero h1 .ln span{display:block;transform:translateY(110%);animation:up 1.1s var(--ease) forwards}
+.hero h1 .ln:nth-child(2) span{animation-delay:.12s;white-space:nowrap}
+.hero h1 em{font-style:normal;color:var(--ac)}
+@keyframes up{to{transform:none}}
+.hero .sub{
+  position:relative;display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px;
+  margin-block:clamp(20px,4vh,44px) clamp(28px,5vh,56px);
+}
+.hero .sub p{font-size:clamp(1.15rem,2.1vw,1.7rem);font-weight:500;line-height:1.35;max-width:26em;letter-spacing:-.01em;opacity:0;animation:fade 1s ease .5s forwards}
+.hero .stats{display:flex;flex-wrap:wrap;gap:clamp(18px,3vw,44px);opacity:0;animation:fade 1s ease .7s forwards}
+.hero .stats div{display:flex;flex-direction:column;line-height:1.1}
+.hero .stats b{font-weight:900;font-size:clamp(2rem,4.4vw,3.6rem);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.hero .stats span{font-weight:600;font-size:.92rem;opacity:.7}
+@keyframes fade{to{opacity:1}}
+@media (max-width:760px){.hero .sub{grid-template-columns:1fr}}
+
+.strip{position:relative;margin-inline:calc(var(--pad)*-1);padding-block:8px 0;display:grid;gap:14px}
+.strip .row{display:flex;gap:14px;width:max-content;will-change:transform}
+.strip .row img{height:clamp(120px,22vh,230px);width:auto;border-radius:12px;box-shadow:0 18px 40px -22px rgba(0,0,0,.45)}
+
+/* ---------- toc ---------- */
+.toc{padding:clamp(80px,14vh,160px) var(--pad) clamp(40px,8vh,90px);max-width:1180px;margin-inline:auto}
+.toc h2{font-weight:900;font-size:clamp(2.2rem,6vw,4.6rem);letter-spacing:-.035em;line-height:1;margin-block-end:.15em}
+.toc .note{font-weight:500;font-size:1.15rem;opacity:.7;max-width:34em;margin-block-end:clamp(28px,5vh,56px)}
+.toc h3{font-weight:700;font-size:.95rem;letter-spacing:.02em;opacity:.6;margin-block:28px 6px}
+.toc ol{list-style:none}
+.toc li a{
+  display:flex;align-items:baseline;gap:14px;text-decoration:none;
+  padding-block:13px;border-block-end:1px solid color-mix(in srgb,var(--ink) 14%,transparent);
+  transition:padding .5s var(--ease),color .3s ease;
+}
+.toc li a .t{font-weight:700;font-size:clamp(1.15rem,2.3vw,1.75rem);letter-spacing:-.02em;line-height:1.2}
+.toc li a .k{font-weight:500;opacity:.6;font-size:.95rem;white-space:nowrap}
+.toc li a .dots{flex:1;border-block-end:2px dotted color-mix(in srgb,var(--ink) 30%,transparent);transform:translateY(-.28em);min-width:24px}
+.toc li a .p{font-weight:900;font-size:clamp(1.15rem,2.3vw,1.75rem);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.toc li a:hover{padding-inline-start:16px;color:var(--ac)}
+.toc li a:active{opacity:.7}
+@media (max-width:640px){.toc li a .k{display:none}}
+
+/* ---------- gate (chapter divider) ---------- */
+.gate{padding:clamp(70px,14vh,170px) var(--pad) clamp(10px,3vh,40px);display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.gate .box{border:3px solid currentColor;padding:clamp(14px,2.4vw,30px) clamp(22px,4vw,56px);font-weight:900;font-size:clamp(2.6rem,9vw,8rem);line-height:.92;letter-spacing:-.04em}
+.gate p{font-weight:600;font-size:1.1rem;opacity:.7;max-width:20em}
+
+/* ---------- work ---------- */
+.work{
+  position:relative;min-height:100vh;padding:clamp(70px,12vh,150px) var(--pad);
+  display:grid;grid-template-columns:minmax(300px,5fr) 7fr;gap:clamp(28px,5vw,90px);align-items:start;
+  max-width:1560px;margin-inline:auto;
+}
+.work .info{position:sticky;inset-block-start:clamp(84px,13vh,130px)}
+.work .num{
+  font-weight:900;font-size:clamp(4.5rem,9vw,8.5rem);line-height:.8;letter-spacing:-.05em;
+  color:transparent;-webkit-text-stroke:1.5px var(--ac);font-variant-numeric:tabular-nums;
+  margin-block-end:18px;margin-inline-start:-.03em;
+}
+.work .kind{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.9rem;padding:5px 13px;border-radius:999px;background:var(--ac);color:var(--bg);margin-block-end:14px}
+.work h2{font-weight:900;font-size:clamp(2rem,3.9vw,3.5rem);line-height:1.02;letter-spacing:-.035em;text-wrap:balance}
+.work .pub{font-weight:600;font-size:1.05rem;opacity:.7;margin-block:10px 20px}
+.work .lede{font-weight:500;font-size:clamp(1.08rem,1.35vw,1.26rem);line-height:1.55;max-width:31em}
+.work dl{margin-block-start:26px;border-block-start:1px solid color-mix(in srgb,var(--ink) 18%,transparent);max-width:34em}
+.work dl div{display:grid;grid-template-columns:6.2em 1fr;gap:14px;padding-block:13px;border-block-end:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
+.work dt{font-weight:800;font-size:.95rem;color:var(--ac)}
+.work dd{font-size:1rem;line-height:1.5}
+.work .pal{display:flex;gap:0;margin-block-start:22px}
+.work .pal i{width:34px;height:34px;border-radius:50%;margin-inline-end:-8px;border:2px solid var(--bg);box-shadow:0 2px 8px -3px rgba(0,0,0,.4);transition:transform .5s var(--ease),border-color .9s var(--ease)}
+.work .pal:hover i{transform:translateX(calc(var(--i)*-10px))}
+
+.work .media{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(12px,1.6vw,22px)}
+.shot{
+  grid-column:span 6;position:relative;border:0;padding:0;background:none;cursor:zoom-in;display:block;width:100%;
+  border-radius:clamp(12px,1.4vw,20px);overflow:hidden;
+  box-shadow:0 30px 70px -38px rgba(0,0,0,.55),0 2px 6px -2px rgba(0,0,0,.15);
+  opacity:0;transform:translateY(56px) scale(.955);
+  transition:opacity .9s ease,transform 1.1s var(--ease);
+}
+.shot.in{opacity:1;transform:none}
+.shot:active{transform:scale(.985);transition-duration:.12s}
+.shot img{width:100%;height:auto;transform:scale(1.035);will-change:transform}
+.shot.half{grid-column:span 3}
+.shot.tall{grid-column:span 3}
+.shot:focus-visible{outline:3px solid var(--ac);outline-offset:4px}
+
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform 1s var(--ease);transition-delay:calc(var(--d,0)*70ms)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:860px){
+  .work{grid-template-columns:1fr;padding-block:64px}
+  .work .info{position:static}
+  .shot.half,.shot.tall{grid-column:span 6}
+}
+
+/* ---------- contact ---------- */
+.contact{padding:clamp(90px,18vh,220px) var(--pad) clamp(60px,10vh,120px);text-align:center}
+.contact h2{font-weight:900;font-size:clamp(3rem,11vw,10rem);line-height:.9;letter-spacing:-.045em;text-wrap:balance}
+.contact h2 em{font-style:normal;color:var(--ac)}
+.caret{display:inline-block;width:.035em;height:.7em;background:var(--ac);margin-inline:.04em .02em;vertical-align:-.04em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.contact p{font-weight:500;font-size:clamp(1.1rem,1.8vw,1.4rem);opacity:.75;max-width:28em;margin:22px auto 34px}
+.wa{
+  display:inline-flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;font-size:1.2rem;
+  padding:16px 30px;border-radius:999px;background:var(--ink);color:var(--bg);
+  transition:transform .12s ease-out,background-color .9s var(--ease),color .9s var(--ease);
+}
+.wa:hover{transform:scale(1.03)} .wa:active{transform:scale(.97)}
+.contact .tel{display:block;margin-block-start:16px;font-weight:700;font-size:1.15rem;direction:ltr;font-variant-numeric:tabular-nums;opacity:.8}
+footer{padding:26px var(--pad) 34px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.88rem;font-weight:500;opacity:.6;border-block-start:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
+
+/* ---------- lightbox ---------- */
+.lb{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:4vmin;
+  background:rgba(10,10,10,0);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0);
+  visibility:hidden;cursor:zoom-out;transition:background-color .35s ease,backdrop-filter .35s ease,-webkit-backdrop-filter .35s ease,visibility 0s .35s}
+.lb.on{visibility:visible;background:rgba(10,10,10,.72);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);transition-delay:0s}
+.lb img{max-width:100%;max-height:92vh;border-radius:14px;box-shadow:0 40px 120px -30px #000;transform:scale(.92);opacity:0;transition:transform .5s var(--ease),opacity .3s ease}
+.lb.on img{transform:none;opacity:1}
+.lb button{position:absolute;inset-block-start:18px;inset-inline-start:18px;width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;
+  background:rgba(255,255,255,.16);color:#fff;font-size:1.5rem;line-height:1;font-weight:500;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.lb button:active{transform:scale(.94)}
+
+@media (prefers-reduced-motion:reduce){
+  .caret{display:none}
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important}
+  .shot,.rv{transform:none!important;transition:opacity .3s ease!important}
+  .shot img{transform:none!important}
+  .strip .row{transform:none!important}
+  .hero h1 .ln span{transform:none}
+}
+@media (prefers-reduced-transparency:reduce){
+  .nav{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
+  .lb.on{background:rgba(10,10,10,.94);-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="ניווט ראשי">
+  <a class="who" href="#top">שניאור זלמן סגל</a>
+  <div class="links">
+    <a class="hide-s" href="#w02">ספרים</a>
+    <a class="hide-s" href="#w01">מגזינים</a>
+    <a class="hide-s" href="#w16">עיתונים</a>
+    <a class="cta" href="#contact">דברו איתי</a>
+  </div>
+</nav>
+
+<div class="folio" id="folio" aria-hidden="true"><b id="fn">01</b><i id="ftot"></i><span class="bar"><s id="fb"></s></span><span id="ft"></span></div>
+
+<header class="hero" id="top">
+  <div class="guides" aria-hidden="true"><i class="v v1"></i><i class="v v2"></i><i class="v v3 c"></i><i class="h h1 c"></i></div>
+  <div class="meta"><span>תיק עבודות · עימוד ועיצוב ספרים</span><span>ספרים · קבצים · מגזינים</span></div>
+  <h1 aria-label="יש לכם ספר בדרך?"><span class="ln" aria-hidden="true"><span>יש לכם</span></span><span class="ln" aria-hidden="true"><span><em class="tw">ספר</em><i class="caret"></i> בדרך?</span></span></h1>
+  <div class="sub">
+    <p>שניאור זלמן סגל. עימוד ועיצוב של ספרים, קבצי לימוד ומגזינים, מהשער ועד מספר העמוד האחרון.</p>
+    <div class="stats">
+      <div><b>17</b><span>עבודות</span></div>
+      <div><b>10</b><span>ספרים וקבצים</span></div>
+      <div><b>5</b><span>מגזינים</span></div>
+      <div><b>2</b><span>עיתונים</span></div>
+    </div>
+  </div>
+  <div class="strip" aria-hidden="true"><div class="row" id="r1"></div><div class="row" id="r2"></div></div>
+</header>
+
+
+
+<main id="main"></main>
+
+<section class="contact" id="contact">
+  <h2 class="rv" aria-label="יש לכם ספר בדרך?"><span aria-hidden="true">יש לכם <em class="tw">ספר</em><i class="caret"></i> בדרך?</span></h2>
+  <p class="rv">ספר, קובץ, תשורה או מגזין. שלחו את החומר ונדבר על שער, על גריד ועל אותיות.</p>
+  <a class="wa rv" href="https://api.whatsapp.com/send?phone=972526923501" rel="noopener">שלחו הודעה בוואטסאפ</a>
+  <span class="tel rv">052-692-3501</span>
+</section>
+<footer><span>© שניאור זלמן סגל · כל העבודות מוצגות באדיבות הלקוחות</span><span>האתר פותח ועוצב ע״י מענדי אלהרר · פיתוח ובניית מערכות ואתרים</span></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="תצוגה מוגדלת"><button type="button" aria-label="סגירה">×</button><img alt=""></div>
+
+<script>
+const DATA = {"works": [{"id": "p12", "n": 4, "kind": "מגזין", "title": "הדור השביעי · 70 שנה לנשיאות", "pub": "גיליון מיוחד · ינואר 2021", "lede": "גיליון חגיגי לציון 70 שנה להנהגתו של הרבי מליובאוויטש, והוא נראה כמו מגזין חדשות. שער כחול עם דיוקן אחד, כתבות בגריד נקי של שלושה טורים, ובאמצע כפולת ציר זמן: ״70 שנה, ציוני דרך״ מ־1902 ועד היום.", "style": "עיתונאי ועכשווי. הרבה לבן, אדום אחד כצבע מבטא, ותמונות עגולות על קו הזמן.", "typo": "סנס מודרני בכל המשקלים: כותרת שחורה וכבדה, משנה קלה, וגוף צפוף וקריא עם כותרות ביניים מודגשות.", "aud": "קוראים מכל הגוונים. גם מי שרק מדפדף יוצא עם משהו.", "pal": ["#3f6f95", "#d5202a", "#ffffff", "#12283a"], "bg": "#dfe7ee", "ink": "#12283a", "ac": "#c81d27", "feat": true, "num": 1, "sec": "mags", "imgs": [{"s": "p12_1", "w": 1600, "h": 1067}, {"s": "p12_4", "w": 1600, "h": 1188}, {"s": "p12_2", "w": 1600, "h": 1067}, {"s": "p12_3", "w": 1600, "h": 1068}]}, {"id": "p09", "n": 4, "kind": "ספר · שני כרכים", "title": "רעיון שבועי מתורתו של משיח", "pub": "הוצאת ״שיחת הגאולה״", "lede": "סט של שני כרכים בנרתיק: 740 עמודים ו־265 פרקים קצרים, רעיון אחד לכל שבוע בשנה. נורה מאוירת בקו יד מדליקה את השער, ומסביבה ענן של שמות פרשות השבוע. אותה נורה חוזרת בפנים כסימן מים בעמודי הציטוט.", "style": "לבן ובורדו, חצי־חצי. איור קו אחד שמחזיק את כל הזהות, מהנרתיק ועד עמוד הפתיחה של כל פרשה.", "typo": "כותרות בסנס מודרני ושקט, גוף טקסט בסריף קלאסי עם שוליים נדיבים. שערי פרשה נקיים עם תוכן עניינים קטן משלהם.", "aud": "קוראים שמחפשים רעיון קצר לשולחן השבת: משפחות, מורים ומרצים.", "pal": ["#8c1d3a", "#f3e4e6", "#ffffff", "#2b2b2b"], "bg": "#f3e4e6", "ink": "#3a0f1c", "ac": "#8c1d3a", "num": 2, "sec": "books", "imgs": [{"s": "p09_1", "w": 1600, "h": 1131}, {"s": "p09_4", "w": 1600, "h": 1237}, {"s": "p09_2", "w": 1600, "h": 894}, {"s": "p09_3", "w": 1600, "h": 894}]}, {"id": "p07", "n": 1, "kind": "ספר", "title": "דבר מלכות לעם", "pub": "כרך ראשון · בראשית", "lede": "ספר עיון שמנגיש טקסטים חסידיים לקורא הכללי, עם כותרת המשנה ״הדרך שלך לגאולה״. בגלל זה השער מוותר על כל קישוט: צבע אחד, כותרת אחת, מסגרת דקה אחת.", "style": "מינימליזם בטורקיז. משטח צבע מלא, בלי תמונה ובלי עיטור. נראה כמו ספר עיון עכשווי בכל חנות ספרים.", "typo": "כותרת בסנס שחור וכבד בלבן על הצבע, ותת־כותרת באות דקה בתוך מסגרת קו. היררכיה של שלושה גדלים בלבד.", "aud": "קהל רחב, גם מי שפוגש את התוכן הזה בפעם הראשונה.", "pal": ["#2aa79b", "#d9f1ee", "#ffffff", "#0d3b38"], "bg": "#d9f1ee", "ink": "#0d3b38", "ac": "#178a80", "num": 3, "sec": "books", "imgs": [{"s": "p07_1", "w": 1600, "h": 1600}]}, {"id": "p06", "n": 5, "kind": "סדרת קבצים", "title": "קבצי לימוד לחגי תשרי", "pub": "סדרות ״כי בא מועד״ ו״קובץ לימוד״", "lede": "חודש חגים שלם בחוברות: ימי הסליחות, עשרת ימי תשובה, סוכות, והיציאה מהחגים. כל תקופה מקבלת צבע משלה, וחזית בית המדרש המרכזי של חב״ד בניו יורק מציצה מאחורי כולן כסימן מים. בפנים, עמודי שער מחלקים את החומר לתחומים: הלכה, תלמוד, חסידות וגאולה.", "style": "סדרה שמזהים ממרחק. מסגרת שיש בהירה, משטח צבע עמוק, כיתוב זהב. המבנה קבוע והצבע מתחלף.", "typo": "אות קליגרפית בזהב לשם הסדרה, ובעמודי הפנים עימוד קלאסי של ספרי עיון תורניים: כותרת רצה בפס אפור, והפניות למקורות באות קטנה.", "aud": "תלמידי ישיבות ואורחים שמגיעים ללמוד בחודש החגים.", "pal": ["#5a1830", "#7a1620", "#1f4a36", "#1b2a4a", "#c9a24a"], "bg": "#ece6d3", "ink": "#2a2412", "ac": "#96731f", "num": 4, "sec": "books", "imgs": [{"s": "p06_1", "w": 1600, "h": 1067}, {"s": "p06_2", "w": 1600, "h": 1200}, {"s": "p06_3", "w": 1600, "h": 785}, {"s": "p06_4", "w": 1600, "h": 1600}, {"s": "p06_5", "w": 1600, "h": 1120}]}, {"id": "p05", "n": 2, "kind": "סדרת קבצים", "title": "קבצי לימוד לחגי תשרי · סדרת הבנות", "pub": "ארגון ״אחות התמימים״ · תשפ״ה", "lede": "אותו חודש, קהל אחר, שפה אחרת לגמרי. צילום בדו־גוון, כותרת ענקית בשני צבעים, ושמות שנשמעים כמו כותרות של מגזין: ״לארוז את החבילות״, ״ואני אבטח בך״, ״מצווה של שמחה״, ״קול קורא!״.", "style": "צעיר ונועז. ירוק, אדום, סגול וטורקיז. כל קובץ טבול כולו בצבע אחד.", "typo": "סנס דחוס וכבד בשתי שורות, שורה אחת בצבע ושורה בלבן. הכותרת היא העיצוב.", "aud": "תלמידות תיכון וסמינר בתקופת החגים.", "pal": ["#2e7d3a", "#a8232a", "#8b2c7a", "#1f6f6a", "#27477a"], "bg": "#ead9e6", "ink": "#2e1230", "ac": "#8b2c7a", "num": 5, "sec": "books", "imgs": [{"s": "p05_1", "w": 1600, "h": 1200}, {"s": "p05_2", "w": 1600, "h": 1067}]}, {"id": "p03", "n": 5, "kind": "מדריך למשפחה", "title": "חוברות מידע · קהילת חב״ד צפת", "pub": "ועד הקהילה, צפת", "lede": "שני מדריכים מעשיים למשפחה הצעירה: האחד מלווה לידה, ברית ופדיון הבן, והשני את טקס התספורת הראשונה בגיל שלוש. פורמט צר וגבוה שנכנס לכיס, עם תוכן עניינים שמוצאים בו תשובה בתוך שניות. העבודה כללה גם את מודעות ההשקה, ״יצא לאור!״.", "style": "שימושי ומכובד. כריכה במרקם עור, כותרת לבנה במסגרת, ופס צבע תחתון שמסמן כל פרק.", "typo": "סנס נקי לכותרות, סריף קריא לגוף, ותיבות מודגשות לציטוטים ולהערות. הניווט קודם לקישוט.", "aud": "הורים צעירים, ברגעים שבהם צריך לדעת מהר מה עושים.", "pal": ["#1d2a6b", "#5a1a2c", "#d6a85a", "#e6e9f2"], "bg": "#e3e8f4", "ink": "#141c3d", "ac": "#26347f", "num": 6, "sec": "books", "imgs": [{"s": "p03_1", "w": 1600, "h": 1067}, {"s": "p03_2", "w": 1600, "h": 900}, {"s": "p03_4", "w": 1600, "h": 900}, {"s": "p03_3", "w": 1600, "h": 2263}, {"s": "p03_5", "w": 1600, "h": 2263}]}, {"id": "p01", "n": 1, "kind": "סדרת ספרי מזכרת", "title": "תשורות לחתונות", "pub": "שלוש חתונות · שלושה צבעים", "lede": "״תשורה״ היא ספרון מזכרת שהמשפחה מחלקת לאורחים בחתונה. כאן היא נהפכה לסדרה: אותה תבנית בדיוק לכל משפחה, כשכל זוג בוחר את הצבע שלו. על אחד השערים משולבת שורה בכתב יד מקורי.", "style": "חגיגי וקלאסי. כחול, בורדו וירוק עמוקים, מסגרת דקה עם פינות מעוטרות, והכול בזהב.", "typo": "המילה ״תשורה״ באות מרובעת כבדה בין שני עיטורים, ושמות החתן והכלה באות קטנה ומדויקת.", "aud": "אורחי החתונה ובני המשפחה. ספר שנשאר על המדף שנים אחרי.", "pal": ["#27485a", "#6e2a33", "#1f5a43", "#d0ad62"], "bg": "#14262b", "ink": "#f1e7cf", "ac": "#d0ad62", "num": 7, "sec": "books", "imgs": [{"s": "p01_1", "w": 1600, "h": 1182}]}, {"id": "p04", "n": 1, "kind": "קובץ לימוד", "title": "קובץ לימוד לחופשת הישיבות", "pub": "חסידות · הגדה של פסח · הלכה · גאולה", "lede": "קובץ שמלווה את התלמיד כשהישיבה יוצאת לחופשה. השער בנוי כמו כרזה: תמונה אחת גדולה, שוליים קרועים בזהב בצד, וכותרת קליגרפית שיושבת על התמונה.", "style": "דרמטי וחם. כחול־פלדה כהה מול זהב, תמונה שממלאת את כל השער.", "typo": "אות מסוגננת בהשראת כתב ספר התורה, בזהב, ושורת נושאים דקה מתחתיה. השער מושך את העין, והפנים בנוי ללימוד.", "aud": "תלמידי ישיבות בחופשת האביב והקיץ.", "pal": ["#1d3340", "#3b5a68", "#d9b25a", "#efe6cf"], "bg": "#1d3340", "ink": "#efe6cf", "ac": "#d9b25a", "num": 8, "sec": "books", "imgs": [{"s": "p04_1", "w": 1600, "h": 1067}]}, {"id": "p02", "n": 1, "kind": "אסופת מקורות", "title": "לקט שיחות ואגרות · את״ה", "pub": "איגוד תלמידי הישיבות", "lede": "שער של צבע אחד על לבן. כשהתוכן הוא אסופה של נאומים ומכתבים, השער צריך רק להגיד את השם בבירור ולפנות את הדרך. שלוש אותיות ענקיות עושות את העבודה.", "style": "קלאסי ומאופק. בורדו על לבן, מסגרת קו דקה ועיטורי פינה.", "typo": "אות כותרת מרובעת ורחבה לשם הלקט, ומעליה ומתחתיה שורות באות ספר מסורתית.", "aud": "תלמידי ישיבות וחברי האיגוד.", "pal": ["#9b2f2f", "#ffffff", "#f1e3e2"], "bg": "#f1e3e2", "ink": "#4a1717", "ac": "#9b2f2f", "num": 9, "sec": "books", "imgs": [{"s": "p02_1", "w": 1600, "h": 1067}]}, {"id": "p08", "n": 1, "kind": "כתב עת תורני", "title": "קובץ הערות · ישיבת הקריות", "pub": "ישיבת חב״ד בקריות", "lede": "כתב עת שבו תלמידים ורבנים מפרסמים חידושים ועיונים משלהם. זה ז׳אנר עם חוקים ברורים, והשער הזה מכבד אותם: שם הקובץ, שם הישיבה, מספר הגיליון ותאריך, לפי הסדר המקובל. החידוש נמצא בפינות, במסגרת בסגנון ארט־דקו ובסגול אחד שקט.", "style": "מסורתי עם ליטוש. צבע יחיד, פינות גאומטריות, הרבה אוויר לבן.", "typo": "אות ״וילנא״, האות הקלאסית של ספרי הקודש, לכותרות ולגוף. מספר הגיליון יושב בתיבה מעוגלת באמצע.", "aud": "תלמידי ישיבה, רבנים וחוקרים שכותבים וקוראים מאמרי עיון.", "pal": ["#7a5a86", "#ffffff", "#e9e3ec"], "bg": "#e9e3ec", "ink": "#33243c", "ac": "#7a5a86", "num": 10, "sec": "books", "imgs": [{"s": "p08_1", "w": 1600, "h": 1067}]}, {"id": "p10", "n": 8, "kind": "חוברת ילדים", "title": "חוברת צביעה · חנוכה שמח", "pub": "חוויות, הפעלות ויצירות לימי החנוכה", "lede": "כאן העימוד הוא משחק. כל כפולה מקבלת צבע משלה, הציורים יושבים בכרטיסים לבנים עם פינות עגולות, ובין דפי הצביעה מחכים תפזורת, תשבץ, מבוך ו״מה קשור״.", "style": "צבעוני ועליז, אבל מסודר. לכל כפולה שני צבעים בלבד, ושפה אחת לכל העמודים.", "typo": "אותיות עגולות ומנוקדות לילדים, כותרות קצרות והוראה של שורה אחת מתחת לכל ציור.", "aud": "ילדי גן ובית ספר, וההורים שיושבים לידם.", "pal": ["#17a3a0", "#f2c230", "#e2452f", "#6aa84f", "#4b3a6b"], "bg": "#fff3c9", "ink": "#153e45", "ac": "#d63d28", "num": 11, "sec": "books", "imgs": [{"s": "p10_1", "w": 1600, "h": 1067}, {"s": "p10_3", "w": 1600, "h": 1067}, {"s": "p10_4", "w": 1600, "h": 1067}, {"s": "p10_5", "w": 1600, "h": 1067}, {"s": "p10_6", "w": 1600, "h": 1067}, {"s": "p10_7", "w": 1600, "h": 1067}, {"s": "p10_8", "w": 1600, "h": 1067}, {"s": "p10_2", "w": 1600, "h": 1067}]}, {"id": "p13", "n": 5, "kind": "מגזין חודשי", "title": "ובאותו הזמן", "pub": "מגזין חודשי", "lede": "שחור וצהוב. מגזין שעוסק ברעיון הגאולה בגובה העיניים, ולכן הוא נראה כמו מגזין אקטואליה: שערים עם תמונה אחת חזקה, כותרות שמסומנות במרקר, וכפולות פתיחה על תמונת לילה.", "style": "חד וקונטרסטי בשער, חם ושקט בפנים. מדורי העיון עוברים לנייר בגוון שמנת עם מסגרות מעוטרות.", "typo": "לוגו בשני משקלים, דק לצד שחור. כותרות בסנס גבוה ודחוס, ובמדורי העיון חוזרים לאות ספר מסורתית.", "aud": "קוראים צעירים ומשפחות. מי שרוצה תוכן יהודי־רעיוני בשפה של היום.", "pal": ["#121212", "#f6c915", "#f4f0e4", "#b9a77a"], "bg": "#121212", "ink": "#f4f0e4", "ac": "#f6c915", "num": 12, "sec": "mags", "imgs": [{"s": "p13_4", "w": 1600, "h": 1067}, {"s": "p13_1", "w": 1600, "h": 1067}, {"s": "p13_2", "w": 1600, "h": 1067}, {"s": "p13_3", "w": 1600, "h": 1188}, {"s": "p13_5", "w": 1600, "h": 1067}]}, {"id": "p11", "n": 7, "kind": "מגזינים", "title": "מגזינים תקופתיים", "pub": "״הדור השביעי״ · ״חג הגאולה״", "lede": "גיליונות מיוחדים שיוצאים לקראת מועדים בלוח השנה החסידי. כל כתבה מקבלת עולם צבע משלה, מתכלת של שמיים ועד שחור של לילה בעיר, והשלד נשאר זהה: טורים צרים, אות פתיחה גדולה, כותרת שתופסת חצי עמוד.", "style": "עשיר וצבעוני, מגזין במלוא מובן המילה. תמונות ארכיון, רקעים מלאים ומסגרות צבע.", "typo": "אות כותרת מסורתית וכבדה בגדלים ענקיים, מול גוף טקסט בטורים צפופים עם כותרות ביניים באדום.", "aud": "משפחות וקוראים קבועים, לקראת החגים והמועדים.", "pal": ["#b3261e", "#8fd0d6", "#1c1c1c", "#d9b56a", "#8a2f6b"], "bg": "#efe9df", "ink": "#2b2118", "ac": "#b3261e", "num": 13, "sec": "mags", "imgs": [{"s": "p11_1", "w": 1600, "h": 1067}, {"s": "p11_3", "w": 1600, "h": 1071}, {"s": "p11_2", "w": 1600, "h": 1067}, {"s": "p11_5", "w": 1600, "h": 1067}, {"s": "p11_4", "w": 1600, "h": 1067}, {"s": "p11_6", "w": 1600, "h": 1067}, {"s": "p11_7", "w": 1600, "h": 1067}]}, {"id": "p14", "n": 3, "kind": "סדרת חוברות", "title": "תשרי בליובאוויטש · תש״פ", "pub": "סדרת חוברות לחגים · 2019", "lede": "סדרה שמתעדת את חודש החגים בחצר חב״ד בניו יורק, ומחזירה את הקורא לשם. שער כהה במסגרת זהב, צילום אחד גדול לכל חג, ובפנים כפולות שבנויות כמו אלבום: תמונה על עמוד שלם ומולה טקסט בנייר שמנת.", "style": "אלבומי ונוסטלגי. כחול־לילה, זהב, וצילומי שחור־לבן לצד צבע.", "typo": "לוגו קליגרפי בזהב, כותרות פנים באות רחבה בהשראת כתב ספר התורה, וציטוטים גדולים שמקבלים עמוד משלהם.", "aud": "משפחות ותלמידים. מי שהיה שם ומי שרוצה להרגיש כאילו היה.", "pal": ["#10151f", "#c9a24a", "#efe4c8", "#6b1f2a"], "bg": "#10151f", "ink": "#efe4c8", "ac": "#c9a24a", "num": 14, "sec": "mags", "imgs": [{"s": "p14_1", "w": 1600, "h": 1067}, {"s": "p14_2", "w": 1600, "h": 1143}, {"s": "p14_3", "w": 1600, "h": 1067}]}, {"id": "p15", "n": 4, "sec": "mags", "kind": "מגזין חודשי", "title": "עולם חדש", "pub": "מוסף המגזין של עיתון ״הגאולה״ · 2022", "lede": "מגזין ראיונות שיוצא כמוסף לעיתון. כל שער הוא דיוקן אחד גדול של המרואיין, או איור שממלא את כל העמוד, והכותרת יושבת עליו בלי להסתיר את הפנים. בלוגו, כדור הארץ מחליף אחת האותיות.", "style": "שער של מגזין דיוקנאות: תמונה עד הקצה, צהוב אחד חזק, ופס צבע תחתון שמתחלף מגיליון לגיליון.", "typo": "לוגו מנוקד בצהוב, כותרות ראשיות בסנס גבוה ודחוס, ומספרי עמודים גדולים באדום ליד ההפניות לכתבות.", "aud": "הקורא הישראלי הכללי. מי שמדפדף בגלל הדיוקן ונשאר בגלל הריאיון.", "pal": ["#ffd21f", "#c5121c", "#1e4fa3", "#1c1a12"], "bg": "#f7ecc4", "ink": "#1c1a12", "ac": "#b8101a", "num": 15, "imgs": [{"s": "p15_1", "w": 934, "h": 1280}, {"s": "p15_2", "w": 370, "h": 507}, {"s": "p15_3", "w": 370, "h": 507}, {"s": "p15_4", "w": 370, "h": 507}]}, {"id": "p16", "n": 6, "sec": "papers", "kind": "עיתון חודשי", "title": "הגאולה האמיתית והשלמה", "pub": "עיתון אקטואליה · 48 עמודים", "lede": "עיתון חודשי בפורמט של עיתון יומי, שמסקר את החדשות מנקודת מבט של ציפייה לגאולה. העמוד הראשון בנוי כמו בכל עיתון ארצי: לוגו אדום עם פס, רצועת הפניות ממוספרת, כותרת ראשית ענקית ומלבני צבע לידיעות המשנה. העבודה כללה גם את מודעת ההשקה, ״משיח על סדר היום״.", "style": "צהובון במובן הטוב: אדום, שחור, כחול וירוק, כל ידיעה בבלוק צבע משלה, והרבה קצב.", "typo": "כותרות בסנס שחור ודחוס בגדלים קיצוניים, לוגו אדום שפס חוצה אותו, וגוף טקסט צפוף בטורים צרים.", "aud": "הציבור הישראלי הרחב. עיתון שמחלקים ביד וקוראים ליד הקפה.", "pal": ["#d3202a", "#141414", "#1e63b0", "#2f9a4a", "#e2b623"], "bg": "#eef0f2", "ink": "#141414", "ac": "#cc1b25", "num": 16, "imgs": [{"s": "p16_1", "w": 750, "h": 500}, {"s": "p16_2", "w": 750, "h": 500}, {"s": "p16_4", "w": 750, "h": 530}, {"s": "p16_3", "w": 820, "h": 462}, {"s": "p16_5", "w": 1024, "h": 1448}, {"s": "p16_6", "w": 370, "h": 507}]}, {"id": "p17", "n": 1, "sec": "papers", "kind": "עלון שבועי", "title": "שיחת הגאולה", "pub": "גיליון שבועי", "lede": "עלון שבועי, מהסוג שמחכה בבתי הכנסת בכל שבת. הגיליון שבתמונה נושא את המספר 1300, וכשעלון רץ כל כך הרבה שנים העימוד צריך לשמור על ההרגל של הקורא: שם העלון בפס כחול למעלה, ומדורים קבועים שתמיד יושבים באותו מקום.", "style": "נקי ומסודר. כחול אחד לכותרות המדורים, אדום לציטוטים, ותיבות תכלת לפינות הקבועות.", "typo": "שם העלון בסנס רחב בלבן על כחול, כותרות מדור בלשוניות קטנות, וגוף טקסט בסריף קריא בארבעה טורים.", "aud": "כל מי שפותח עלון שבת: קוראים קבועים בני כל הגילים.", "pal": ["#1f5a94", "#d3202a", "#dfe8f1", "#ffffff"], "bg": "#dfe8f1", "ink": "#10263d", "ac": "#1f5a94", "num": 17, "imgs": [{"s": "p17_1", "w": 640, "h": 404}]}], "hero1": ["p09_4", "p07_1", "p06_1", "p05_1", "p04_1", "p01_1"], "hero2": ["p12_1", "p13_4", "p14_1", "p10_1", "p03_1", "p11_1"]};
+const $ = (s, r=document) => r.querySelector(s);
+const pad = n => String(n).padStart(2,'0');
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* hero strips */
+for (const [id, list] of [['r1', DATA.hero1], ['r2', DATA.hero2]]) {
+  $('#'+id).innerHTML = [...list, ...list].map(s => `<img src="img/${s}.jpg" alt="" loading="eager">`).join('');
+}
+
+/* toc + works */
+const main = $('#main');
+function layout(w){
+  // decide span per image: portrait -> half; landscape pairs after the first -> half when count is large
+  const n = w.imgs.length;
+  return w.imgs.map((im, i) => {
+    const portrait = im.h > im.w * 1.15;
+    let cls = '';
+    if (portrait) cls = 'tall';
+    else if (n >= 7 && i > 0) cls = 'half';
+    return {...im, cls};
+  });
+}
+function work(w){
+  const shots = layout(w).map((im, i) =>
+    `<button type="button" class="shot ${im.cls}" data-full="img/${im.s}.jpg" aria-label="הגדלת תמונה ${i+1} מתוך ${w.imgs.length}: ${esc(w.title)}">
+       <img src="img/${im.s}.jpg" width="${im.w}" height="${im.h}" alt="${esc(w.title)}, תמונה ${i+1}" loading="lazy" decoding="async">
+     </button>`).join('');
+  return `<section class="work" id="w${pad(w.num)}" data-bg="${w.bg}" data-ink="${w.ink}" data-ac="${w.ac}" data-num="${w.num}" data-title="${esc(w.title)}">
+    <div class="info">
+      <div class="num rv">${pad(w.num)}</div>
+      <span class="kind rv" style="--d:1">${esc(w.kind)}</span>
+      <h2 class="rv" style="--d:2">${esc(w.title)}</h2>
+      <p class="pub rv" style="--d:3">${esc(w.pub)}</p>
+      <p class="lede rv" style="--d:4">${esc(w.lede)}</p>
+      <dl class="rv" style="--d:5">
+        <div><dt>הסגנון</dt><dd>${esc(w.style)}</dd></div>
+        <div><dt>טיפוגרפיה</dt><dd>${esc(w.typo)}</dd></div>
+        <div><dt>קהל היעד</dt><dd>${esc(w.aud)}</dd></div>
+      </dl>
+      <div class="pal rv" style="--d:6" aria-hidden="true">${w.pal.map((c,i)=>`<i style="background:${c};--i:${i}"></i>`).join('')}</div>
+    </div>
+    <div class="media">${shots}</div>
+  </section>`;
+}
+let html = '';
+DATA.works.forEach(w => { html += work(w); });
+main.innerHTML = html;
+$('#ftot').textContent = '/ ' + DATA.works.length;
+
+/* reveal */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin:'0px 0px -8% 0px', threshold:.08});
+document.querySelectorAll('.rv,.shot').forEach(el => io.observe(el));
+
+/* theme + folio: pick the section crossing the viewport middle */
+const works = [...document.querySelectorAll('.work')];
+const root = document.documentElement.style;
+const base = {bg:'#f4f1ea', ink:'#16140f', ac:'#b3261e'};
+let cur = null;
+function setTheme(el){
+  if (el === cur) return; cur = el;
+  const t = el ? {bg:el.dataset.bg, ink:el.dataset.ink, ac:el.dataset.ac} : base;
+  root.setProperty('--bg', t.bg); root.setProperty('--ink', t.ink); root.setProperty('--ac', t.ac);
+  const f = $('#folio'); f.classList.toggle('on', !!el);
+  if (el) { $('#fn').textContent = pad(el.dataset.num); $('#ft').textContent = el.dataset.title; $('#fb').style.transform = `scaleX(${el.dataset.num/DATA.works.length})`; }
+}
+
+/* scroll-linked motion, smoothed toward the target every frame */
+const r1 = $('#r1'), r2 = $('#r2');
+const shots = [...document.querySelectorAll('.shot')];
+let sy = scrollY, ty = scrollY, vh = innerHeight, ticking = false;
+function frame(){
+  sy += (ty - sy) * 0.14;
+  if (Math.abs(ty - sy) < .1) sy = ty;
+  // hero strips: move with scroll, opposite directions (RTL: positive x moves toward the left edge start)
+  if (sy < vh * 1.3 && !reduce) {
+    r1.style.transform = `translate3d(${ -sy * .35 + 40 }px,0,0)`;
+    r2.style.transform = `translate3d(${ sy * .35 - 260 }px,0,0)`;
+  }
+  const mid = vh * .5; let active = null;
+  for (const w of works) { const r = w.getBoundingClientRect(); if (r.top <= mid && r.bottom >= mid) { active = w; break; } }
+  setTheme(active);
+  if (!reduce) for (const s of shots) {
+    const r = s.getBoundingClientRect();
+    if (r.bottom < -80 || r.top > vh + 80) continue;
+    const p = ((r.top + r.height/2) - vh/2) / (vh/2 + r.height/2); // -1..1
+    s.firstElementChild.style.transform = `translate3d(0,${(p * -1.5).toFixed(2)}%,0) scale(1.035)`;
+  }
+  if (sy !== ty) requestAnimationFrame(frame); else ticking = false;
+}
+function kick(){ ty = scrollY; if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+addEventListener('scroll', kick, {passive:true});
+addEventListener('resize', () => { vh = innerHeight; kick(); });
+kick();
+
+/* contact headline: the word is deleted and retyped every 1.5s */
+(() => {
+  const els = [...document.querySelectorAll('.tw')], words = ['ספר','מגזין','עלון']; let wi = 0;
+  const el = {get textContent(){ return els[0].textContent; }, set textContent(v){ for (const e of els) e.textContent = v; }};
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  async function loop(){
+    for(;;){
+      await sleep(1500);
+      const next = words[(wi + 1) % words.length];
+      if (reduce) { el.textContent = next; }
+      else {
+        for (let t = el.textContent; t.length; ) { t = t.slice(0, -1); el.textContent = t; await sleep(70); }
+        await sleep(160);
+        for (let i = 1; i <= next.length; i++) { el.textContent = next.slice(0, i); await sleep(95); }
+      }
+      wi = (wi + 1) % words.length;
+    }
+  }
+  loop();
+})();
+
+/* lightbox: grows from the pressed image, closes on click / Esc */
+const lb = $('#lb'), lbi = $('img', lb); let last = null;
+function openLb(btn){
+  last = btn; lbi.src = btn.dataset.full; lbi.alt = btn.firstElementChild.alt;
+  const r = btn.getBoundingClientRect();
+  lbi.style.transformOrigin = `${((r.left + r.width/2)/innerWidth*100).toFixed(1)}% ${((r.top + r.height/2)/innerHeight*100).toFixed(1)}%`;
+  lb.classList.add('on'); $('button', lb).focus({preventScroll:true});
+}
+function closeLb(){ lb.classList.remove('on'); if (last) last.focus({preventScroll:true}); }
+main.addEventListener('click', e => { const b = e.target.closest('.shot'); if (b) openLb(b); });
+lb.addEventListener('click', closeLb);
+addEventListener('keydown', e => { if (e.key === 'Escape' && lb.classList.contains('on')) closeLb(); });
+</script>
+</body>
+</html>
