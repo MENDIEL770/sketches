@@ -54,6 +54,43 @@ img{display:block;max-width:100%}
 .nav .links a.cta{background:var(--ink);color:var(--bg);transition:background-color .9s var(--ease),color .9s var(--ease),transform .1s ease-out}
 @media (max-width:520px){.nav .links a.hide-s{display:none}}
 
+/* ---------- side rail ---------- */
+.rail{
+  position:fixed;z-index:50;inset-inline-start:14px;inset-block-start:50%;transform:translateY(-50%);
+  direction:ltr;display:flex;flex-direction:column;gap:3px;padding:11px 10px;
+  width:60px;border-radius:30px;overflow:hidden;
+  background:color-mix(in srgb,var(--bg) 66%,transparent);
+  -webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);
+  border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);
+  box-shadow:0 18px 50px -24px rgba(0,0,0,.4);
+  transition:width .55s var(--ease),background-color .9s var(--ease),border-color .9s var(--ease);
+}
+.rail:hover,.rail:focus-within,.rail.open{width:236px}
+.rail a{display:flex;align-items:center;gap:13px;height:46px;padding:0 9px;border-radius:23px;text-decoration:none;position:relative;transition:background-color .2s ease}
+.rail a:not(.who):hover{background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.rail a:active{transform:scale(.97)}
+.rail .ic{flex:0 0 38px;height:38px;display:grid;place-items:center;font-weight:800;font-size:1.15rem;border-radius:50%;letter-spacing:-.02em}
+.rail .who{margin-block-end:2px}
+.rail .who .ic{color:var(--ac);font-size:1.3rem}
+.rail .who .lbl{font-weight:800;font-size:1.02rem}
+.rail a.cta .ic{background:var(--ink);color:var(--bg);transition:background-color .9s var(--ease),color .9s var(--ease)}
+.rail a.cta .lbl{font-weight:800}
+.rail .lbl{direction:rtl;white-space:nowrap;font-weight:600;font-size:1rem;opacity:0;transform:translateX(6px);transition:opacity .4s ease,transform .5s var(--ease)}
+.rail:hover .lbl,.rail:focus-within .lbl,.rail.open .lbl{opacity:1;transform:none}
+.rail .sep{height:1px;margin:5px 10px;background:color-mix(in srgb,var(--ink) 14%,transparent)}
+@media (hover:hover){.rail:hover .lbl,.rail:focus-within .lbl{transition-delay:.08s}}
+@media (max-width:760px){
+  .rail{inset-inline-start:50%;inset-block-start:auto;inset-block-end:14px;transform:translateX(-50%);
+    width:auto;max-width:calc(100% - 24px);flex-direction:row;gap:1px;padding:5px 7px;border-radius:999px;overflow:auto;direction:rtl}
+  .rail:hover,.rail.open{width:auto}
+  .rail .ic,.rail .sep{display:none}
+  .rail a{height:auto;padding:9px 13px}
+  .rail .who{display:none}
+  .rail .lbl{opacity:1;transform:none;font-size:.95rem}
+}
+@media (prefers-reduced-transparency:reduce){.rail{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}}
+
+
 /* ---------- folio (page number) ---------- */
 .folio{
   position:fixed;z-index:40;inset-block-end:20px;inset-inline-end:20px;
@@ -73,7 +110,8 @@ img{display:block;max-width:100%}
 @media (max-width:860px){.folio{display:none}}
 
 /* ---------- hero ---------- */
-.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:120px var(--pad) 0;overflow:hidden}
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:clamp(48px,8vh,96px) var(--pad);overflow:hidden}
+.hero-main{width:100%}
 .guides{position:absolute;inset:0;pointer-events:none}
 .guides i{position:absolute;background:color-mix(in srgb,var(--ac) 55%,transparent)}
 .guides .v{inset-block:0;width:1px;transform:scaleY(0);transform-origin:top;animation:gv 1.4s var(--ease) .15s forwards}
@@ -225,20 +263,20 @@ footer{padding:26px var(--pad) 34px;display:flex;justify-content:space-between;g
 </head>
 <body>
 
-<nav class="nav" aria-label="ניווט ראשי">
-  <a class="who" href="#top">שניאור זלמן סגל</a>
-  <div class="links">
-    <a class="hide-s" data-sec="books" href="#top">ספרים</a>
-    <a class="hide-s" data-sec="mags" href="#top">מגזינים</a>
-    <a class="hide-s" data-sec="papers" href="#top">עיתונים</a>
-    <a class="cta" href="#contact">דברו איתי</a>
-  </div>
+<nav class="rail" id="rail" aria-label="ניווט">
+  <a class="who" href="#top"><span class="ic">ש</span><span class="lbl">שניאור זלמן סגל</span></a>
+  <span class="sep" aria-hidden="true"></span>
+  <a data-sec="books" href="#top"><span class="ic">ס</span><span class="lbl">ספרים</span></a>
+  <a data-sec="mags" href="#top"><span class="ic">מ</span><span class="lbl">מגזינים</span></a>
+  <a data-sec="papers" href="#top"><span class="ic">ע</span><span class="lbl">עיתונים</span></a>
+  <a class="cta" href="#contact"><span class="ic">✦</span><span class="lbl">דברו איתי</span></a>
 </nav>
 
 <div class="folio" id="folio" aria-hidden="true"><b id="fn">01</b><i id="ftot"></i><span class="bar"><s id="fb"></s></span><span id="ft"></span></div>
 
 <header class="hero" id="top">
   <div class="guides" aria-hidden="true"><i class="v v1"></i><i class="v v2"></i><i class="v v3 c"></i><i class="h h1 c"></i></div>
+  <div class="hero-main">
   <div class="meta"><span>תיק עבודות · עימוד ועיצוב ספרים</span><span>ספרים · קבצים · מגזינים</span></div>
   <h1 aria-label="יש לכם ספר בדרך?"><span class="ln" aria-hidden="true"><span>יש לכם</span></span><span class="ln" aria-hidden="true"><span><em class="tw">ספר</em><i class="caret"></i> בדרך?</span></span></h1>
   <div class="sub">
@@ -250,7 +288,7 @@ footer{padding:26px var(--pad) 34px;display:flex;justify-content:space-between;g
       <div><b>2</b><span>עיתונים</span></div>
     </div>
   </div>
-  <div class="strip" aria-hidden="true"><div class="row" id="r1"></div><div class="row" id="r2"></div></div>
+  </div>
 </header>
 
 
@@ -276,7 +314,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* hero strips */
 for (const [id, list] of [['r1', DATA.hero1], ['r2', DATA.hero2]]) {
-  $('#'+id).innerHTML = [...list, ...list].map(s => `<img src="img/${s}.jpg" alt="" loading="eager">`).join('');
+  const el = $('#'+id); if (el) el.innerHTML = [...list, ...list].map(s => `<img src="img/${s}.jpg" alt="" loading="eager">`).join('');
 }
 
 /* toc + works */
@@ -317,7 +355,7 @@ function work(w){
 let html = '';
 DATA.works.forEach(w => { html += work(w); });
 main.innerHTML = html;
-['books','mags','papers'].forEach(s => { const w = DATA.works.find(x => x.sec===s); const a = $(`.links a[data-sec="${s}"]`); if (w && a) a.href = '#w'+pad(w.num); });
+['books','mags','papers'].forEach(s => { const w = DATA.works.find(x => x.sec===s); const a = $(`.rail a[data-sec="${s}"]`); if (w && a) a.href = '#w'+pad(w.num); });
 $('#ftot').textContent = '/ ' + DATA.works.length;
 
 /* reveal */
@@ -345,7 +383,7 @@ function frame(){
   sy += (ty - sy) * 0.14;
   if (Math.abs(ty - sy) < .1) sy = ty;
   // hero strips: move with scroll, opposite directions (RTL: positive x moves toward the left edge start)
-  if (sy < vh * 1.3 && !reduce) {
+  if (r1 && r2 && sy < vh * 1.3 && !reduce) {
     r1.style.transform = `translate3d(${ -sy * .35 + 40 }px,0,0)`;
     r2.style.transform = `translate3d(${ sy * .35 - 260 }px,0,0)`;
   }
@@ -398,6 +436,13 @@ function closeLb(){ lb.classList.remove('on'); if (last) last.focus({preventScro
 main.addEventListener('click', e => { const b = e.target.closest('.shot'); if (b) openLb(b); });
 lb.addEventListener('click', closeLb);
 addEventListener('keydown', e => { if (e.key === 'Escape' && lb.classList.contains('on')) closeLb(); });
+const rail = $('#rail');
+rail.addEventListener('click', e => {
+  const a = e.target.closest('a');
+  if (!a) { rail.classList.toggle('open'); return; }
+  if (matchMedia('(hover:none)').matches && !rail.classList.contains('open') && innerWidth > 760) { e.preventDefault(); rail.classList.add('open'); return; }
+  rail.classList.remove('open');
+});
 </script>
 </body>
 </html>
