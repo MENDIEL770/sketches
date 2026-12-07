@@ -39,7 +39,7 @@ img{display:block;max-width:100%}
 .intro.exit .bar2{animation:sweep2 1.05s cubic-bezier(.7,0,.25,1) both}
 @keyframes sweep1{0%{transform:translateX(115%)}100%{transform:translateX(-116%)}}
 @keyframes sweep2{0%{transform:translateX(115%)}44%{transform:translateX(0)}100%{transform:translateX(-116%)}}
-.intro .brand{position:relative;z-index:2;display:flex;gap:.22em;direction:rtl;font-weight:900;font-size:clamp(3.2rem,15vw,13rem);line-height:1;letter-spacing:-.04em}
+.intro .brand{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:.01em;direction:rtl;font-weight:900;font-size:clamp(3.6rem,15vw,12rem);line-height:.96;letter-spacing:-.04em;padding-inline:4vw}
 .intro .l1{color:#a85cf0;clip-path:inset(0 0 0 100%)}
 .intro.b1 .l1{animation:introWrite .7s cubic-bezier(.76,0,.24,1) forwards}
 @keyframes introWrite{to{clip-path:inset(0 0 0 0)}}
