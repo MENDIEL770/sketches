@@ -71,39 +71,44 @@ img{display:block;max-width:100%}
 
 /* ---------- side rail ---------- */
 .rail{
-  position:fixed;z-index:50;inset-inline-start:14px;inset-block-start:50%;transform:translateY(-50%);
-  direction:ltr;display:flex;flex-direction:column;gap:3px;padding:11px 10px;
-  width:60px;border-radius:30px;overflow:hidden;
-  background:color-mix(in srgb,var(--bg) 66%,transparent);
-  -webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);
-  border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);
-  box-shadow:0 18px 50px -24px rgba(0,0,0,.4);
-  transition:width .55s var(--ease),background-color .9s var(--ease),border-color .9s var(--ease);
+  position:fixed;z-index:50;inset-inline-start:0;inset-block-start:50%;transform:translateY(-50%);
+  direction:ltr;display:flex;flex-direction:column;gap:22px;width:58px;overflow:hidden;
+  padding:26px 0 26px 18px;border-radius:0 22px 22px 0;
+  background:transparent;border:1px solid transparent;
+  transition:width .55s var(--ease),background-color .5s var(--ease),box-shadow .5s var(--ease),border-color .5s var(--ease),backdrop-filter .5s var(--ease),-webkit-backdrop-filter .5s var(--ease);
 }
-.rail:hover,.rail:focus-within,.rail.open{width:236px}
-.rail a{display:flex;align-items:center;gap:13px;height:46px;padding:0 9px;border-radius:23px;text-decoration:none;position:relative;transition:background-color .2s ease}
-.rail a:not(.who):hover{background:color-mix(in srgb,var(--ink) 9%,transparent)}
-.rail a:active{transform:scale(.97)}
-.rail .ic{flex:0 0 38px;height:38px;display:grid;place-items:center;font-weight:800;font-size:1.15rem;border-radius:50%;letter-spacing:-.02em}
-.rail .who{margin-block-end:2px}
-.rail .who .ic{color:var(--ac);font-size:1.3rem}
-.rail .who .lbl{font-weight:800;font-size:1.02rem}
-.rail a.cta .ic{background:var(--ink);color:var(--bg);transition:background-color .9s var(--ease),color .9s var(--ease)}
-.rail a.cta .lbl{font-weight:800}
-.rail .lbl{direction:rtl;white-space:nowrap;font-weight:600;font-size:1rem;opacity:0;transform:translateX(6px);transition:opacity .4s ease,transform .5s var(--ease)}
+.rail:hover,.rail:focus-within,.rail.open{
+  width:234px;
+  background:color-mix(in srgb,var(--bg) 72%,transparent);
+  -webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);
+  border-color:color-mix(in srgb,var(--ink) 10%,transparent);
+  box-shadow:0 22px 55px -28px rgba(0,0,0,.42);
+}
+.rail a{display:flex;align-items:center;gap:16px;text-decoration:none;height:16px}
+.rail a:active{transform:translateX(-2px)}
+.rail .dash{flex:0 0 auto;width:24px;height:2.5px;border-radius:3px;background:color-mix(in srgb,var(--ink) 36%,transparent);transition:width .45s var(--ease),background-color .35s ease}
+.rail a:hover .dash{width:34px;background:var(--ink)}
+.rail .who .dash{width:30px;background:var(--ac)}
+.rail a.cta .dash{background:var(--ac)}
+.rail a.cta:hover .dash{width:34px;background:var(--ac)}
+.rail .lbl{direction:rtl;white-space:nowrap;font-weight:600;font-size:1.02rem;line-height:1;opacity:0;transform:translateX(8px);transition:opacity .4s ease,transform .5s var(--ease)}
 .rail:hover .lbl,.rail:focus-within .lbl,.rail.open .lbl{opacity:1;transform:none}
-.rail .sep{height:1px;margin:5px 10px;background:color-mix(in srgb,var(--ink) 14%,transparent)}
-@media (hover:hover){.rail:hover .lbl,.rail:focus-within .lbl{transition-delay:.08s}}
+.rail:hover .lbl{transition-delay:.06s}
+.rail .who .lbl{font-weight:800}
+.rail a.cta .lbl{font-weight:800;color:var(--ac)}
 @media (max-width:760px){
   .rail{inset-inline-start:50%;inset-block-start:auto;inset-block-end:14px;transform:translateX(-50%);
-    width:auto;max-width:calc(100% - 24px);flex-direction:row;gap:1px;padding:5px 7px;border-radius:999px;overflow:auto;direction:rtl}
+    width:auto;max-width:calc(100% - 24px);flex-direction:row;gap:2px;padding:6px 8px;border-radius:999px;overflow:auto;direction:rtl;
+    background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);
+    border:1px solid color-mix(in srgb,var(--ink) 10%,transparent);box-shadow:0 14px 40px -20px rgba(0,0,0,.4)}
   .rail:hover,.rail.open{width:auto}
-  .rail .ic,.rail .sep{display:none}
-  .rail a{height:auto;padding:9px 13px}
-  .rail .who{display:none}
+  .rail .dash,.rail .who{display:none}
+  .rail a{height:auto;padding:9px 14px;border-radius:999px}
   .rail .lbl{opacity:1;transform:none;font-size:.95rem}
+  .rail a.cta{background:var(--ink)}
+  .rail a.cta .lbl{color:var(--bg)}
 }
-@media (prefers-reduced-transparency:reduce){.rail{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (prefers-reduced-transparency:reduce){.rail:hover,.rail:focus-within,.rail.open{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}}
 
 
 /* ---------- folio (page number) ---------- */
@@ -286,12 +291,11 @@ footer{padding:26px var(--pad) 34px;display:flex;justify-content:space-between;g
 </div>
 
 <nav class="rail" id="rail" aria-label="ניווט">
-  <a class="who" href="#top"><span class="ic">ש</span><span class="lbl">שניאור זלמן סגל</span></a>
-  <span class="sep" aria-hidden="true"></span>
-  <a data-sec="books" href="#top"><span class="ic">ס</span><span class="lbl">ספרים</span></a>
-  <a data-sec="mags" href="#top"><span class="ic">מ</span><span class="lbl">מגזינים</span></a>
-  <a data-sec="papers" href="#top"><span class="ic">ע</span><span class="lbl">עיתונים</span></a>
-  <a class="cta" href="#contact"><span class="ic">✦</span><span class="lbl">דברו איתי</span></a>
+  <a class="who" href="#top"><i class="dash" aria-hidden="true"></i><span class="lbl">שניאור זלמן סגל</span></a>
+  <a data-sec="books" href="#top"><i class="dash" aria-hidden="true"></i><span class="lbl">ספרים</span></a>
+  <a data-sec="mags" href="#top"><i class="dash" aria-hidden="true"></i><span class="lbl">מגזינים</span></a>
+  <a data-sec="papers" href="#top"><i class="dash" aria-hidden="true"></i><span class="lbl">עיתונים</span></a>
+  <a class="cta" href="#contact"><i class="dash" aria-hidden="true"></i><span class="lbl">דברו איתי</span></a>
 </nav>
 
 <div class="folio" id="folio" aria-hidden="true"><b id="fn">01</b><i id="ftot"></i><span class="bar"><s id="fb"></s></span><span id="ft"></span></div>
