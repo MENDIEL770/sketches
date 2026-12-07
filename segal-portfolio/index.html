@@ -32,18 +32,23 @@ img{display:block;max-width:100%}
 ::selection{background:var(--ac);color:var(--bg)}
 
 /* ---------- intro ---------- */
-.intro{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:#140b20;overflow:hidden;will-change:transform}
-.intro::before{content:"";position:absolute;inset:0;background:radial-gradient(62% 56% at 50% 44%,rgba(168,92,240,.42),transparent 70%);opacity:0;animation:introGlow 1.3s ease .1s forwards}
-.intro-brand{display:flex;gap:.2em;direction:rtl;font-weight:900;font-size:clamp(3.4rem,15vw,13rem);line-height:1;letter-spacing:-.045em;position:relative}
-.intro-brand .m{display:inline-block;overflow:hidden;padding-block:.14em .2em;margin-block:-.14em -.2em}
-.intro-brand .w{display:inline-block;transform:translateY(118%);opacity:0;will-change:transform}
-.intro.go .w1{animation:introUp .85s cubic-bezier(.16,1,.3,1) .18s forwards}
-.intro.go .w2{animation:introUp .9s cubic-bezier(.16,1,.3,1) .34s forwards}
-.intro .w1{color:#a85cf0}
-.intro .w2{color:#f2e9fb}
-.intro.lift{transform:translateY(-101%);transition:transform .95s cubic-bezier(.76,0,.24,1)}
-@keyframes introUp{to{transform:none;opacity:1}}
-@keyframes introGlow{to{opacity:1}}
+.intro{position:fixed;inset:0;z-index:300;overflow:hidden;display:grid;place-items:center;background:#140b20}
+.intro.clear{background:transparent}
+.intro .bar{position:absolute;inset:-2px;z-index:5;background:linear-gradient(90deg,#6d12c9,#a24bf0);transform:translateX(115%);will-change:transform}
+.intro .bar1{animation:sweep1 .8s cubic-bezier(.7,0,.25,1) .05s both}
+.intro.exit .bar2{animation:sweep2 1.05s cubic-bezier(.7,0,.25,1) both}
+@keyframes sweep1{0%{transform:translateX(115%)}100%{transform:translateX(-116%)}}
+@keyframes sweep2{0%{transform:translateX(115%)}44%{transform:translateX(0)}100%{transform:translateX(-116%)}}
+.intro .brand{position:relative;z-index:2;display:flex;gap:.22em;direction:rtl;font-weight:900;font-size:clamp(3.2rem,15vw,13rem);line-height:1;letter-spacing:-.04em}
+.intro .l1{color:#a85cf0;clip-path:inset(0 0 0 100%)}
+.intro.b1 .l1{animation:introWrite .7s cubic-bezier(.76,0,.24,1) forwards}
+@keyframes introWrite{to{clip-path:inset(0 0 0 0)}}
+.intro .l2{color:transparent;-webkit-text-stroke:2.5px #c08cf5;text-stroke:2.5px #c08cf5;opacity:0;transform:scale(2.8)}
+.intro.b2 .l2{animation:introSlam .55s cubic-bezier(.2,1.25,.3,1) forwards}
+@keyframes introSlam{0%{opacity:0;transform:scale(2.8)}55%{opacity:1}100%{opacity:1;transform:scale(1)}}
+.intro.b2 .brand{animation:introShake .42s ease .08s}
+@keyframes introShake{0%,100%{transform:translate(0,0)}20%{transform:translate(5px,-3px)}40%{transform:translate(-6px,3px)}60%{transform:translate(4px,2px)}80%{transform:translate(-3px,-2px)}}
+.intro.exit .brand{opacity:0;transition:opacity .25s ease}
 @media (prefers-reduced-motion:reduce){.intro{display:none}}
 
 /* ---------- nav ---------- */
@@ -284,10 +289,12 @@ footer{padding:26px var(--pad) 34px;display:flex;justify-content:space-between;g
 <body>
 
 <div class="intro" id="intro" aria-hidden="true">
-  <div class="intro-brand">
-    <span class="m"><span class="w w1">סגול</span></span>
-    <span class="m"><span class="w w2">חזק</span></span>
+  <div class="brand">
+    <span class="l1">סגול</span>
+    <span class="l2">חזק</span>
   </div>
+  <i class="bar bar1"></i>
+  <i class="bar bar2"></i>
 </div>
 
 <nav class="rail" id="rail" aria-label="ניווט">
@@ -303,7 +310,6 @@ footer{padding:26px var(--pad) 34px;display:flex;justify-content:space-between;g
 <header class="hero" id="top">
   <div class="guides" aria-hidden="true"><i class="v v1"></i><i class="v v2"></i><i class="v v3 c"></i><i class="h h1 c"></i></div>
   <div class="hero-main">
-  <div class="meta"><span>תיק עבודות · עימוד ועיצוב ספרים</span><span>ספרים · קבצים · מגזינים</span></div>
   <h1 aria-label="יש לכם ספר בדרך?"><span class="ln" aria-hidden="true"><span>יש לכם</span></span><span class="ln" aria-hidden="true"><span><em class="tw">ספר</em><i class="caret"></i> בדרך?</span></span></h1>
   <div class="sub">
     <p>שניאור זלמן סגל. עימוד ועיצוב של ספרים, קבצי לימוד ומגזינים, מהשער ועד מספר העמוד האחרון.</p>
@@ -342,9 +348,11 @@ if (intro && !reduce) {
   scrollTo(0,0);
   const de = document.documentElement, lock = v => { de.style.overflow = v; document.body.style.overflow = v; };
   lock('hidden');
-  requestAnimationFrame(() => intro.classList.add('go'));
-  setTimeout(() => { intro.classList.add('lift'); lock(''); }, 1650);
-  setTimeout(() => intro.remove(), 2650);
+  setTimeout(() => intro.classList.add('b1'), 620);
+  setTimeout(() => intro.classList.add('b2'), 1520);
+  setTimeout(() => intro.classList.add('exit'), 2650);
+  setTimeout(() => intro.classList.add('clear'), 3160);
+  setTimeout(() => { intro.remove(); lock(''); }, 3760);
 } else if (intro) { intro.remove(); }
 
 /* hero strips */
