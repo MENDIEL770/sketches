@@ -254,7 +254,7 @@ section{position:relative}
 /* ---------- Parallax image band ---------- */
 .band{height:78svh;min-height:460px;overflow:hidden;position:relative}
 .band img{position:absolute;inset:-10% 0;width:100%;height:120%;object-fit:cover;object-position:50% 28%;will-change:transform}
-.band-video{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity 1.2s ease;pointer-events:none}
+.band-video{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity .6s ease;pointer-events:none}
 .band-video.on{opacity:1}
 .band-video iframe{position:absolute;top:50%;left:50%;width:max(100%,177.78vh);height:max(100%,56.25vw);min-width:177.78%;transform:translate(-50%,-50%) scale(1.15);border:0}
 @media (min-width:700px){.band-video iframe{min-width:0;width:max(100%,140vh);height:max(100%,56.25vw)}}
@@ -1366,8 +1366,13 @@ const HebCalc = (() => {
       const cmd = (func, args) => { try { f.contentWindow.postMessage(JSON.stringify({ event: 'command', func, args: args || [] }), '*'); } catch (e) {} };
       f.addEventListener('load', () => {
         cmd('mute'); cmd('playVideo');
-        setTimeout(() => bv.classList.add('on'), 1800);
-        setInterval(() => { cmd('seekTo', [START, true]); cmd('playVideo'); }, LEN * 1000);
+        // YouTube flashes its play/pause icon on start and on every seek: keep the player hidden behind the photo at those moments
+        setTimeout(() => bv.classList.add('on'), 2200);
+        setInterval(() => {
+          bv.classList.remove('on');
+          setTimeout(() => cmd('seekTo', [START, true]), 700);
+          setTimeout(() => bv.classList.add('on'), 2300);
+        }, (LEN - 1) * 1000);
       });
       bv.appendChild(f);
     }, { rootMargin: '300px 0px' });
