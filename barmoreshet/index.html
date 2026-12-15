@@ -1356,7 +1356,7 @@ const HebCalc = (() => {
 
 
   /* ---------- Band: looping clip from YouTube (1:35–1:45) ---------- */
-  const bv = $('#bandVideo'), VID = 'F9lu7jRpNxU', START = 95, LEN = 10;
+  const bv = $('#bandVideo'), VID = 'F9lu7jRpNxU', START = 95, LEN = 14;
   if (bv && !reduce) {
     const vio = new IntersectionObserver(es => {
       if (!es[0].isIntersecting) return; vio.disconnect();
@@ -1367,11 +1367,11 @@ const HebCalc = (() => {
       f.addEventListener('load', () => {
         cmd('mute'); cmd('playVideo');
         // YouTube flashes its play/pause icon on start and on every seek: keep the player hidden behind the photo at those moments
-        setTimeout(() => bv.classList.add('on'), 2200);
+        setTimeout(() => bv.classList.add('on'), 4200);
         setInterval(() => {
           bv.classList.remove('on');
           setTimeout(() => cmd('seekTo', [START, true]), 700);
-          setTimeout(() => bv.classList.add('on'), 2300);
+          setTimeout(() => bv.classList.add('on'), 3800);
         }, (LEN - 1) * 1000);
       });
       bv.appendChild(f);
