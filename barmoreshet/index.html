@@ -152,6 +152,7 @@ body.revealed .hero-media img{transform:scale(1.02)}
 .hero::after{content:"";position:absolute;inset:0;background:
   linear-gradient(180deg,rgba(var(--bg),.55) 0%,rgba(var(--bg),0) 26%,rgba(var(--bg),.35) 45%,rgba(var(--bg),.9) 75%,var(--ink) 100%)}
 .hero-inner{position:relative;z-index:2;width:100%;max-width:1240px;margin-inline:auto;padding:0 var(--pad) calc(48px + var(--safe-b))}
+@media (min-width:1100px){.hero-inner{max-width:1480px;padding-bottom:calc(14vh + var(--safe-b))}.hdr{padding-inline:max(var(--pad), calc((100vw - 1480px) / 2 + var(--pad)))!important}}
 .hero .eyebrow{display:block;margin-bottom:18px}
 .hero .display{max-width:14ch}
 .hero .lead{max-width:34ch;margin-top:20px}
