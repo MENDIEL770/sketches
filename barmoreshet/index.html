@@ -1360,6 +1360,12 @@ const HebCalc = (() => {
     if (pushedInside) history.back();
     else { history.replaceState(null, '', location.pathname + location.search); closeVenue(); }
   });
+  // moving between sites replaces the history entry, so "back" always returns to the main page
+  $('#vpNext').addEventListener('click', e => {
+    e.preventDefault();
+    location.replace(location.pathname + location.search + e.currentTarget.getAttribute('href'));
+    vpScroll.scrollTop = 0;
+  });
   addEventListener('keydown', e => { if (e.key === 'Escape' && vpOpen && lb.hidden) $('#vpBack').click(); });
   $('#vpForm').addEventListener('click', e => {
     const name = e.currentTarget.dataset.site;
