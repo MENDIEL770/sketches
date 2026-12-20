@@ -406,7 +406,8 @@ document.querySelectorAll('.qMin').forEach(e=>e.textContent=m);document.querySel
 <section class="don" id="donate">
   <div class="wrap">
     <div class="sticky"><span class="ov rv">שותפים בבית</span><h2 class="rv" style="--d:1">הבית הזה<span class="l2">עומד בזכותכם.</span></h2>
-      <p class="lead rv" style="--d:2">כל תרומה מחזיקה את המניין, את המקווה, את שבתות הנופשים ואת הקפה החם שמחכה לכל מי שנכנס. בית חב״ד חוף ים המלח (ע״ר) 580444776 – קבלה לפי סעיף 46 נשלחת למייל.</p></div>
+      <p class="lead rv" style="--d:2">כל תרומה מחזיקה את המניין, את המקווה, את שבתות הנופשים ואת הקפה החם שמחכה לכל מי שנכנס. בית חב״ד חוף ים המלח (ע״ר) 580444776 – קבלה לפי סעיף 46 נשלחת למייל.</p>
+      <p class="lead rv" style="--d:3;font-size:15px;margin-top:10px">מעדיפים העברה בנקאית? בנק מזרחי טפחות, סניף 489, חשבון 298780, על שם בית חב״ד חוף ים המלח (ע״ר). שלחו לנו את האסמכתא בוואטסאפ, ונשלח קבלה.</p></div>
     <form class="dbox rv" id="dform" novalidate style="--d:2">
       <div class="dlab">סוג התרומה</div>
       <div class="dtabs" id="dtabs" role="group" aria-label="סוג התרומה">
@@ -431,6 +432,16 @@ document.querySelectorAll('.qMin').forEach(e=>e.textContent=m);document.querySel
       <div class="dsafe"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>התשלום מתבצע בדף המאובטח של iCount. פרטי האשראי לא עוברים דרכנו.</div>
     </form>
   </div>
+
+  <div class="wrap scr rv" style="margin-top:clamp(40px,6vw,70px)">
+    <h3 style="font-weight:500;font-size:clamp(24px,2.6vw,34px);letter-spacing:-.02em">כך יופיע השם שלכם בבית חב״ד</h3>
+    <p style="margin-top:8px;max-width:52ch">שמות התורמים מוצגים על מסך התרומות בבית חב״ד. זה המסך, בזמן אמת:</p>
+    <div style="margin-top:18px;background:#1A0609;aspect-ratio:16/9;position:relative;overflow:hidden">
+      <iframe id="scrF" title="מסך התרומות בבית חב״ד" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay; fullscreen"></iframe>
+      <a id="scrA" href="https://a.l-n.co.il/myApp_a/index.html?station=1737" target="_blank" rel="noopener" style="position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:17px;text-decoration:underline">לצפייה במסך התרומות</a>
+    </div>
+  </div>
+  <script>{const live=!/claude|localhost|^127\./.test(location.hostname);if(live){document.getElementById('scrF').src='https://a.l-n.co.il/myApp_a/index.html?station=1737';document.getElementById('scrA').style.display='none'}}</script>
 </section>
 <div class="pay" id="pay" role="dialog" aria-modal="true" aria-label="תשלום מאובטח">
   <div class="sh">
@@ -491,7 +502,7 @@ $('dform').addEventListener('submit',e=>{e.preventDefault();const f=$('dF').valu
   <div class="ph"><img src="img/beach-road.webp" alt="הדרך לחוף ים המלח" loading="lazy"></div>
   <div class="wrap">
     <div><span class="ov rv" style="color:var(--acc2)">צור קשר</span><h2 class="rv" style="--d:1">הדלת פתוחה.<span class="l2">בואו לבקר.</span></h2>
-      <p class="lead rv" style="--d:2">קניון פטרה, קומה שנייה · עין בוקק. חניה במקום, ימים א׳–ה׳ 8:00–20:00. בשבתות ובחגים סגור.</p><div class="cta rv" style="--d:3;display:flex;gap:10px;flex-wrap:wrap;margin-top:22px"><a class="btn tap" style="background:#F78B29;color:#1A0508" href="https://waze.com/ul?q=%D7%A7%D7%A0%D7%99%D7%95%D7%9F%20%D7%A4%D7%98%D7%A8%D7%94%20%D7%A2%D7%99%D7%9F%20%D7%91%D7%95%D7%A7%D7%A7&navigate=yes">ניווט בוויז</a><a class="btn btn-s tap" style="color:#fff" href="https://maps.app.goo.gl/ofrv53r6NBozvVew5">גוגל מפות</a></div></div>
+      <p class="lead rv" style="--d:2">קניון פטרה, קומה שנייה · עין בוקק. חניה במקום, ימים א׳–ה׳ 8:00–20:00. בשבתות ובחגים סגור.</p><div class="cta rv" style="--d:3;display:flex;gap:10px;flex-wrap:wrap;margin-top:22px"><a class="btn tap" style="background:#F78B29;color:#1A0508" href="https://waze.com/ul?q=%D7%A7%D7%A0%D7%99%D7%95%D7%9F%20%D7%A4%D7%98%D7%A8%D7%94%20%D7%A2%D7%99%D7%9F%20%D7%91%D7%95%D7%A7%D7%A7&navigate=yes">ניווט בוויז</a><a class="btn btn-s tap" style="color:#fff" href="https://maps.app.goo.gl/ofrv53r6NBozvVew5">גוגל מפות</a><a class="btn btn-s tap" style="color:#fff" href="https://www.facebook.com/shimon.elharar.9">פייסבוק</a></div></div>
     <form class="gform rv" id="gform" novalidate style="--d:2">
       <div class="fl"><input id="fN" name="name" placeholder=" " autocomplete="name"><label for="fN">שם מלא</label></div>
       <div class="fl"><input id="fP" name="phone" type="tel" inputmode="tel" placeholder=" " autocomplete="tel"><label for="fP">טלפון</label></div>
@@ -510,7 +521,7 @@ footer .wrap{display:grid;gap:10px}
 footer b{color:var(--ink);font-weight:400}
 footer a{text-decoration:underline}
 </style>
-<footer><div class="wrap"><b>בית חב״ד ים המלח – מצדה</b><span><a href="accessibility.html">הצהרת נגישות</a> · <a href="terms.html">תנאי שימוש</a> · <a href="privacy.html">מדיניות פרטיות</a></span><span>קניון פטרה, עין בוקק · 054-777-0695 · chabadds@gmail.com</span><span>צילום ים המלח: יוסי רייניץ.</span><span>האתר פותח ועוצב ע״י <a href="https://wa.me/972535035770">מענדי אלהרר</a></span></div></footer>
+<footer><div class="wrap"><b>בית חב״ד ים המלח – מצדה</b><span><a href="accessibility.html">הצהרת נגישות</a> · <a href="terms.html">תנאי שימוש</a> · <a href="privacy.html">מדיניות פרטיות</a></span><span>קניון פטרה, עין בוקק · 054-777-0695 · chabadds@gmail.com</span><span>דואר: ת״ד 896, ערד 89107 · <a href="https://www.facebook.com/shimon.elharar.9">פייסבוק</a></span><span>צילום ים המלח: יוסי רייניץ.</span><span>האתר פותח ועוצב ע״י <a href="https://wa.me/972535035770">מענדי אלהרר</a></span></div></footer>
 
 <!-- floating mobile pill -->
 <style>
@@ -580,7 +591,7 @@ const step=d=>{const w=tr.querySelector('.xp').offsetWidth+14;tr.scrollBy({left:
 
 
 /* ---------- gallery + lightbox ---------- */
-const G=[['scribe','סופר סת״ם כותב ספר תורה'],['tallit','חתן בר מצווה בטלית'],['chuppa','חופת טלית ושופרות על הפסגה'],['scribe-crowd','מבקרים צופים בסופר על מצדה'],['coffee-corner','פינת הקפה בבית חב״ד'],['mikve-pool','בור הטבילה במקווה'],['rabbi-rebbe','הרב אלהרר עם הרבי'],['shul-hall','אולם השיעורים בבית חב״ד'],['sderot','בית הספר לילדי שדרות'],['lecture','הרצאה לנופשים'],['deadsea-salt','גבישי מלח בחוף ים המלח'],['lounge','פינת הישיבה בבית חב״ד']];
+const G=[['hug','חיבוק של אבא וחתן בר מצווה על מצדה'],['scribe','סופר סת״ם כותב ספר תורה'],['tallit','חתן בר מצווה בטלית'],['chuppa','חופת טלית ושופרות על הפסגה'],['scribe-crowd','מבקרים צופים בסופר על מצדה'],['coffee-corner','פינת הקפה בבית חב״ד'],['mikve-pool','בור הטבילה במקווה'],['rabbi-rebbe','הרב אלהרר עם הרבי'],['shul-hall','אולם השיעורים בבית חב״ד'],['sderot','בית הספר לילדי שדרות'],['lecture','הרצאה לנופשים'],['deadsea-salt','גבישי מלח בחוף ים המלח'],['lounge','פינת הישיבה בבית חב״ד']];
 $('#mason').innerHTML=G.map(([f,a],i)=>`<button class="tap rv" style="--d:${i%3}" data-i="${i}" aria-label="הגדלת תמונה: ${a}"><img src="img/${f}.webp" alt="${a}" loading="lazy"></button>`).join('');
 const lb=$('#lb'),lbI=$('#lbI');let li=0;
 const show=i=>{li=(i+G.length)%G.length;lbI.src='img/'+G[li][0]+'.webp';lbI.alt=G[li][1];$('#lbC').textContent=G[li][1];lbI.style.transform='';lbI.style.opacity=1};
