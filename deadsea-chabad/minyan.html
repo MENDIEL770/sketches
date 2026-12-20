@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#660822">
+<title>הקפה עלינו, המניין עליך – בית חב״ד ים המלח</title>
+<meta name="claude:search" content="דף נחיתה של בית חב״ד ים המלח למניין בעין בוקק: קפה חינם, הרשמה למניין עם מונה חי של המתפללים הצפויים, זמני תפילה, ניווט ותמונות המקום. בעברית, מותאם לטלפון, עם גלילה מונפשת בבורדו וכתום.">
+<meta name="description" content="עוצרים בעין בוקק? הקפה עלינו, המניין עליך. בית חב״ד בקניון פטרה, קומה שנייה, חניה במקום.">
+<meta property="og:title" content="הקפה עלינו. המניין עליך.">
+<meta property="og:description" content="בית חב״ד ים המלח – קפה חינם ומניין בקניון פטרה, עין בוקק.">
+<meta property="og:image" content="https://www.deadsea-chabad.com/img/coffee-hero.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="page.css">
+<style>
+body{padding-bottom:calc(90px + var(--safe-b));background:#fff}
+/* ---------- scrollytelling hero ---------- */
+.story{position:relative;height:360vh;background:#1a0309}
+.story .pin{transform-origin:50% 0;will-change:transform}
+.story .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.story .bg{position:absolute;inset:0;background:url(img/coffee-hero.webp) center 70%/cover no-repeat;will-change:transform,filter;transform-origin:50% 60%}
+.story .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,3,14,.88) 0%,rgba(40,3,14,.55) 38%,rgba(40,3,14,0) 62%,rgba(40,3,14,.35) 100%);will-change:opacity}
+.story .lines{position:absolute;inset:0 0 auto 0;padding:96px 22px 0;z-index:2}
+.story h1{color:#fff;font-size:clamp(48px,14vw,104px);line-height:1;letter-spacing:-.03em}
+.story h1 span{display:block;will-change:transform,opacity}
+.story h1 .two{color:#F78B29}
+.story p.lead{color:rgba(255,255,255,.9);font-size:18px;max-width:460px;margin-top:16px;will-change:opacity,transform}
+.story .hint{position:absolute;bottom:calc(92px + var(--safe-b));left:50%;transform:translateX(-50%);color:rgba(255,255,255,.75);font-size:13px;display:flex;flex-direction:column;align-items:center;gap:4px;z-index:2}
+.story .hint i{width:2px;height:26px;background:linear-gradient(#fff,transparent);animation:drip 1.6s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.steam{position:absolute;left:47%;top:47%;width:120px;height:160px;margin-left:-60px;pointer-events:none;z-index:1;opacity:.55}
+.steam b{position:absolute;bottom:0;width:18px;height:90px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(255,255,255,.55),rgba(255,255,255,0) 70%);filter:blur(6px);animation:rise 4s ease-in infinite}
+.steam b:nth-child(1){left:28px}.steam b:nth-child(2){left:54px;animation-delay:1.3s}.steam b:nth-child(3){left:78px;animation-delay:2.6s}
+@keyframes rise{0%{transform:translateY(20px) scaleX(.6);opacity:0}30%{opacity:.9}100%{transform:translateY(-110px) scaleX(1.6);opacity:0}}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;transition:background .35s,box-shadow .35s}
+.topbar.solid{background:rgba(255,255,255,.9);backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);box-shadow:0 1px 0 var(--line)}
+.topbar .logo{height:38px;width:auto;border-radius:4px}
+.topbar a.nav{color:#fff;font-weight:600;font-size:15px;display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.16);padding:8px 14px;border-radius:999px;backdrop-filter:blur(8px)}
+.topbar.solid a.nav{color:var(--sea);background:var(--sand)}
+
+
+/* ---------- road scene: premium route map ---------- */
+.road{position:relative;z-index:3;height:300vh;margin-top:-100vh;background:#22040d;border-radius:28px 28px 0 0;box-shadow:0 -30px 60px -20px rgba(0,0,0,.6)}
+.road .pin{border-radius:28px 28px 0 0}
+.road .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(120% 80% at 50% 45%,#3a0716 0%,#22040d 60%,#160208 100%)}
+.road svg.map{position:absolute;inset:0;width:100%;height:100%;will-change:transform}
+.road .ttl{position:absolute;top:92px;inset-inline:0;padding:0 24px;z-index:3}
+.road .ttl .kicker{color:#F9A55A;letter-spacing:.02em}
+.road .ttl h2{font-size:clamp(34px,9vw,54px);margin:4px 0 0;color:#fff}
+.road .ttl p{color:rgba(255,255,255,.72);margin-top:8px;max-width:420px}
+.sign{position:absolute;left:50%;bottom:calc(150px + var(--safe-b));width:min(62vw,270px);z-index:4;opacity:0;pointer-events:none;transform-origin:50% 100%;will-change:transform,opacity}
+.sign img{display:block;width:100%;height:auto;border-radius:20px;position:relative;z-index:2;filter:drop-shadow(0 18px 28px rgba(0,0,0,.55))}
+.sign .poles{display:flex;justify-content:center;margin:-6px auto 0;height:70px;position:relative;z-index:1}
+.sign .poles i{display:block;width:10px;height:100%;border-radius:0 0 3px 3px;background:linear-gradient(90deg,#5a5a5a,#d9d9d9 45%,#7a7a7a)}
+.sign .ground{position:absolute;left:50%;bottom:-6px;width:40%;height:14px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(0,0,0,.55),rgba(0,0,0,0));z-index:0}
+.road .stops{position:absolute;bottom:calc(92px + var(--safe-b));inset-inline:16px;z-index:4;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;opacity:0;transform:translateY(12px);transition:opacity .6s .15s,transform .7s .15s cubic-bezier(.2,.8,.2,1)}
+.road.arrived .stops{opacity:1;transform:none}
+.road .stops span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font-weight:600;font-size:14px;padding:7px 13px;border-radius:999px;display:inline-flex;gap:6px;align-items:center}
+.road .stops svg{width:16px;height:16px;color:#F9A55A}
+@media (prefers-reduced-motion:reduce){.road{height:auto;margin-top:0}.road .pin{position:relative;height:100vh}.sign{opacity:1;transform:translateX(-50%)!important}.road .stops{opacity:1;transform:none}}
+/* ---------- live counter ---------- */
+.live{background:var(--sea);color:#fff;padding:56px 0 64px;position:relative;overflow:hidden}
+.live h2{color:#fff}
+.live .kicker{color:#F9A55A}
+.days{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:18px -20px 22px;padding:0 20px}
+.days::-webkit-scrollbar{display:none}
+.days button{flex:none;min-width:70px;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.1);color:#fff;text-align:center;line-height:1.2;transition:background .25s,transform .15s}
+.days button:active{transform:scale(.95)}
+.days button b{display:block;font-size:17px}
+.days button small{font-size:12.5px;opacity:.75}
+.days button.on{background:#fff;color:var(--sea)}
+.pray{display:grid;gap:12px}
+.pcard{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:18px}
+.pcard .row{display:flex;justify-content:space-between;align-items:baseline}
+.pcard h3{color:#fff;font-size:20px}
+.pcard time{font-size:15px;opacity:.85;font-variant-numeric:tabular-nums}
+.count{display:flex;align-items:baseline;gap:10px;margin:8px 0 12px}
+.count b{font-size:64px;line-height:1;font-weight:700;color:#F78B29;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.count span{opacity:.85}
+.seats{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
+.seats i{aspect-ratio:1;border-radius:50%;border:2px solid rgba(255,255,255,.3);transition:background .4s cubic-bezier(.2,.8,.2,1),border-color .4s,transform .4s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--k)*45ms)}
+.seats i.on{background:#F78B29;border-color:#F78B29;transform:scale(1.08)}
+.need{font-size:14px;opacity:.85;margin-top:10px}
+.live .cta{margin-top:20px}
+@media (min-width:760px){.pray{grid-template-columns:1fr 1fr}}
+
+/* ---------- coffee band (parallax) ---------- */
+.band{position:relative;height:120vh;overflow:hidden}
+.band .img{position:absolute;inset:-15% 0;background:url(img/coffee-corner.webp) center 30%/cover;will-change:transform}
+.band .card{position:absolute;inset:auto 16px 24px 16px;background:rgba(255,255,255,.9);backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);border-radius:24px;padding:22px;max-width:520px}
+.band .card h2{margin-top:2px}
+.perks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.perks span{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px}
+.perks svg{color:var(--amber);width:20px;height:20px}
+@media (min-width:760px){.band .card{inset:auto auto 40px 40px}}
+
+/* ---------- how it works: words that fill on scroll ---------- */
+.manifest{padding:70px 0}
+.manifest p{font-size:clamp(28px,7.4vw,46px);font-weight:700;line-height:1.25;letter-spacing:-.02em;color:var(--sea)}
+.manifest p span{opacity:.14;transition:opacity .25s}
+.manifest p span.lit{opacity:1}
+
+/* ---------- form ---------- */
+.join{background:var(--salt);padding:56px 0}
+.form{background:#fff;border:1px solid var(--line);border-radius:26px;padding:20px;display:grid;gap:16px;box-shadow:0 30px 60px -40px rgba(102,8,34,.45)}
+.form label.f{display:grid;gap:6px;font-weight:600;font-size:14.5px;color:var(--muted)}
+.form input[type=text],.form input[type=tel],.form input[type=date]{width:100%;font:inherit;font-size:16px;padding:13px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--salt);color:var(--ink);outline:none;min-height:48px}
+.form input:focus{border-color:var(--sea);background:#fff}
+.lbl{font-weight:600;font-size:14.5px;color:var(--muted);margin-bottom:6px}
+.toggles{display:flex;flex-wrap:wrap;gap:8px}
+.tg{position:relative}
+.tg input{position:absolute;opacity:0;pointer-events:none}
+.tg span{display:inline-flex;align-items:center;justify-content:center;min-width:48px;min-height:46px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);font-weight:600;background:#fff;transition:background .2s,color .2s,border-color .2s,transform .15s;cursor:pointer}
+.tg input:checked+span{background:var(--sea);border-color:var(--sea);color:#fff}
+.tg input:focus-visible+span{outline:3px solid var(--amber);outline-offset:2px}
+.tg span:active{transform:scale(.95)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--salt);border:1px solid var(--line);border-radius:16px;padding:4px}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0}
+.seg span{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;font-weight:600;font-size:14.5px;color:var(--muted);text-align:center;cursor:pointer;transition:background .2s,color .2s}
+.seg input:checked+span{background:#fff;color:var(--sea);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.sub:not(.on){display:none!important}.sub.on{animation:fade .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes fade{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:var(--ink)}
+.check input{width:22px;height:22px;accent-color:var(--sea);flex:none;margin-top:1px}
+.err{color:#B3261E;font-size:14px;font-weight:600;min-height:1em}
+.done{display:none;max-width:520px;margin:0 auto;border-radius:28px;overflow:hidden;background:#fff;box-shadow:0 40px 80px -40px rgba(102,8,34,.55),0 0 0 1px var(--line)}
+.done.on{display:block;animation:tkIn .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes tkIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+.tk-top{position:relative;text-align:center;color:#fff;padding:30px 22px 26px;background:linear-gradient(180deg,rgba(60,4,20,.55),rgba(60,4,20,.92)),url(img/coffee-hero.webp) center/cover}
+.tk-top .big{width:64px;height:64px;border-radius:50%;background:#F78B29;color:#fff;display:grid;place-items:center;margin:0 auto 12px;box-shadow:0 0 0 8px rgba(247,139,41,.22);animation:tkPop .55s .15s both cubic-bezier(.3,1.6,.5,1)}
+@keyframes tkPop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+.tk-top .big svg{width:32px;height:32px;stroke-width:2.6}
+.tk-k{font-size:13px;font-weight:700;letter-spacing:.06em;color:#F9A55A}
+.tk-top h2{color:#fff;margin:4px 0 14px;font-size:clamp(28px,7vw,38px)}
+.tk-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.tk-chips span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:5px 12px;border-radius:999px;font-size:14px;font-weight:600}
+.tk-cut{position:relative;height:0}
+.tk-cut i{position:absolute;inset-inline:22px;top:0;border-top:2px dashed var(--line)}
+.tk-cut::before,.tk-cut::after{content:"";position:absolute;top:-13px;width:26px;height:26px;border-radius:50%;background:var(--salt,#F6F1EC)}
+.tk-cut::before{right:-13px}.tk-cut::after{left:-13px}
+.tk-body{padding:22px 20px 20px}
+.tk-meter{display:flex;align-items:center;gap:16px}
+.tk-num{flex:none;display:flex;align-items:baseline;color:var(--sea)}
+.tk-num b{font-size:48px;line-height:1;font-weight:700}.tk-num span{font-size:18px;font-weight:600;color:var(--muted)}
+.tk-lbl{font-weight:600;color:var(--ink);margin-bottom:8px;font-size:15px}
+.seats{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}
+.seats i{height:10px;border-radius:999px;background:#EFE5E7;transform-origin:right;animation:seat .4s both cubic-bezier(.2,.8,.2,1)}
+.seats i.f{background:var(--sea)}.seats i.me{background:#F78B29}
+@keyframes seat{from{transform:scaleX(0)}to{transform:none}}
+.tk-note{color:var(--muted);margin:16px 0 0;font-size:15px;line-height:1.6}
+.tk-cta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.tk-cta .btn{min-height:52px;padding:10px 12px;font-size:16px;white-space:nowrap}
+.demo{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px}
+
+/* ---------- place ---------- */
+.place .facts{margin-top:0}
+.reel{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -20px;padding:4px 20px 8px}
+.reel::-webkit-scrollbar{display:none}
+.reel button{flex:0 0 78%;scroll-snap-align:center;border-radius:20px;overflow:hidden;background:var(--sand);aspect-ratio:4/5;position:relative}
+.reel button.w{aspect-ratio:4/3;flex-basis:86%}
+.reel img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.08);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.reel button.in img{transform:none}
+.reel figcaption{position:absolute;inset:auto 0 0 0;padding:26px 14px 12px;color:#fff;font-weight:600;font-size:14px;background:linear-gradient(transparent,rgba(26,3,9,.75));text-align:right}
+@media (min-width:760px){.reel button{flex-basis:32%}.reel button.w{flex-basis:44%}}
+.reel button::after{content:"";position:absolute;top:10px;left:10px;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.35) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7'/%3E%3C/svg%3E") center/17px no-repeat;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.reel button{cursor:zoom-in}
+.reel-ctl{display:flex;gap:8px;justify-content:flex-start;margin-top:8px}
+.reel-ctl button{width:44px;height:44px;border-radius:50%;background:var(--sand);color:var(--sea);display:grid;place-items:center}
+
+.stick{position:fixed;left:0;right:0;bottom:0;z-index:55;padding:10px 14px calc(10px + var(--safe-b));background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);display:grid;grid-template-columns:1.4fr 1fr;gap:8px;transform:translateY(110%);transition:transform .45s cubic-bezier(.32,.72,0,1)}
+.stick.on{transform:none}
+@media (prefers-reduced-motion:reduce){.story{height:auto}.story .pin{position:relative;height:88vh}.steam,.story .hint i{display:none}.band{height:auto}.band .img{position:relative;inset:auto;height:70vh}.band .card{position:relative;inset:auto;margin:-60px 16px 0}.manifest p span{opacity:1}.reel img{transform:none}}
+</style>
+<link rel="stylesheet" href="luxe.css">
+</head>
+<body>
+
+<div class="topbar" id="topbar">
+  <a href="index.html"><img class="logo" src="img/chabad-road.webp" alt="חב״ד על הדרך – תחנה לנשמה, כביש 90" style="height:42px"></a>
+  <a class="nav" href="#place"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>איך מגיעים</a>
+</div>
+
+<!-- 1. Scrollytelling hero -->
+<section class="story" id="story" style="padding:0">
+  <div class="pin">
+    <div class="bg" id="sBg" role="img" aria-label="כוס קפה מהביל מול ים המלח"></div>
+    <div class="steam" id="steam" aria-hidden="true"><b></b><b></b><b></b></div>
+    <div class="shade" id="sShade"></div>
+    <div class="lines">
+      <div class="kicker" style="color:#F9A55A" id="sKick">עוצרים בעין בוקק?</div>
+      <h1><span class="one" id="l1">הקפה עלינו.</span><span class="two" id="l2">המניין עליך.</span></h1>
+      <p class="lead" id="sLead">בית חב״ד ים המלח, בקניון פטרה. נכנסים, מתרעננים עם קפה – ומשלימים מניין.</p>
+    </div>
+    <div class="hint" id="sHint">גוללים<i></i></div>
+  </div>
+</section>
+
+
+<!-- 1b. Road scene: the stop halfway -->
+<section class="road" id="road" style="padding:0">
+  <div class="pin">
+    <svg class="map" id="map" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <radialGradient id="glow"><stop offset="0" stop-color="#F9A55A" stop-opacity=".9"/><stop offset="1" stop-color="#F9A55A" stop-opacity="0"/></radialGradient>
+        <linearGradient id="lakeG" x1="0" x2="1"><stop offset="0" stop-color="#5FB3B0" stop-opacity=".22"/><stop offset="1" stop-color="#5FB3B0" stop-opacity=".08"/></linearGradient>
+      </defs>
+      <g><path d="M-20 40 C80 10 140 80 220 40 S360 5 430 50" fill="none" stroke="#fff" stroke-opacity="0.08" stroke-width="1"/><path d="M-20 86 C80 56 140 126 220 86 S360 51 430 96" fill="none" stroke="#fff" stroke-opacity="0.05" stroke-width="1"/><path d="M-20 132 C80 102 140 172 220 132 S360 97 430 142" fill="none" stroke="#fff" stroke-opacity="0.08" stroke-width="1"/><path d="M-20 178 C80 148 140 218 220 178 S360 143 430 188" fill="none" stroke="#fff" stroke-opacity="0.05" stroke-width="1"/><path d="M-20 224 C80 194 140 264 220 224 S360 189 430 234" fill="none" stroke="#fff" stroke-opacity="0.08" stroke-width="1"/><path d="M-20 270 C80 240 140 310 220 270 S360 235 430 280" fill="none" stroke="#fff" stroke-opacity="0.05" stroke-width="1"/><path d="M-20 316 C80 286 140 356 220 316 S360 281 430 326" fill="none" stroke="#fff" stroke-opacity="0.08" stroke-width="1"/><path d="M-20 362 C80 332 140 402 220 362 S360 327 430 372" fill="none" stroke="#fff" stroke-opacity="0.05" stroke-width="1"/><path d="M-20 408 C80 378 140 448 220 408 S360 373 430 418" fill="none" stroke="#fff" stroke-opacity="0.08" stroke-width="1"/><path d="M-20 454 C80 424 140 494 220 454 S360 419 430 464" fill="none" stroke="#fff" stroke-opacity="0.05" stroke-width="1"/><path d="M-20 500 C80 470 140 540 220 500 S360 465 430 510" fill="none" stroke="#fff" stroke-opacity="0.08" stroke-width="1"/><path d="M-20 546 C80 516 140 586 220 546 S360 511 430 556" fill="none" stroke="#fff" stroke-opacity="0.05" stroke-width="1"/><path d="M-20 592 C80 562 140 632 220 592 S360 557 430 602" fill="none" stroke="#fff" stroke-opacity="0.08" stroke-width="1"/><path d="M-20 638 C80 608 140 678 220 638 S360 603 430 648" fill="none" stroke="#fff" stroke-opacity="0.05" stroke-width="1"/><path d="M-20 684 C80 654 140 724 220 684 S360 649 430 694" fill="none" stroke="#fff" stroke-opacity="0.08" stroke-width="1"/><path d="M-20 730 C80 700 140 770 220 730 S360 695 430 740" fill="none" stroke="#fff" stroke-opacity="0.05" stroke-width="1"/><path d="M-20 776 C80 746 140 816 220 776 S360 741 430 786" fill="none" stroke="#fff" stroke-opacity="0.08" stroke-width="1"/></g>
+      <path d="M250 250 C300 260 330 320 322 390 C316 450 300 500 262 540 C240 560 226 520 232 470 C238 420 226 380 236 330 C240 290 236 254 250 250Z" fill="url(#lakeG)" stroke="#7FC6C4" stroke-opacity=".35" stroke-width="1"/>
+      <text x="280" y="412" fill="#9fd3d1" fill-opacity=".55" font-size="11" font-weight="600" letter-spacing="1" text-anchor="middle" font-family="IBM Plex Sans Hebrew">ים המלח</text>
+      <path id="roadBase" d="M150 830 C140 720 210 680 200 600 C190 520 170 470 190 400 C210 330 180 280 170 200 C160 120 200 60 190 -30" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="2"/>
+      <path id="roadDash" d="M150 830 C140 720 210 680 200 600 C190 520 170 470 190 400 C210 330 180 280 170 200 C160 120 200 60 190 -30" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1" stroke-dasharray="2 7" transform="translate(9 0)"/>
+      <path id="roadPath" d="M150 830 C140 720 210 680 200 600 C190 520 170 470 190 400 C210 330 180 280 170 200 C160 120 200 60 190 -30" fill="none" stroke="#F78B29" stroke-width="2.5" stroke-linecap="round"/>
+      <g font-family="IBM Plex Sans Hebrew" font-size="11" font-weight="600" fill="#fff" fill-opacity=".7">
+        <circle cx="185" cy="78" r="3" fill="#fff" fill-opacity=".7"/><text x="175" y="82" text-anchor="end">טבריה</text>
+        <circle cx="166" cy="716" r="3" fill="#fff" fill-opacity=".7"/><text x="156" y="720" text-anchor="end">אילת</text>
+        <g transform="translate(118 560)"><rect x="-15" y="-10" width="30" height="20" rx="4" fill="none" stroke="#fff" stroke-opacity=".5"/><text y="4" text-anchor="middle" font-size="11">90</text></g>
+      </g>
+      <g id="stopMark" opacity="0"><circle r="26" fill="url(#glow)" opacity=".5"><animate attributeName="r" values="16;34;16" dur="2.4s" repeatCount="indefinite"/></circle><circle r="6" fill="#fff"/><circle r="3" fill="#660822"/><text x="-14" y="4" fill="#fff" font-size="12" font-weight="700" font-family="IBM Plex Sans Hebrew" direction="rtl" text-anchor="start">עין בוקק</text></g>
+      <g id="car"><circle r="16" fill="url(#glow)"/><circle r="4.5" fill="#fff"/></g>
+    </svg>
+    <div class="ttl">
+      <div class="kicker">באמצע כביש 90</div>
+      <h2>תחנה לנשמה</h2>
+      <p>בין אילת לטבריה, בדיוק באמצע הדרך – עוצרים לקפה ולמניין.</p>
+    </div>
+    <div class="sign" id="sign"><img src="img/chabad-road.webp" alt="חב״ד על הדרך – תחנה לנשמה, כביש 90"><div class="poles"><i></i></div><span class="ground"></span></div>
+    <div class="stops">
+      <span><svg class="i" viewBox="0 0 24 24"><path d="M4 8h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 9h2a2 2 0 0 1 0 4h-2"/></svg>קפה חינם</span>
+      <span><svg class="i" viewBox="0 0 24 24"><path d="M4 21V10l8-6 8 6v11M9 21v-6h6v6"/></svg>מניין</span>
+      <span><svg class="i" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg>חניה במקום</span>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Live counter -->
+<section class="live" id="live">
+  <div class="wrap">
+    <div class="kicker reveal">מונה חי</div>
+    <h2 class="reveal">מי כבר בדרך למניין</h2>
+    <div class="days" id="days" role="tablist" aria-label="בחירת יום"></div>
+    <div class="pray" id="pray"></div>
+    <div class="cta"><a class="btn btn-amber" href="#join">גם אני מגיע למניין</a></div>
+  </div>
+</section>
+
+<!-- 3. Manifest: words light up on scroll -->
+<section class="manifest">
+  <div class="wrap"><p id="manifest">בדרך לאילת או לטבריה, באמצע הנסיעה, עוצרים לרגע. קפה טרי, מים קרים, מזגן ופינת ישיבה. ואז עשרה יהודים, שעד לפני רגע לא הכירו, עומדים יחד לתפילה.</p></div>
+</section>
+
+<!-- 4. Coffee band -->
+<section class="band" id="band" style="padding:0">
+  <div class="img" id="bandImg" role="img" aria-label="פינת הקפה בבית חב״ד"></div>
+  <div class="card reveal">
+    <div class="kicker">פינת הקפה</div>
+    <h2>הכל מוכן, ועלינו</h2>
+    <div class="perks">
+      <span><svg class="i" viewBox="0 0 24 24"><path d="M4 8h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 9h2a2 2 0 0 1 0 4h-2M8 3v2M12 3v2"/></svg>קפה טרי</span>
+      <span><svg class="i" viewBox="0 0 24 24"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/></svg>מים קרים וחמים</span>
+      <span><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M9 10h.01M14 9h.01M12 14h.01M15 13h.01"/></svg>עוגיות וכיבוד</span>
+      <span><svg class="i" viewBox="0 0 24 24"><path d="M3 10h18M5 10v8M19 10v8M3 18h18M7 6h10"/></svg>פינת ישיבה ממוזגת</span>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Prayer times + place -->
+<section class="place" id="place">
+  <div class="wrap">
+    <div class="kicker reveal">איך מגיעים</div>
+    <h2 class="reveal">קניון פטרה, עין בוקק</h2>
+    <div class="facts">
+      <div class="fact reveal" style="--i:0"><svg class="i" viewBox="0 0 24 24"><path d="M4 21V5l8-3 8 3v16M4 13h16M9 21v-4h6v4"/></svg><b>קומה שנייה</b><span>בקניון פטרה</span></div>
+      <div class="fact reveal" style="--i:1"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg><b>חניה במקום</b><span>חונים ועולים</span></div>
+      <div class="fact reveal" style="--i:2"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b dir="ltr" style="text-align:right">8:00–20:00</b><span>ימים א׳–ה׳</span></div>
+      <div class="fact reveal" style="--i:3"><svg class="i" viewBox="0 0 24 24"><path d="M4 8h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 9h2a2 2 0 0 1 0 4h-2"/></svg><b>קפה חינם</b><span>לכל מי שנכנס</span></div>
+    </div>
+    <div class="cta">
+      <a class="btn btn-sea" href="https://waze.com/ul?q=%D7%A7%D7%A0%D7%99%D7%95%D7%9F%20%D7%A4%D7%98%D7%A8%D7%94%20%D7%A2%D7%99%D7%9F%20%D7%91%D7%95%D7%A7%D7%A7&navigate=yes" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8z"/></svg>ניווט בוויז</a>
+      <a class="btn btn-line" href="https://share.google/nyRjU9ZMOKs30QXuZ" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>פתיחה בגוגל מפות</a>
+    </div>
+
+    <h3 class="reveal" style="margin:34px 0 8px;font-size:24px">זמני התפילה היום</h3>
+    <p class="note reveal" id="tDate" style="margin:0 0 10px"></p>
+    <div class="zm reveal" id="times"></div>
+    <p class="note">מנחה נקבעת 20 דק׳ לפני השקיעה של אותו יום, ומעריב מיד אחריה. בית חב״ד סגור בשבתות ובחגים.</p>
+  </div>
+</section>
+
+<!-- 6. Gallery reel -->
+<section style="padding-top:10px">
+  <div class="wrap">
+    <div class="kicker reveal">המקום</div>
+    <h2 class="reveal">ככה זה נראה</h2>
+    <div class="reel" id="gal">
+      <button class="w"><img src="img/shul-hall.webp" alt="בית הכנסת – ארון הקודש ושורות הכיסאות" loading="lazy"><figcaption>בית הכנסת</figcaption></button>
+      <button><img src="img/coffee.webp" alt="פינת הקפה – מכונת קפה, מתקן מים ועוגיות" loading="lazy"><figcaption>פינת הקפה</figcaption></button>
+      <button><img src="img/lounge.webp" alt="פינת הישיבה עם ספות ומסך" loading="lazy"><figcaption>פינת ישיבה</figcaption></button>
+      <button class="w"><img src="img/hall-side.webp" alt="אולם השיעורים וההתוועדויות" loading="lazy"><figcaption>אולם שיעורים והתוועדויות</figcaption></button>
+      <button class="w"><img src="img/shul-corner.webp" alt="עמדת ספרים ותפילין" loading="lazy"><figcaption>ספרים ותפילין</figcaption></button>
+    </div>
+    <div class="reel-ctl"><button id="rPrev" aria-label="הקודמת"><svg class="i" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button><button id="rNext" aria-label="הבאה"><svg class="i" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button></div>
+  </div>
+</section>
+
+<!-- 7. Join form -->
+<section class="join" id="join">
+  <div class="wrap" style="max-width:620px">
+    <div class="kicker reveal">הצטרפות למניין</div>
+    <h2 class="reveal">תגיד שאתה בא – ונספור אותך</h2>
+    <p class="reveal" style="color:var(--muted);margin:-4px 0 16px">כל מי שנרשם מופיע במונה, וכך כולם יודעים שיהיה מניין. לפני התפילה נשלח לך תזכורת: כמה מתפללים כבר בדרך ושמחכים לך.</p>
+
+    <form class="form reveal" id="joinForm" novalidate>
+      <label class="f">שם<input type="text" name="name" autocomplete="name" required maxlength="60" placeholder="איך קוראים לך?"></label>
+      <label class="f">טלפון נייד<input type="tel" name="phone" autocomplete="tel" inputmode="tel" required placeholder="050-0000000" dir="ltr" style="text-align:right"></label>
+      <div><div class="lbl">לאיזו תפילה?</div>
+        <div class="toggles">
+          <label class="tg"><input type="checkbox" name="prayers" value="shacharit" checked><span>שחרית</span></label>
+          <label class="tg"><input type="checkbox" name="prayers" value="mincha" checked><span>מנחה ומעריב</span></label>
+        </div></div>
+      <div><div class="lbl">מתי אתה באזור?</div>
+        <div class="seg" role="radiogroup">
+          <label><input type="radio" name="mode" value="today" checked><span id="todayLbl">רק היום</span></label>
+          <label><input type="radio" name="mode" value="daily"><span>כל יום</span></label>
+          <label><input type="radio" name="mode" value="weekdays"><span>ימים מסוימים</span></label>
+          <label><input type="radio" name="mode" value="range"><span>מתאריך עד תאריך</span></label>
+        </div>
+        <div class="sub" id="subWeekdays" style="margin-top:10px"><div class="toggles">
+          <label class="tg"><input type="checkbox" name="wd" value="0"><span>א׳</span></label>
+          <label class="tg"><input type="checkbox" name="wd" value="1"><span>ב׳</span></label>
+          <label class="tg"><input type="checkbox" name="wd" value="2"><span>ג׳</span></label>
+          <label class="tg"><input type="checkbox" name="wd" value="3"><span>ד׳</span></label>
+          <label class="tg"><input type="checkbox" name="wd" value="4"><span>ה׳</span></label>
+        </div></div>
+        <div class="sub row2" id="subRange" style="margin-top:10px">
+          <label class="f">מתאריך<input type="date" name="from"></label>
+          <label class="f">עד תאריך<input type="date" name="to"></label>
+        </div>
+        <p class="note" id="modeNote">בימים א׳–ה׳. בשבתות ובחגים בית חב״ד סגור.</p>
+      </div>
+      <label class="check"><input type="checkbox" name="reminders" checked>שלחו לי תזכורת בוואטסאפ לפני התפילה, עם מספר המתפללים שכבר בדרך</label>
+      <div class="err" id="err" role="alert"></div>
+      <button class="btn btn-amber" type="submit" id="sub" style="font-size:18px;min-height:54px">אני מצטרף למניין</button>
+    </form>
+
+    <div class="done" id="done" aria-live="polite">
+      <div class="tk-top">
+        <div class="big"><svg class="i" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div>
+        <div class="tk-k">אתה ברשימה</div>
+        <h2 id="doneTitle">נספרת!</h2>
+        <div class="tk-chips" id="doneChips"></div>
+      </div>
+      <div class="tk-cut"><i></i></div>
+      <div class="tk-body">
+        <div class="tk-meter"><div class="tk-num"><b id="doneN">1</b><span>/10</span></div><div><div class="tk-lbl" id="doneLbl"></div><div class="seats" id="doneSeats"></div></div></div>
+        <p class="tk-note" id="doneText"></p>
+        <div class="tk-cta">
+          <a class="btn btn-amber" id="shareBtn" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-13.4 7.9L3 21l1.2-4.4A9 9 0 1 1 21 12z"/></svg>תביא עוד אחד</a>
+          <a class="btn btn-line" href="#place"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>איך מגיעים</a>
+        </div>
+      </div>
+    </div>
+    <p class="demo" id="demo" hidden>מצב הדגמה: המספרים במונה לדוגמה, וההרשמות נשמרות רק בדפדפן הזה – עד שיחובר מסד הנתונים.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <b style="color:#fff">בית חב״ד ים המלח – מצדה</b>
+    <p>קניון פטרה, קומה שנייה, עין בוקק · 054-777-0695 · <a href="index.html">לאתר בית חב״ד</a></p>
+    <p style="margin-top:14px;font-size:13px">האתר פותח ועוצב ע״י <a href="https://wa.me/972535035770" target="_blank" rel="noopener">מענדי אלהרר</a> · פיתוח ובניית מערכות ואתרים</p>
+    <p style="margin-top:8px;font-size:13px"><a href="accessibility.html">הצהרת נגישות</a> · <a href="terms.html">תנאי שימוש</a> · <a href="privacy.html">מדיניות פרטיות</a></p>
+  </div>
+</footer>
+
+<div class="stick" id="stick">
+  <a class="btn btn-amber" href="#join">אני מגיע למניין</a>
+  <a class="btn btn-line" href="https://waze.com/ul?q=%D7%A7%D7%A0%D7%99%D7%95%D7%9F%20%D7%A4%D7%98%D7%A8%D7%94%20%D7%A2%D7%99%D7%9F%20%D7%91%D7%95%D7%A7%D7%A7&navigate=yes" target="_blank" rel="noopener">ניווט</a>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="תמונה מוגדלת"><img id="lbi" alt=""><div class="ctl">
+  <button id="lbn" aria-label="הבאה"><svg class="i" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <button id="lbx" aria-label="סגירה"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button id="lbp" aria-label="הקודמת"><svg class="i" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+</div></div>
+
+<script src="i18n.js"></script>
+<script src="hebcal.min.js"></script>
+<script>
+{
+/* ======== settings ======== */
+// Fill these two after the Supabase table is created (see backend/minyan.sql). Empty = demo mode.
+const SUPABASE_URL = '';
+const SUPABASE_KEY = '';
+// Shacharit is a fixed time; Mincha+Maariv is N minutes before sunset in Ein Bokek.
+const TIMES = {shacharit:{label:'שחרית',fixed:'08:15'}, mincha:{label:'מנחה ומעריב',sunsetOffset:-20}};
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const DAYN=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'], DS=['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'];
+const TZ='Asia/Jerusalem';
+const ymd=d=>new Intl.DateTimeFormat('en-CA',{timeZone:TZ}).format(d);
+const hm=d=>d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:TZ});
+const dowOf=s=>new Date(s+'T12:00:00Z').getUTCDay();
+const live=!!(SUPABASE_URL&&SUPABASE_KEY);
+
+/* ======== prayer times ======== */
+let loc=null;try{const {Location}=window.hebcal;loc=new Location(31.2006,35.3628,true,TZ,'עין בוקק','IL')}catch(e){}
+function prayerTime(key,dayStr){
+  const t=TIMES[key];
+  if(t.fixed)return t.fixed;
+  try{const {Zmanim}=window.hebcal;const z=new Zmanim(loc,new Date(dayStr+'T12:00:00Z'),false);const s=z.sunset();return hm(new Date(s.getTime()+t.sunsetOffset*60000))}catch(e){return '—'}
+}
+function toDate(day,hhmm){if(!/^\d\d:\d\d$/.test(hhmm||''))return null;const g=new Date(day+'T'+hhmm+':00Z');const off=Date.parse(g.toLocaleString('sv-SE',{timeZone:TZ}).replace(' ','T')+'Z')-g.getTime();return new Date(g.getTime()-off)}
+function renderTimes(){
+  const d=ymd(new Date());let rows=[];
+  try{const {Zmanim,HDate}=window.hebcal;const z=new Zmanim(loc,new Date(d+'T12:00:00Z'),false);
+    $('#tDate').textContent=new HDate(new Date()).renderGematriya(true).replace(/[\u0591-\u05C7]/g,'')+' · יום '+DAYN[dowOf(d)];
+    rows=[['הנץ החמה',z.sunrise()],['שחרית',toDate(d,prayerTime('shacharit',d)),1],['מנחה ומעריב',toDate(d,prayerTime('mincha',d)),1],['שקיעה',z.sunset()]].filter(r=>r[1]).sort((a,b)=>a[1]-b[1]);
+  }catch(e){}
+  rows.sort((a,b)=>a[1]-b[1]);
+  const now=Date.now(),open=dowOf(d)<=4,nx=rows.findIndex(r=>r[1].getTime()>now&&(open||!r[2]));
+  $('#times').innerHTML=rows.map(([n,t],i)=>`<div class="${i===nx?'next':''}"><span>${n}${i===nx?' · הבא':''}</span><b>${hm(t)}</b></div>`).join('');
+}
+setInterval(renderTimes,60000);
+/* ======== data layer ======== */
+const LKEY='minyan-demo-v1';
+const localAll=()=>{try{return JSON.parse(localStorage.getItem(LKEY))||[]}catch(e){return[]}};
+function expectedOn(s,day){
+  const w=dowOf(day); if(w>4)return false;
+  if(s.mode==='daily')return day>=s.created;
+  if(s.mode==='weekdays')return day>=s.created&&s.weekdays.includes(w);
+  return day>=s.date_from&&day<=s.date_to;
+}
+async function getCounts(days){
+  if(live){
+    const r=await fetch(SUPABASE_URL+'/rest/v1/rpc/minyan_counts',{method:'POST',headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify({start_date:days[0],days:14})});
+    const rows=await r.json(); const m={};
+    (Array.isArray(rows)?rows:[]).forEach(x=>{(m[x.day]=m[x.day]||{})[x.prayer]=x.expected});
+    return m;
+  }
+  // demo only: sample numbers so the preview looks alive. Never used once Supabase is connected.
+  const SAMPLE={shacharit:[6,4,7,3,5],mincha:[8,5,9,4,6]};
+  const all=localAll(),m={};
+  days.forEach((d,i)=>{m[d]={shacharit:SAMPLE.shacharit[i%5],mincha:SAMPLE.mincha[i%5]};all.forEach(s=>{if(expectedOn(s,d))s.prayers.forEach(p=>m[d][p]++)})});
+  return m;
+}
+async function saveSignup(rec){
+  if(live){
+    const r=await fetch(SUPABASE_URL+'/rest/v1/minyan_signups',{method:'POST',headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(rec)});
+    if(!r.ok)throw new Error(await r.text());
+    return;
+  }
+  const all=localAll();all.push({...rec,created:ymd(new Date())});try{localStorage.setItem(LKEY,JSON.stringify(all))}catch(e){}
+}
+
+/* ======== live counter UI ======== */
+function openDays(n){const out=[];let d=new Date();for(let i=0;out.length<n&&i<14;i++){const s=ymd(new Date(d.getTime()+i*864e5));if(dowOf(s)<=4)out.push(s)}return out}
+const DAYS=openDays(5); let sel=DAYS[0], counts={};
+function renderDays(){
+  const today=ymd(new Date());
+  $('#days').innerHTML=DAYS.map((d,i)=>{const dd=new Date(d+'T12:00:00Z');return `<button role="tab" aria-selected="${d===sel}" class="${d===sel?'on':''}" data-d="${d}"><b>${d===today?'היום':i===1&&dowOf(d)===(dowOf(today)+1)%7?'מחר':'יום '+DS[dowOf(d)]}</b><small>${dd.getUTCDate()}.${dd.getUTCMonth()+1}</small></button>`}).join('');
+  $$('#days button').forEach(b=>b.onclick=()=>{sel=b.dataset.d;renderDays();renderPray(true)});
+}
+let shown={};
+function countUp(el,to){
+  const from=+el.dataset.v||0; el.dataset.v=to;
+  if(RM||from===to){el.textContent=to;return}
+  const t0=performance.now(),dur=700;
+  const step=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=Math.round(from+(to-from)*e);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step);
+}
+function renderPray(animate){
+  const c=counts[sel]||{shacharit:0,mincha:0};
+  const first=!$('#pray').children.length;
+  if(first){
+    $('#pray').innerHTML=['shacharit','mincha'].map(k=>`<div class="pcard reveal" data-k="${k}"><div class="row"><h3>${TIMES[k].label}</h3><time></time></div><div class="count"><b data-v="0">0</b><span>מתפללים בדרך</span></div><div class="seats">${Array.from({length:10},(_,i)=>`<i style="--k:${i}"></i>`).join('')}</div><p class="need"></p></div>`).join('');
+    $$('#pray .reveal').forEach(el=>io.observe(el));
+  }
+  $$('#pray .pcard').forEach(card=>{
+    const k=card.dataset.k,n=c[k]||0;
+    card.querySelector('time').textContent=prayerTime(k,sel);
+    if(card.classList.contains('in')||animate)countUp(card.querySelector('.count b'),n);
+    card.querySelectorAll('.seats i').forEach((s,i)=>s.classList.toggle('on',(card.classList.contains('in')||animate)&&i<Math.min(n,10)));
+    card.querySelector('.need').textContent=n>=10?'יש מניין! בואו להצטרף.':n===0?'עוד לא נרשם אף אחד – תהיה הראשון.':`עוד ${10-n} ויש מניין.`;
+  });
+}
+async function refresh(){try{counts=await getCounts(DAYS)}catch(e){counts={}}renderPray(false)}
+
+/* ======== reveal ======== */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);if(e.target.classList.contains('pcard'))renderPray(true)}}),{threshold:.2});
+$$('.reveal').forEach(el=>io.observe(el));
+const reelIo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');reelIo.unobserve(e.target)}}),{threshold:.4});
+$$('#gal button').forEach(b=>reelIo.observe(b));
+
+/* ======== manifest words ======== */
+const man=$('#manifest');man.innerHTML=man.textContent.split(' ').map(w=>`<span>${w}</span>`).join(' ');
+const words=[...man.children];
+
+/* ======== scroll engine ======== */
+const storyPin=document.querySelector('#story .pin'),story=$('#story'),bg=$('#sBg'),shade=$('#sShade'),l1=$('#l1'),l2=$('#l2'),lead=$('#sLead'),kick=$('#sKick'),hint=$('#sHint'),steam=$('#steam');
+const road=$('#road'),rPath=$('#roadPath'),rDash=$('#roadDash'),car=$('#car'),stopMark=$('#stopMark'),sign=$('#sign'),map=$('#map'),rLen=rPath.getTotalLength();
+{const sp0=rPath.getPointAtLength(rLen*.5);stopMark.setAttribute('transform',`translate(${sp0.x} ${sp0.y})`)}
+const stopDot=stopMark.querySelectorAll('circle')[1];
+function placeSign(){const box=sign.offsetParent;if(!box)return;const r=box.getBoundingClientRect(),d=stopDot.getBoundingClientRect();if(!d.width)return;
+  sign.style.left=(d.left+d.width/2-r.left)+'px';sign.style.bottom=(r.bottom-(d.top+d.height/2)-4)+'px'}
+placeSign();addEventListener('resize',placeSign);
+const band=$('#band'),bandImg=$('#bandImg'),topbar=$('#topbar'),stick=$('#stick'),join=$('#join');
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+let tick=false;
+function frame(){
+  const vh=innerHeight,y=scrollY;
+  // hero: 0..1 over the pinned distance
+  const r=story.getBoundingClientRect(),p=clamp(-r.top/(r.height-vh));
+  if(!RM){
+    bg.style.transform=`scale(${1.18-.18*ease(p)}) translateY(${p*-4}%)`;
+    bg.style.filter=`saturate(${1+p*.2}) brightness(${1-p*.25})`;
+    const a=clamp(p/.25),b=clamp((p-.2)/.25),cover=clamp((p-.615)/.385);
+    storyPin.style.transform=`scale(${1-.08*cover})`;storyPin.style.filter=`brightness(${1-.55*cover})`;storyPin.style.borderRadius=cover>0?'28px':'0';
+    l1.style.transform=`translateY(${-ease(a)*6}px)`;
+    
+    l2.style.transform=`translateY(${(1-ease(b))*60}px) scale(${.92+.08*ease(b)})`;l2.style.opacity=b;
+    lead.style.opacity=clamp((p-.42)/.15);lead.style.transform=`translateY(${(1-clamp((p-.42)/.15))*20}px)`;
+    shade.style.opacity=1; hint.style.opacity=1-clamp(p*6); steam.style.opacity=.55*(1-clamp(p*2.2));
+  }
+
+  // road scene
+  const rr=road.getBoundingClientRect(),rp=clamp(-rr.top/(rr.height-vh));
+  const drive=RM?1:clamp(rp/.55), arrive=RM?1:clamp((rp-.52)/.22);
+  const L=rLen*(.06+.44*ease(drive));
+  const pt=rPath.getPointAtLength(L);
+  car.setAttribute('transform',`translate(${pt.x} ${pt.y})`);
+  rPath.style.strokeDasharray=rLen;rPath.style.strokeDashoffset=rLen-L;
+  stopMark.setAttribute('opacity',clamp((drive-.8)/.2));
+  car.style.opacity=1-clamp((drive-.9)/.1);
+  const se=ease(arrive);
+  placeSign();sign.style.opacity=se;
+  const wob=arrive<1?Math.sin(arrive*Math.PI*2.2)*(1-arrive)*7:0;
+  sign.style.transform=`translateX(-50%) translateY(${(1-se)*-160}px) rotate(${wob}deg)`;
+  road.classList.toggle('arrived',arrive>.8);
+  map.style.transform=RM?'':`scale(${1.05+.1*ease(drive)})`;
+  topbar.classList.toggle('solid',r.bottom<70);
+  // band parallax
+  const br=band.getBoundingClientRect();
+  if(!RM&&br.top<vh&&br.bottom>0){const q=(vh-br.top)/(vh+br.height);bandImg.style.transform=`translateY(${(q-.5)*-18}%) scale(1.05)`}
+  // manifest words
+  const mr=man.getBoundingClientRect(),mp=clamp((vh*.85-mr.top)/(mr.height+vh*.35));
+  const lit=RM?words.length:Math.floor(mp*words.length*1.05);
+  words.forEach((w,i)=>w.classList.toggle('lit',i<lit));
+  // sticky CTA: after hero, hidden over the form
+  const jr=join.getBoundingClientRect();
+  stick.classList.toggle('on',p>=.6&&!(jr.top<vh*.8&&jr.bottom>vh*.2));
+  tick=false;
+}
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(frame)}},{passive:true});
+addEventListener('resize',frame);
+
+/* ======== form ======== */
+const f=$('#joinForm');
+function syncMode(){const m=f.mode.value;$('#subWeekdays').classList.toggle('on',m==='weekdays');$('#subRange').classList.toggle('on',m==='range')}
+$$('input[name=mode]').forEach(r=>r.addEventListener('change',syncMode));
+f.from.min=f.to.min=ymd(new Date());
+f.addEventListener('submit',async e=>{
+  e.preventDefault();$('#err').textContent='';
+  const name=f.name.value.trim(),phone=f.phone.value.replace(/[^\d+]/g,'');
+  const prayers=$$('input[name=prayers]:checked').map(x=>x.value),modeSel=f.mode.value;
+  const mode=modeSel==='today'?'range':modeSel;
+  if(modeSel==='today'){f.from.value=f.to.value=DAYS[0]}
+  const weekdays=$$('input[name=wd]:checked').map(x=>+x.value);
+  if(name.length<2)return $('#err').textContent='נא למלא שם.';
+  if(!/^(\+?972|0)5\d{8}$/.test(phone))return $('#err').textContent='נא למלא מספר נייד תקין.';
+  if(!prayers.length)return $('#err').textContent='בחר לפחות תפילה אחת.';
+  if(modeSel==='weekdays'&&!weekdays.length)return $('#err').textContent='בחר באילו ימים אתה מגיע.';
+  if(modeSel==='range'&&(!f.from.value||!f.to.value||f.to.value<f.from.value))return $('#err').textContent='בחר תאריך התחלה ותאריך סיום.';
+  const rec={name,phone,prayers,mode,weekdays:mode==='weekdays'?weekdays:null,date_from:mode==='range'?f.from.value:null,date_to:mode==='range'?f.to.value:null,reminders:f.reminders.checked};
+  $('#sub').disabled=true;$('#sub').textContent='שומר…';
+  try{await saveSignup(rec)}catch(err){$('#err').textContent='משהו השתבש. נסו שוב או כתבו לנו בוואטסאפ 054-777-0695.';$('#sub').disabled=false;$('#sub').textContent='אני מצטרף למניין';return}
+  await refresh();
+  const first=DAYS.find(d=>{const s={...rec,created:ymd(new Date())};return expectedOn(s,d)})||sel;
+  const c=counts[first]||{};const n=Math.max(...prayers.map(p=>c[p]||0),1);
+  $('#doneTitle').textContent=`נספרת, ${name.split(' ')[0]}!`;
+  const dayTxt=first===ymd(new Date())?'היום':'יום '+DAYN[dowOf(first)];
+  $('#doneChips').innerHTML=[dayTxt,...prayers.map(p=>TIMES[p].label+' · '+prayerTime(p,first))].map(x=>`<span>${x}</span>`).join('');
+  $('#doneN').textContent=Math.min(n,10);
+  $('#doneLbl').textContent=n>=10?'יש מניין! 🙌'.replace(' 🙌',''):`עוד ${10-n} ויש מניין`;
+  $('#doneSeats').innerHTML=Array.from({length:10},(_,i)=>`<i class="${i<n-1?'f':i===n-1?'me':''}" style="animation-delay:${.25+i*.05}s"></i>`).join('');
+  $('#doneText').textContent=(rec.reminders?'נשלח לך תזכורת לפני התפילה. ':'')+'כל חבר שתביא מקרב את המניין.';
+  const shareTxt=`אני מגיע למניין בבית חב״ד ים המלח, קניון פטרה בעין בוקק. הקפה עליהם ☕ בוא גם אתה: ${location.href.split('#')[0]}`;
+  $('#shareBtn').href='https://wa.me/?text='+encodeURIComponent(shareTxt);
+  f.style.display='none';$('#done').classList.add('on');
+  sel=first;renderDays();renderPray(true);
+});
+
+/* ======== gallery reel + lightbox ======== */
+const reel=$('#gal'),items=[...reel.children];
+const go=d=>{const w=items[0].getBoundingClientRect().width+10;reel.scrollBy({left:d*w*-1,behavior:RM?'auto':'smooth'})};
+$('#rNext').onclick=()=>go(1);$('#rPrev').onclick=()=>go(-1);
+let li=0;const imgs=items.map(b=>b.querySelector('img'));
+const show=i=>{li=(i+imgs.length)%imgs.length;$('#lbi').src=imgs[li].src;$('#lbi').alt=imgs[li].alt};
+const open=i=>{show(i);const lb=$('#lb');lb.classList.add('open');requestAnimationFrame(()=>lb.classList.add('show'));document.body.style.overflow='hidden'};
+const close=()=>{const lb=$('#lb');lb.classList.remove('show');setTimeout(()=>lb.classList.remove('open'),250);document.body.style.overflow=''};
+items.forEach((b,i)=>b.addEventListener('click',()=>open(i)));
+$('#lbx').onclick=close;$('#lbn').onclick=()=>show(li+1);$('#lbp').onclick=()=>show(li-1);
+$('#lb').addEventListener('click',e=>{if(e.target.id==='lb')close()});
+/* autoplay when the gallery is on screen; pauses after a touch */
+{let vis=false,hold=0;new IntersectionObserver(es=>{vis=es[0].isIntersecting},{threshold:.5}).observe(reel);
+ ['pointerdown','wheel','touchstart'].forEach(ev=>reel.addEventListener(ev,()=>{hold=Date.now()+8000},{passive:true}));
+ $('#rNext').addEventListener('click',()=>{hold=Date.now()+8000});$('#rPrev').addEventListener('click',()=>{hold=Date.now()+8000});
+ setInterval(()=>{if(!vis||RM||document.hidden||Date.now()<hold||$('#lb').classList.contains('open'))return;
+   if(Math.abs(reel.scrollLeft)+reel.clientWidth>=reel.scrollWidth-8)reel.scrollTo({left:0,behavior:'smooth'});else go(1)},3200);}
+document.addEventListener('keydown',e=>{if(!$('#lb').classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(li+1);if(e.key==='ArrowRight')show(li-1)});
+
+/* ======== init ======== */
+{const t=ymd(new Date());if(DAYS[0]!==t)$('#todayLbl').textContent='רק ביום '+DS[dowOf(DAYS[0])]}
+if(!live)$('#demo').hidden=false;
+renderTimes();renderDays();renderPray(false);refresh();frame();
+setInterval(refresh,60000);
+}
+</script>
+<script src="closing.js"></script>
+</body>
+</html>

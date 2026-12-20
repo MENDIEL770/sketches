@@ -1,0 +1,55 @@
+/* inner pages in the brand "quiet premium" look (matches index.html) */
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@100;200;300;400;500;600;700&display=swap");
+:root{--sea:#660822;--sea-2:#7A1531;--salt:#FBF7F3;--sand:#F4ECE6;--amber:#F78B29;--ink:#2A0A12;--muted:#7C6066;--line:rgba(102,8,34,.14);--teal:#660822}
+body{background:var(--salt)!important;color:var(--ink);font-weight:300;line-height:1.65}
+b,strong{font-weight:500}
+h1,h2{font-weight:200!important;letter-spacing:-.02em!important;line-height:1.05!important;color:var(--ink)}
+h2{font-size:clamp(32px,5.4vw,60px)!important;margin:4px 0 18px}
+h3{font-weight:400!important;color:var(--ink)}
+.hero h1,.cap h1,.vid-hero h1{color:#fff!important;font-size:clamp(40px,8vw,88px)!important}
+.kicker{display:block!important;font-size:.78rem!important;font-weight:500!important;letter-spacing:.08em;color:var(--amber)!important;margin-bottom:10px}
+.cap .kicker{color:#F78B29!important}
+section{padding:clamp(56px,9vw,120px) 0}
+.wrap{max-width:1100px}
+
+/* header: glass bar */
+.top{background:rgba(251,247,243,.72)!important;backdrop-filter:blur(18px) saturate(1.4)!important;-webkit-backdrop-filter:blur(18px) saturate(1.4)!important;border-bottom:0!important}
+.top .wrap{height:64px}
+
+/* hero: dark graded scrim, warm photo */
+.hero::after{background:linear-gradient(to top,rgba(20,6,10,.85) 0%,rgba(20,6,10,.4) 40%,rgba(20,6,10,0) 70%)!important}
+.hero .cap p,.cap p{font-weight:300;color:rgba(255,255,255,.86)!important;text-shadow:0 1px 14px rgba(0,0,0,.35)}
+.hero h1{text-shadow:0 2px 26px rgba(0,0,0,.35)}
+
+/* buttons: pills, 54px */
+.btn{min-height:54px!important;padding:0 26px!important;font-weight:500!important;border-radius:999px!important}
+.btn:active,.tap:active{transform:scale(.96)}
+.btn-amber{background:var(--amber)!important;color:#1A0508!important}
+.btn-sea{background:var(--sea)!important;color:#fff!important}
+.btn-line{background:transparent!important;border:1px solid currentColor!important;color:var(--sea)!important}
+
+/* surfaces: soft cream cards, no outlines, no heavy shadows */
+.card,.info,.fact,.step,.site,.hotel,.lg,.zm>*,.facts>*,.time-box,.place-card,.done,.rf>div,.note,.support,.cform,details{
+  background:var(--sand)!important;border:0!important;box-shadow:none!important;border-radius:22px!important}
+.support{background:var(--sea)!important;color:#fff}
+.support h2{color:#fff!important}
+.support .btn-line{color:#fff!important}
+details summary{font-weight:400}
+img,.gal button,.ph,.eruv-map,.scans img,.beachpics img,.reel button,.vid{border-radius:20px}
+.hero img,.vid-hero img,.cap img{border-radius:0}
+.list li{font-weight:300}
+.chipnav a{border-radius:999px!important;border:1px solid var(--line)!important;background:transparent!important}
+.chipnav a.on{background:var(--sea)!important;color:#fff!important}
+
+/* bottom action bar: glass pill */
+.bar{background:rgba(251,247,243,.7)!important;backdrop-filter:blur(20px) saturate(1.4)!important;-webkit-backdrop-filter:blur(20px) saturate(1.4)!important;border-top:0!important;box-shadow:none!important}
+
+/* footer */
+footer{background:#14060A!important;color:rgba(255,255,255,.72)!important}
+footer b{color:#fff!important;font-weight:400}
+footer a{color:#F78B29!important}
+
+/* reveal: rise + blur (Apple-like) */
+.reveal{transform:translateY(34px);filter:blur(6px);transition:opacity 1s cubic-bezier(.22,1,.36,1),transform 1s cubic-bezier(.22,1,.36,1),filter 1s cubic-bezier(.22,1,.36,1)!important}
+.reveal.in{filter:none}
+@media (prefers-reduced-motion:reduce){.reveal{transform:none;filter:none}}

@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-mode="sunrise">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>בית חב״ד ים המלח ומצדה – גרסה ד</title>
+<meta name="claude:search" content="גרסה שקטה ויוקרתית של אתר בית חב״ד ים המלח: צילום מצדה על כל המסך, מניפסט שנדלק בגלילה, קרוסלת חוויות, ציר זמן של בוקר בר מצווה, גלריה וטופס פנייה. מצבי זריחה ולילה, בעברית ומותאם לטלפון.">
+<meta name="description" content="בר ובת מצווה על פסגת מצדה, אות בספר תורה, מקווה, מניין וקפה – בית חב״ד ים המלח.">
+<meta name="theme-color" content="#FBF7F3">
+<link rel="icon" href="logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@100;200;300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--e:cubic-bezier(.22,1,.36,1);--r:22px;--pad:clamp(20px,5vw,64px)}
+html[data-mode=night]{--bg:#12060A;--ink:#F4EAE5;--acc:#F78B29;--acc2:#FFAE63;--mute:#A8928F;--alt:#660822;--alt-ink:#FFF4EC;--alt-acc:#F78B29;--line:rgba(244,234,229,.16);--card:#1D0A10;--on-acc:#1A0508;--hero-acc:#F78B29}
+html[data-mode=sunrise]{--bg:#FBF7F3;--ink:#2A0A12;--acc:#660822;--acc2:#F78B29;--mute:#7C6066;--alt:#660822;--alt-ink:#FFF4EC;--alt-acc:#F78B29;--line:rgba(102,8,34,.16);--card:#F4ECE6;--on-acc:#fff;--hero-acc:#F78B29}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:"IBM Plex Sans Hebrew",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-weight:300;line-height:1.65;font-size:17px;overflow-x:clip;transition:background .6s,color .6s}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{width:min(1180px,100% - var(--pad)*2);margin-inline:auto}
+.ov{font-size:.78rem;font-weight:500;letter-spacing:.08em;color:var(--acc);margin-bottom:14px;display:block}
+.alt .ov{color:var(--alt-acc)}
+h1,h2{font-weight:200;line-height:1.04;letter-spacing:-.02em}
+h2{font-size:clamp(38px,6.2vw,84px)}
+h1 .l2,h2 .l2{display:block;font-weight:100;color:var(--acc)}
+.alt h2 .l2{color:var(--alt-acc)}
+section{padding:clamp(80px,12vw,170px) 0;position:relative}
+.alt{background:var(--alt);color:var(--alt-ink)}
+p.lead{max-width:46ch;margin-top:18px;color:var(--mute);font-size:18px}
+.alt p.lead{color:color-mix(in srgb,var(--alt-ink) 75%,transparent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 28px;border-radius:999px;font-weight:500;font-size:16px;transition:transform .2s var(--e),background .3s,color .3s}
+.btn:active,.tap:active{transform:scale(.96)}
+.btn-p{background:var(--acc);color:var(--on-acc)}
+.btn-s{border:1px solid currentColor;color:inherit}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.rv{opacity:0;transform:translateY(34px);filter:blur(6px);transition:opacity 1s var(--e),transform 1s var(--e),filter 1s var(--e);transition-delay:calc(var(--d,0)*90ms)}
+.rv.in{opacity:1;transform:none;filter:none}
+@media (prefers-reduced-motion:reduce){.rv{transform:none;filter:none;transition:opacity .3s}*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<!-- intro -->
+<style>
+#intro{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;transition:transform 1.1s var(--e)}
+#intro.up{transform:translateY(-100%)}
+#intro .mark{display:grid;justify-items:center;gap:18px}
+#intro svg.ln{width:min(70vw,340px);height:auto;fill:none;stroke:var(--acc);stroke-width:1.5}
+#intro svg.ln path{stroke-dasharray:900;stroke-dashoffset:900;animation:draw 1.6s var(--e) forwards}
+#intro svg.ln circle{transform-origin:170px 70px;transform:translateY(30px);opacity:0;animation:rise 1.2s .7s var(--e) forwards;fill:var(--acc2);stroke:none}
+#intro img{width:96px;opacity:0;transform:translateY(18px);animation:rise 1s 1s var(--e) forwards}
+#intro .nm{display:flex;gap:.02em;font-weight:200;font-size:clamp(26px,6vw,40px);letter-spacing:-.01em}
+#intro .nm span{opacity:0;filter:blur(10px);animation:sharp .8s var(--e) forwards}
+#intro .skip{position:absolute;bottom:max(24px,env(safe-area-inset-bottom));font-size:13px;color:var(--mute)}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes rise{to{opacity:1;transform:none}}
+@keyframes sharp{to{opacity:1;filter:none}}
+</style>
+<div id="intro" aria-hidden="true">
+  <div class="mark">
+    <svg class="ln" viewBox="0 0 340 120"><circle cx="170" cy="70" r="16"/><path d="M0 104h70l22-46h38l12-10h56l14 10h34l24 46h70"/></svg>
+    <img src="logo.webp" alt="">
+    <div class="nm" id="introName"></div>
+  </div>
+  <button class="skip" type="button">נגיעה לדילוג</button>
+</div>
+
+<!-- header -->
+<style>
+header{position:fixed;inset:0 0 auto;z-index:50;transition:transform .5s var(--e),background .4s,backdrop-filter .4s;padding-top:env(safe-area-inset-top)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+header.glass{background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4)}
+header.hide{transform:translateY(-110%)}
+header .brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:400;font-size:15px}
+header.glass .brand{color:var(--ink)}
+header .brand img{height:32px;width:auto}
+@media (max-width:520px){header .brand span{display:none}}
+header .lang-btn,header .s-btn{background:transparent!important;border:1px solid rgba(255,255,255,.45)!important;color:#fff!important}
+header.glass .lang-btn,header.glass .s-btn{border-color:var(--line)!important;color:var(--ink)!important}
+header nav{gap:6px}
+header nav{display:flex;gap:6px;align-items:center}
+header nav a.lk{display:none;color:#fff;font-size:15px;padding:8px 12px}
+header.glass nav a.lk{color:var(--ink)}
+@media (min-width:900px){header nav a.lk{display:inline-block}}
+.mode{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;border:1px solid rgba(255,255,255,.4)}
+header.glass .mode{color:var(--ink);border-color:var(--line)}
+header .btn{height:44px;padding:0 20px;font-size:15px}
+</style>
+<header id="hdr" class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="logo.webp" alt="חב״ד – כל הלב לכל אחד"><span>ים המלח · מצדה</span></a>
+    <nav>
+      <a class="lk" href="#about">אודות</a><a class="lk" href="#experiences">פעילות</a><a class="lk" href="#today">זמנים</a><a class="lk" href="#contact">צור קשר</a>
+      <svg id="modeIc" hidden></svg><button class="mode tap" id="menuBtn" type="button" aria-label="תפריט" aria-expanded="false"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+      <a class="btn btn-p tap" href="#donate">תרומה</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.dr{position:fixed;inset:0;z-index:70;visibility:hidden}
+.dr.on{visibility:visible}
+.dr .sc{position:absolute;inset:0;background:rgba(20,6,10,.4);opacity:0;transition:opacity .4s}
+.dr.on .sc{opacity:1}
+.dr nav{position:absolute;inset-block:0;inset-inline-start:0;width:min(86vw,380px);background:var(--bg);padding:calc(env(safe-area-inset-top) + 76px) 28px 40px;overflow-y:auto;transform:translateX(100%);transition:transform .6s var(--e)}
+.dr.on nav{transform:none}
+.dr nav a{display:block;padding:12px 0;font-size:21px;font-weight:200;border-bottom:1px solid var(--line)}
+.dr nav a small{display:block;font-size:13px;color:var(--mute);font-weight:400}
+.dr .x{position:absolute;top:calc(env(safe-area-inset-top) + 14px);inset-inline-start:20px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center}
+</style>
+<div class="dr" id="dr" aria-hidden="true"><div class="sc" id="drSc"></div><nav aria-label="כל העמודים"><button class="x tap" id="drX" aria-label="סגירה"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<a href="about.html">אודותינו</a><a href="rebbe.html">הרבי שלי</a><a href="minyan.html">מניין וקפה</a><a href="travel.html">לנופשים – שבת, עירוב, אוכל וחוף</a><a href="hotels.html">מלונות וזמני הגעה</a><a href="mikve.html">מקווה נשים</a><a href="bar-mitzvah.html">בר ובת מצווה במצדה</a><a href="torah.html">אות בספר תורה</a><a href="heritage.html">בר מצווה באתרי מורשת</a><a href="chatan.html">שבת חתן במלון</a><a href="simcha.html">הרצאה "תמיד בשמחה"</a><a href="#faq">שאלות נפוצות</a><a href="#donate">תרומה</a><a href="#contact">צור קשר</a></nav></div>
+<main id="top">
+<!-- hero -->
+<style>
+.hero{position:relative;height:100svh;min-height:600px;padding:0;overflow:hidden;color:#fff}
+.hero .ph{position:absolute;inset:0}
+.hero .ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.14);transition:transform 6s cubic-bezier(.16,1,.3,1)}
+.hero.go .ph img{transform:scale(1)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,8,6,.82) 0%,rgba(10,8,6,.45) 34%,rgba(10,8,6,0) 62%,rgba(10,8,6,.3) 100%)}
+.hero .wrap{position:absolute;z-index:2;inset:auto 0 0;margin-inline:auto;padding-bottom:max(56px,calc(env(safe-area-inset-bottom) + 40px))}
+.hero .ov{color:var(--acc2)}
+.hero h1{font-size:clamp(46px,9vw,128px);text-shadow:0 2px 30px rgba(0,0,0,.35)}
+.hero h1 .l2{color:var(--hero-acc)}
+.hero p{max-width:40ch;margin-top:16px;font-size:18px;color:rgba(255,255,255,.86);text-shadow:0 1px 14px rgba(0,0,0,.4)}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero .btn-p{background:#F78B29;color:#1A0508}
+.hero .btn-s{border-color:rgba(255,255,255,.6);color:#fff}
+</style>
+<style>
+.hero .wrap{text-align:center;display:flex;flex-direction:column;align-items:center;padding-bottom:max(28px,calc(env(safe-area-inset-bottom) + 18px))}
+.hero h1{font-size:clamp(46px,9vw,120px)}
+.hero p{margin-inline:auto}
+.hero .cta{justify-content:center}
+.hb{margin-top:34px;width:min(920px,100%);display:grid;grid-template-columns:repeat(2,1fr);border-radius:24px;overflow:hidden;background:rgba(251,247,243,.14);backdrop-filter:blur(20px) saturate(1.3);-webkit-backdrop-filter:blur(20px) saturate(1.3);border:1px solid rgba(255,255,255,.22);text-align:start}
+.hb div{padding:16px 18px;border-top:1px solid rgba(255,255,255,.14)}
+.hb div:nth-child(-n+2){border-top:0}
+.hb div:nth-child(odd){border-inline-start:0}
+.hb b{display:block;font-weight:200;font-size:clamp(28px,4vw,42px);line-height:1.05;color:#fff;font-variant-numeric:tabular-nums}
+.hb span{font-size:13px;color:rgba(255,255,255,.78)}
+.hb-note{margin-top:10px;font-size:12.5px;color:rgba(255,255,255,.72)}
+@media (min-width:820px){.hb{grid-template-columns:repeat(4,1fr)}.hb div{border-top:0!important;border-inline-start:1px solid rgba(255,255,255,.14)}.hb div:first-child{border-inline-start:0}}
+</style>
+<style>
+/* ===== version D · guest guide ===== */
+main,body{--sq:4px}
+.btn{border-radius:var(--sq)!important}
+h2{font-weight:500!important;letter-spacing:-.035em!important;line-height:1!important}
+h2 .l2{font-weight:300!important}
+.dh{padding:0;display:grid;min-height:100svh;background:var(--bg)}
+.dh .pics{position:relative;height:56svh;overflow:hidden;background:#d9c9b8}
+.dh .pics img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 1.6s ease,transform 8s linear}
+.dh .pics img.on{opacity:1;transform:scale(1)}
+.dh .pics .cap{position:absolute;inset:auto 0 0;padding:14px var(--pad);color:#fff;font-size:13px;background:linear-gradient(to top,rgba(0,0,0,.45),transparent)}
+.dh .tx{padding:28px var(--pad) 36px;display:flex;flex-direction:column;justify-content:center}
+.dh .now{display:flex;align-items:center;gap:10px;font-size:14.5px;color:var(--mute)}
+.dh .now i{width:9px;height:9px;border-radius:50%;background:#2E9E5B;flex:none}
+.dh .now.closed i{background:#B0A5A0}
+.dh h1{font-weight:500;font-size:clamp(44px,6vw,86px);line-height:.98;letter-spacing:-.045em;margin:18px 0 0;color:var(--ink)}
+.dh h1 span{display:block;color:var(--acc);font-weight:300}
+.dh .sub{margin-top:18px;font-size:clamp(17px,1.5vw,20px);max-width:38ch;color:var(--ink)}
+.dh .ask{margin-top:30px;font-size:15px;font-weight:500;color:var(--acc2)}
+.dh .qchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.dh .qchips a{padding:12px 16px;background:var(--card);border-radius:var(--sq);font-size:15.5px;transition:background .2s,color .2s}
+.dh .qchips a:hover{background:var(--acc);color:#fff}
+@media (min-width:900px){.dh{grid-template-columns:1fr 1.05fr}.dh .pics{height:100svh;order:2}.dh .tx{padding:120px var(--pad) 60px}}
+
+.strip{padding:0;background:var(--acc);color:#fff}
+.strip .wrap{display:grid;grid-template-columns:repeat(2,1fr)}
+.strip div{padding:22px 4px;display:grid;gap:2px}
+.strip b{font-weight:300;font-size:clamp(30px,3.6vw,46px);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.strip span{font-size:14px;color:rgba(255,255,255,.78)}
+.strip .heb{grid-column:1/-1;padding:0 4px 18px;font-size:14px;color:rgba(255,255,255,.78)}
+@media (min-width:900px){.strip .wrap{grid-template-columns:repeat(4,1fr) 1.2fr;align-items:center}.strip .heb{grid-column:auto;padding:0}}
+
+.cc{background:var(--bg)}
+.cc h2{font-size:clamp(40px,6vw,84px)}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:36px calc(var(--pad)*-1) 0;padding:0 var(--pad)}
+.tabs::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:14px 18px;border-radius:var(--sq);background:var(--card);font-size:16px;font-weight:500;color:var(--ink);transition:background .25s,color .25s}
+.chip[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.answ{margin-top:10px;background:var(--card);min-height:300px;position:relative}
+.ans{display:none;padding:clamp(26px,4vw,54px);gap:22px}
+.ans.on{display:grid;animation:ansIn .5s var(--e)}
+@keyframes ansIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.ans .big{font-weight:500;font-size:clamp(64px,10vw,150px);line-height:.85;letter-spacing:-.05em;color:var(--acc)}
+.ans h3{font-weight:500;font-size:clamp(24px,2.6vw,34px);letter-spacing:-.02em;line-height:1.15}
+.ans p{margin-top:12px;font-size:18px;max-width:46ch}
+.ans .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+@media (min-width:900px){.ans{grid-template-columns:1fr 1.1fr;align-items:end;gap:60px}}
+
+.wide{position:relative;padding:0;color:#fff;min-height:88svh;display:grid;align-items:end;overflow:hidden}
+.wide>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wide::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(20,6,10,.82),rgba(20,6,10,0) 65%)}
+.wide .wrap{position:relative;z-index:2;padding-bottom:clamp(40px,7vw,90px);display:grid;gap:26px}
+.wide p.st{font-size:clamp(24px,3vw,36px);line-height:1.3;max-width:28ch;font-weight:400;letter-spacing:-.01em}
+.wide .sig{display:flex;align-items:center;gap:14px;font-size:15px;color:rgba(255,255,255,.8)}
+.wide .sig img{width:56px;height:56px;border-radius:50%;object-fit:cover}
+.wide .sig b{display:block;color:#fff;font-weight:500;font-size:17px}
+.wide a.more{color:#F78B29;font-weight:500}
+
+.gd h2{font-size:clamp(40px,6vw,84px)}
+.glist{margin-top:40px;display:grid}
+.gi{display:grid;grid-template-columns:84px 1fr 28px;gap:18px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.gi:last-child{border-bottom:1px solid var(--line)}
+.gi img{width:84px;height:84px;object-fit:cover;border-radius:var(--sq)}
+.gi b{display:block;font-weight:500;font-size:clamp(21px,2.4vw,32px);letter-spacing:-.02em;line-height:1.1}
+.gi small{display:block;color:var(--mute);font-size:15px;margin-top:3px}
+.gi svg{transition:transform .3s var(--e)}
+.gi:hover svg{transform:translateX(-6px)}
+@media (min-width:900px){.glist{grid-template-columns:1fr 1fr;column-gap:60px}.gi{grid-template-columns:120px 1fr 28px}.gi img{width:120px;height:120px}.gi:nth-last-child(2){border-bottom:1px solid var(--line)}}
+
+.week{background:var(--card)!important;color:var(--ink)!important}
+.week h2 .l2{color:var(--acc2)!important}
+.week .wk{display:grid;gap:2px;margin-top:40px}
+.dy{display:grid;grid-template-columns:90px 1fr;gap:16px;align-items:center;padding:16px 18px;background:var(--bg)}
+.dy.today{background:var(--acc);color:#fff}
+.dy .d b{display:block;font-weight:500;font-size:24px;line-height:1}
+.dy .d small{color:inherit;opacity:.7;font-size:12.5px}
+.dy ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px 18px}
+.dy li{font-size:15.5px}
+.dy li em{font-style:normal;font-weight:500;color:var(--acc2);font-variant-numeric:tabular-nums;margin-inline-end:6px}
+.dy.today li em{color:#FFD2A6}
+.dy.closed{opacity:.6}
+.week .fine{margin-top:18px;font-size:13.5px;color:var(--mute)}
+@media (min-width:900px){.week .wk{grid-template-columns:repeat(7,1fr)}.dy{grid-template-columns:1fr;align-items:start;min-height:200px}.dy ul{flex-direction:column}}
+
+.film h2{font-size:clamp(40px,6vw,84px)}
+.mason{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:40px calc(var(--pad)*-1) 0;padding:0 var(--pad)}
+.mason::-webkit-scrollbar{display:none}
+.mason button{flex:0 0 min(70vw,340px);aspect-ratio:3/4;overflow:hidden;scroll-snap-align:start;border-radius:var(--sq)}
+.mason button:nth-child(3n+2){flex-basis:min(86vw,520px);aspect-ratio:4/3;align-self:end}
+.mason img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--e)}
+.mason button:hover img{transform:scale(1.04)}
+.lb{position:fixed;inset:0;z-index:90;background:rgba(8,7,6,.94);display:none;align-items:center;justify-content:center;touch-action:none}
+.lb.on{display:flex}
+.lb img{max-width:94vw;max-height:84svh;transition:transform .35s var(--e),opacity .35s}
+.lb .x,.lb .nv{position:absolute;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.12)}
+.lb .x{top:max(18px,env(safe-area-inset-top));left:18px}
+.lb .nv.p{right:14px}.lb .nv.n{left:14px}
+.lb .cap{position:absolute;bottom:max(22px,env(safe-area-inset-bottom));color:rgba(255,255,255,.8);font-size:14px}
+</style>
+
+<section class="dh" id="hero">
+  <div class="pics" id="heroPh"><img class="on" src="img/masada-hd.webp" alt="" fetchpriority=high><img class="" src="img/deadsea-hd.webp" alt="" loading=lazy><img class="" src="img/einbokek.webp" alt="" loading=lazy><div class="cap">מצדה · ים המלח · עין בוקק</div></div>
+  <div class="tx">
+    <div class="now rv" id="nowS"><i></i><span id="nowT">בית חב״ד ים המלח ומצדה</span></div>
+    <h1 class="rv" style="--d:1">הבית שלך<span>במקום הנמוך בעולם.</span></h1>
+    <p class="sub rv" style="--d:2">שלוחי הרבי בים המלח מאז 2004. מניין, תפילין, שבת, מקווה ושמחות – לכל יהודי שמגיע לכאן.</p>
+    <p class="ask rv" style="--d:3">במה נוכל לעזור?</p>
+    <div class="qchips rv" style="--d:3"><a class="tap" href="#ask" data-go="pray">להתפלל במניין</a><a class="tap" href="#ask" data-go="shabbat">שבת במלון</a><a class="tap" href="#ask" data-go="mikve">מקווה נשים</a><a class="tap" href="#ask" data-go="beach">חוף נפרד</a><a class="tap" href="#ask" data-go="barmitzvah">בר מצווה במצדה</a><a class="tap" href="#ask" data-go="tefillin">להניח תפילין</a></div>
+  </div>
+</section>
+
+<section class="strip" id="today">
+  <div class="wrap">
+    <div><b>8:15</b><span>שחרית · א׳–ה׳</span></div>
+    <div><b id="tMin">—</b><span>מנחה ומעריב היום</span></div>
+    <div><b id="tCandle">—</b><span id="tCandleL">הדלקת נרות בשישי</span></div>
+    <div><b dir="ltr">8–20</b><span>פתוח א׳–ה׳ · קפה חינם</span></div>
+    <span class="heb"><span id="tHeb"></span>קניון פטרה, קומה שנייה · עין בוקק</span>
+  </div>
+</section>
+
+<section class="cc" id="ask">
+  <div class="wrap">
+    <h2 class="rv">מה אתם מחפשים<span class="l2">בים המלח?</span></h2>
+    <div class="tabs rv" role="tablist" style="--d:1"><button class="chip tap" role="tab" aria-selected="true" data-k="pray">להתפלל במניין</button><button class="chip tap" role="tab" aria-selected="false" data-k="shabbat">שבת במלון</button><button class="chip tap" role="tab" aria-selected="false" data-k="mikve">מקווה נשים</button><button class="chip tap" role="tab" aria-selected="false" data-k="beach">חוף נפרד</button><button class="chip tap" role="tab" aria-selected="false" data-k="barmitzvah">בר מצווה במצדה</button><button class="chip tap" role="tab" aria-selected="false" data-k="tefillin">להניח תפילין</button></div>
+    <div class="answ rv" style="--d:2"><div class="ans on" data-k="pray" role="tabpanel"><b class="big">8:15</b><div><h3>שחרית כל בוקר, א׳–ה׳.</h3><p>מנחה ומעריב 20 דקות לפני השקיעה – היום ב־<b class="qMin">—</b>. כל המתפללים נופשים כמוכם: הביאו עוד מישהו מהמלון, והקפה עלינו.</p><div class="cta"><a class="btn btn-p tap" href="#minyan">אני מגיע למניין</a><a class="btn btn-s tap" href="https://waze.com/ul?q=%D7%A7%D7%A0%D7%99%D7%95%D7%9F%20%D7%A4%D7%98%D7%A8%D7%94%20%D7%A2%D7%99%D7%9F%20%D7%91%D7%95%D7%A7%D7%A7&navigate=yes">ניווט</a></div></div></div><div class="ans" data-k="shabbat" role="tabpanel"><b class="big"><span class="qCandle">—</span></b><div><h3>הדלקת נרות בשישי הקרוב.</h3><p>בשבת ובחג בית חב״ד סגור. לפני כן: זמנים, עירוב בין המלונות, נרות שבת ומידע על אוכל כשר – הכל מחכה לכם בבית.</p><div class="cta"><a class="btn btn-p tap" href="#shabbat">מדריך שבת</a><a class="btn btn-s tap" href="hotels.html">המלון שלי בעירוב?</a></div></div></div><div class="ans" data-k="mikve" role="tabpanel"><b class="big">בתיאום</b><div><h3>בלב עין בוקק, בין המלונות.</h3><p>מקווה מטופח ושקט, בפרטיות מלאה. מתאמים מראש בוואטסאפ או בטלפון ומקבלים את כל הפרטים.</p><div class="cta"><a class="btn btn-p tap" href="#mikve">על המקווה</a><a class="btn btn-s tap" href="https://wa.me/972547770695">לתיאום בוואטסאפ</a></div></div></div><div class="ans" data-k="beach" role="tabpanel"><b class="big">חינם</b><div><h3>חוף רחצה נפרד, צפונית ללאונרדו קלאב.</h3><p>מחיצה גם בתוך המים. פתוח א׳–ו׳: בקיץ 7:00–18:00, בחורף 7:00–16:00. מוקד המועצה: 08-8000210.</p><div class="cta"><a class="btn btn-p tap" href="travel.html">כל המידע לנופש</a><a class="btn btn-s tap" href="https://waze.com/ul?ll=31.1663,35.3676&navigate=yes">ניווט לחוף</a></div></div></div><div class="ans" data-k="barmitzvah" role="tabpanel"><b class="big">מצדה</b><div><h3>טקס על פסגת ההר, מול הנוף.</h3><p>עלייה לתורה, תפילין וכתיבת אות בספר התורה בבית הכנסת העתיק. משפחות מכל הארץ חוגגות איתנו כל שנה.</p><div class="cta"><a class="btn btn-p tap" href="#bar-mitzvah">איך זה עובד</a><a class="btn btn-s tap" href="https://wa.me/972547770695">שיחת ייעוץ</a></div></div></div><div class="ans" data-k="tefillin" role="tabpanel"><b class="big">8–20</b><div><h3>כל יום, בכל שעה שהבית פתוח.</h3><p>קפטן ספינה או מנהל מלון, ילד או סבא – נכנסים לקפה, מניחים תפילין, יוצאים עם מילה טובה.</p><div class="cta"><a class="btn btn-p tap" href="#minyan">לבית חב״ד</a><a class="btn btn-s tap" href="https://waze.com/ul?q=%D7%A7%D7%A0%D7%99%D7%95%D7%9F%20%D7%A4%D7%98%D7%A8%D7%94%20%D7%A2%D7%99%D7%9F%20%D7%91%D7%95%D7%A7%D7%A7&navigate=yes">ניווט</a></div></div></div></div>
+  </div>
+</section>
+
+<section class="wide" id="letter">
+  <img src="img/sderot.webp" alt="" loading="lazy">
+  <div class="wrap">
+    <p class="st rv">הרבי שלח את שלוחיו לכל פינה בעולם – גם לנקודה הנמוכה ביותר על פני כדור הארץ. מי שמגיע אלינו, מגיע הביתה.</p>
+    <div class="sig rv" style="--d:1"><img src="img/rabbi.webp" alt=""><div><b>הרב שמעון ורינה אלהרר</b>שלוחי הרבי בים המלח · <a class="more" href="#about">הסיפור שלנו</a></div></div>
+  </div>
+</section>
+
+<section class="gd" id="experiences">
+  <div class="wrap">
+    <h2 class="rv">המדריך<span class="l2">לאורח בים המלח.</span></h2>
+    <div class="glist"><a class="gi tap rv" style="--d:0" href="minyan.html"><img src="img/coffee-hero.webp" alt="" loading="lazy"><span><b>מניין וקפה</b><small>שחרית 8:15, מנחה לפני השקיעה</small></span><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></a><a class="gi tap rv" style="--d:1" href="bar-mitzvah.html"><img src="img/tallit.webp" alt="" loading="lazy"><span><b>בר ובת מצווה במצדה</b><small>טקס על הפסגה, מול הנוף</small></span><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></a><a class="gi tap rv" style="--d:2" href="torah.html"><img src="img/scribe.webp" alt="" loading="lazy"><span><b>אות בספר תורה</b><small>בבית הכנסת העתיק במצדה</small></span><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></a><a class="gi tap rv" style="--d:0" href="travel.html"><img src="img/beach-gate.webp" alt="" loading="lazy"><span><b>שבת, עירוב, אוכל וחוף</b><small>כל מה שנופש שומר מצוות צריך</small></span><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></a><a class="gi tap rv" style="--d:1" href="hotels.html"><img src="img/einbokek.webp" alt="" loading="lazy"><span><b>מלונות וזמני הגעה</b><small>כמה דקות מהמלון שלכם</small></span><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></a><a class="gi tap rv" style="--d:2" href="mikve.html"><img src="img/mikve-hero.webp" alt="" loading="lazy"><span><b>מקווה נשים</b><small>בתיאום, בפרטיות</small></span><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></a><a class="gi tap rv" style="--d:0" href="simcha.html"><img src="img/lecture.webp" alt="" loading="lazy"><span><b>"תמיד בשמחה"</b><small>ערב לנופשים לפי התניא</small></span><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></a><a class="gi tap rv" style="--d:1" href="rebbe.html"><img src="img/rabbi-rebbe.webp" alt="" loading="lazy"><span><b>הרבי שלי</b><small>למה אנחנו כאן</small></span><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></a></div>
+  </div>
+</section>
+
+<section class="week" id="week">
+  <div class="wrap">
+    <h2 class="rv">השבוע<span class="l2">בבית חב״ד.</span></h2>
+    <div class="wk rv" id="wk" style="--d:1"></div>
+    <p class="fine">הזמנים מחושבים לעין בוקק. מנחה ומעריב 20 דקות לפני השקיעה, הדלקת נרות 30 דקות לפני. בשבתות ובחגים בית חב״ד סגור.</p>
+  </div>
+</section>
+
+<section class="film" id="gallery">
+  <div class="wrap">
+    <h2 class="rv">ככה זה נראה<span class="l2">אצלנו.</span></h2>
+    <div class="mason" id="mason"></div>
+  </div>
+</section>
+<script>
+{const im=[...document.querySelectorAll('#heroPh img')];let i=0;const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!rm)setInterval(()=>{if(document.hidden)return;im[i].classList.remove('on');i=(i+1)%im.length;im[i].classList.add('on')},6000);
+const sel=k=>{document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-selected',c.dataset.k===k));document.querySelectorAll('.ans').forEach(a=>a.classList.toggle('on',a.dataset.k===k))};
+document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>sel(c.dataset.k)));
+document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',()=>sel(a.dataset.go)));
+/* open now */
+try{const t=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Jerusalem'}));const d=t.getDay(),h=t.getHours()+t.getMinutes()/60;
+const open=d<5&&h>=8&&h<20;const el=document.getElementById('nowS');
+document.getElementById('nowT').textContent=open?'פתוח עכשיו · עד 20:00':(d===5||d===6?'שבת שלום · נפתח ביום ראשון ב־8:00':(h<8?'נפתח היום ב־8:00':'סגור כעת · נפתח מחר ב־8:00'));
+if(!open)el.classList.add('closed')}catch(e){}
+/* mirror times into answers */
+setTimeout(()=>{const m=document.getElementById('tMin').textContent,c=document.getElementById('tCandle').textContent;
+document.querySelectorAll('.qMin').forEach(e=>e.textContent=m);document.querySelectorAll('.qCandle').forEach(e=>e.textContent=c)},600);}
+</script>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="תמונה מוגדלת">
+  <button class="x tap" id="lbX" aria-label="סגירה"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button class="nv p tap" id="lbP" aria-label="הקודמת"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+  <img id="lbI" alt="">
+  <button class="nv n tap" id="lbN" aria-label="הבאה"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <div class="cap" id="lbC"></div>
+</div>
+
+<!-- notes slider (from the board — real updates, no invented reviews) -->
+<style>
+.notes .slider{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:40px;padding-bottom:6px}
+.notes .slider::-webkit-scrollbar{display:none}
+.note{flex:0 0 min(86%,520px);scroll-snap-align:start;background:color-mix(in srgb,var(--alt-ink) 8%,transparent);border-radius:var(--r);padding:28px 26px;display:grid;gap:10px;align-content:start}
+.note small{color:var(--alt-acc);font-weight:500;font-size:13px;letter-spacing:.04em}
+.note b{font-weight:300;font-size:clamp(22px,2.4vw,30px);line-height:1.2}
+.note p{color:color-mix(in srgb,var(--alt-ink) 74%,transparent)}
+.dots{display:flex;gap:7px;margin-top:22px}
+.dots i{height:6px;width:6px;border-radius:999px;background:color-mix(in srgb,var(--alt-ink) 30%,transparent);transition:width .45s var(--e),background .45s}
+.dots i.on{width:26px;background:var(--alt-acc)}
+</style>
+
+
+<!-- faq -->
+<style>
+.faq .q{border-top:1px solid var(--line)}
+.faq .q:last-child{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:20px 0;font-size:clamp(18px,2vw,22px);font-weight:300}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{flex:none;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:transform .4s var(--e);color:var(--acc2);font-style:normal}
+.faq details[open] summary i{transform:rotate(45deg)}
+.faq .a{padding:0 0 22px;color:var(--mute);max-width:64ch}
+.faq .a a{color:var(--acc);text-decoration:underline}
+.fsearch{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--ink);margin:34px 0 10px;max-width:560px}
+.fsearch input{flex:1;border:0;background:transparent;font:inherit;font-size:18px;font-weight:300;color:var(--ink);height:54px;outline:0}
+@media (min-width:900px){.faq .wrap{display:grid;grid-template-columns:1fr 1.4fr;gap:60px}.faq .sticky{position:sticky;top:120px;align-self:start}}
+</style>
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="sticky"><span class="ov rv">שאלות נפוצות</span><h2 class="rv" style="--d:1">שאלתם.<span class="l2">ענינו.</span></h2>
+      <label class="fsearch rv" style="--d:2"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="fq" type="search" placeholder="חפשו שאלה – מקווה, שבת, בר מצווה…" autocomplete="off"></label></div>
+    <div id="faqList"></div>
+  </div>
+</section>
+
+<!-- donate -->
+<style>
+.don .wrap{display:grid;gap:34px}
+@media (min-width:960px){.don .wrap{grid-template-columns:1fr 1.15fr;align-items:start}.don .sticky{position:sticky;top:110px}}
+.dtabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dtabs button{min-height:64px;padding:10px 14px;border-radius:18px;border:1px solid var(--line);text-align:start;font-weight:400;line-height:1.3;transition:background .3s,color .3s,border-color .3s}
+.dtabs button small{display:block;font-size:12.5px;color:var(--mute);font-weight:300}
+.dtabs button[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+.dtabs button[aria-pressed=true] small{color:rgba(255,255,255,.8)}
+.dbox{background:var(--card);border-radius:28px;padding:clamp(20px,4vw,32px);display:grid;gap:18px}
+.dlab{font-size:.78rem;font-weight:500;letter-spacing:.06em;color:var(--acc2);margin-bottom:-6px}
+.amts2{display:flex;flex-wrap:wrap;gap:8px}
+.amts2 button{height:54px;min-width:84px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:18px;font-weight:300;transition:background .3s,color .3s}
+.amts2 button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.oth{display:none;align-items:center;gap:8px;border-bottom:1px solid var(--ink);max-width:220px}
+.oth.on{display:flex}
+.oth input{flex:1;border:0;background:transparent;font:inherit;font-size:22px;font-weight:200;height:52px;outline:0;color:var(--ink);width:100%}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+.dgrid .full{grid-column:1/-1}
+.dfl{position:relative}
+.dfl input{width:100%;font:inherit;font-size:17px;font-weight:300;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);padding:22px 2px 8px;outline:0}
+.dfl input:focus{border-color:var(--acc)}
+.dfl label{position:absolute;inset-inline-start:2px;top:20px;color:var(--mute);pointer-events:none;transition:transform .3s var(--e),font-size .3s,color .3s;transform-origin:right top}
+.dfl input:focus+label,.dfl input:not(:placeholder-shown)+label{transform:translateY(-18px);font-size:12px;color:var(--acc)}
+.dsum{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.dsum b{font-weight:200;font-size:clamp(30px,4vw,42px);letter-spacing:-.02em}
+.dsum small{color:var(--mute);display:block;font-size:13px}
+.derr{color:#B3261E;font-size:14px}.derr:empty{display:none}
+.dsafe{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:13px}
+/* payment sheet */
+.pay{position:fixed;inset:0;z-index:10001;display:none;background:rgba(20,6,10,.5)}
+.pay.on{display:block}
+.pay .sh{position:absolute;inset:auto 0 0;top:max(24px,env(safe-area-inset-top));background:#fff;border-radius:28px 28px 0 0;display:flex;flex-direction:column;overflow:hidden;animation:shUp .6s var(--e)}
+@keyframes shUp{from{transform:translateY(100%)}to{transform:none}}
+@media (min-width:900px){.pay .sh{inset:40px auto 40px 50%;width:min(720px,92vw);transform:translateX(-50%);border-radius:28px;animation:none}}
+.pay .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:1px solid #EFE6E2;color:#2A0A12}
+.pay .hd b{font-weight:500;font-size:15px}.pay .hd small{display:block;color:#7C6066;font-size:12.5px}
+.pay .hd button{width:44px;height:44px;border-radius:50%;border:1px solid #EFE6E2;display:grid;place-items:center;flex:none}
+.pay iframe{flex:1;width:100%;border:0;background:#fff}
+.pay .palt{padding:10px 16px 14px;font-size:13.5px;color:#7C6066;text-align:center;border-top:1px solid #EFE6E2}
+.pay .palt a{color:#660822;font-weight:500;text-decoration:underline}
+</style>
+<section class="don" id="donate">
+  <div class="wrap">
+    <div class="sticky"><span class="ov rv">שותפים בבית</span><h2 class="rv" style="--d:1">הבית הזה<span class="l2">עומד בזכותכם.</span></h2>
+      <p class="lead rv" style="--d:2">כל תרומה מחזיקה את המניין, את המקווה, את שבתות הנופשים ואת הקפה החם שמחכה לכל מי שנכנס. בית חב״ד חוף ים המלח (ע״ר) 580444776 – קבלה לפי סעיף 46 נשלחת למייל.</p></div>
+    <form class="dbox rv" id="dform" novalidate style="--d:2">
+      <div class="dlab">סוג התרומה</div>
+      <div class="dtabs" id="dtabs" role="group" aria-label="סוג התרומה">
+        <button type="button" data-k="once" aria-pressed="true">תרומה חד־פעמית<small>בשקלים</small></button>
+        <button type="button" data-k="m36" aria-pressed="false">שותף חודשי<small>הוראת קבע ל־36 חודשים</small></button>
+        <button type="button" data-k="mf" aria-pressed="false">שותף חודשי קבוע<small>הוראת קבע ללא הגבלה</small></button>
+        <button type="button" data-k="usd" aria-pressed="false">Donate in USD<small>English · dollars</small></button>
+      </div>
+      <div class="dlab" id="amtLab">סכום</div>
+      <div class="amts2" id="amts" role="group" aria-labelledby="amtLab"></div>
+      <label class="oth" id="oth"><span id="othCur">₪</span><input id="othIn" type="number" inputmode="numeric" min="1" placeholder="סכום אחר"></label>
+      <div class="dlab">פרטי התורם</div>
+      <div class="dgrid">
+        <div class="dfl"><input id="dF" placeholder=" " autocomplete="given-name"><label for="dF">שם פרטי</label></div>
+        <div class="dfl"><input id="dL" placeholder=" " autocomplete="family-name"><label for="dL">שם משפחה</label></div>
+        <div class="dfl"><input id="dP" type="tel" inputmode="tel" placeholder=" " autocomplete="tel"><label for="dP">טלפון</label></div>
+        <div class="dfl"><input id="dE" type="email" inputmode="email" placeholder=" " autocomplete="email" dir="ltr"><label for="dE">אימייל לקבלה</label></div>
+        <div class="dfl full"><input id="dN" placeholder=" "><label for="dN">שם על הקבלה (לא חובה)</label></div>
+      </div>
+      <div class="derr" id="dErr" role="alert"></div>
+      <div class="dsum"><div><small id="sumLab">סה״כ לתרומה</small><b id="sumV">₪180</b></div><button class="btn btn-p tap" type="submit">המשך לתשלום מאובטח</button></div>
+      <div class="dsafe"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>התשלום מתבצע בדף המאובטח של iCount. פרטי האשראי לא עוברים דרכנו.</div>
+    </form>
+  </div>
+</section>
+<div class="pay" id="pay" role="dialog" aria-modal="true" aria-label="תשלום מאובטח">
+  <div class="sh">
+    <div class="hd"><div><b id="payT">תרומה לבית חב״ד</b><small id="payS"></small></div><button class="tap" id="payX" aria-label="סגירה"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <iframe id="payF" title="דף תשלום מאובטח – iCount" allow="payment"></iframe>
+    <div class="palt">הדף לא נטען? <a id="payA" target="_blank" rel="noopener">פתיחת דף התשלום בחלון חדש</a></div>
+  </div>
+</div>
+<script>
+{
+const D={once:{url:'https://app.icount.co.il/m/d8129',cur:'₪',a:[52,100,180,360,1000],def:180,t:'תרומה חד־פעמית',per:''},
+ m36:{url:'https://app.icount.co.il/m/fa022',cur:'₪',a:[36,54,100,180,360],def:54,t:'שותף חודשי · 36 חודשים',per:' לחודש',extra:{hk_num_of_payments:36}},
+ mf:{url:'https://app.icount.co.il/m/50077',cur:'₪',a:[36,54,100,180,360],def:54,t:'שותף חודשי קבוע',per:' לחודש'},
+ usd:{url:'https://app.icount.co.il/m/56625',cur:'$',a:[18,36,100,180,360],def:36,t:'Donation in USD',per:'',extra:{lng:'en'}}};
+let k='once',amt=180;const $=id=>document.getElementById(id);
+const sum=()=>{const d=D[k];$('sumV').textContent=d.cur+(amt||0).toLocaleString('en-US')+d.per;$('sumLab').textContent=k==='usd'?'Total':(d.per?'סה״כ לחודש':'סה״כ לתרומה')};
+const drawAmts=()=>{const d=D[k];$('amts').innerHTML=d.a.map(v=>`<button type="button" aria-pressed="${v===amt}" data-v="${v}">${d.cur}${v.toLocaleString('en-US')}</button>`).join('')+`<button type="button" aria-pressed="false" data-v="o">סכום אחר</button>`;$('othCur').textContent=d.cur;$('oth').classList.remove('on');sum()};
+$('dtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;k=b.dataset.k;[...$('dtabs').children].forEach(x=>x.setAttribute('aria-pressed',x===b));amt=D[k].def;drawAmts()});
+$('amts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...$('amts').children].forEach(x=>x.setAttribute('aria-pressed',x===b));
+ if(b.dataset.v==='o'){$('oth').classList.add('on');$('othIn').focus();amt=+$('othIn').value||0}else{$('oth').classList.remove('on');amt=+b.dataset.v}sum()});
+$('othIn').addEventListener('input',()=>{amt=Math.max(0,Math.round(+$('othIn').value||0));sum()});
+drawAmts();
+const close=()=>{$('pay').classList.remove('on');$('payF').src='about:blank';document.documentElement.style.overflow=''};
+$('payX').onclick=close;$('pay').addEventListener('click',e=>{if(e.target.id==='pay')close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('pay').classList.contains('on'))close()});
+$('dform').addEventListener('submit',e=>{e.preventDefault();const f=$('dF').value.trim(),l=$('dL').value.trim(),ph=$('dP').value.trim(),em=$('dE').value.trim(),nm=$('dN').value.trim()||(f+' '+l).trim(),err=$('dErr');
+ if(!amt||amt<1){err.textContent='נא לבחור סכום.';return}
+ if(!f||!l){err.textContent='נא למלא שם פרטי ושם משפחה.';return}
+ if(ph.replace(/\D/g,'').length<9){err.textContent='נא למלא מספר טלפון.';return}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){err.textContent='נא למלא אימייל תקין – לשם נשלחת הקבלה.';return}
+ err.textContent='';const d=D[k];const q=new URLSearchParams({item_price_incl_1:amt,fname:f,lname:l,name_on_invoice:nm,email:em,phone:ph,...(d.extra||{})});
+ const url=d.url+'?'+q.toString();$('payT').textContent=d.t;$('payS').textContent=d.cur+amt.toLocaleString('en-US')+d.per+' · '+nm;
+ $('payA').href=url;$('payF').src=url;$('pay').classList.add('on');document.documentElement.style.overflow='hidden'});
+}
+</script>
+
+<!-- final CTA -->
+<style>
+.fin{position:relative;min-height:100svh;padding:0;color:#fff;display:grid;align-items:center;overflow:hidden}
+.fin .ph{position:absolute;inset:0}.fin .ph img{width:100%;height:100%;object-fit:cover}
+.fin::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,8,6,.85),rgba(10,8,6,.35))}
+.fin .wrap{position:relative;z-index:2;display:grid;gap:34px;padding-block:110px}
+.fin h2 .l2{color:var(--acc2)}
+.fin p.lead{color:rgba(255,255,255,.82)}
+.gform{background:rgba(255,255,255,.12);backdrop-filter:blur(22px) saturate(1.3);-webkit-backdrop-filter:blur(22px) saturate(1.3);border:1px solid rgba(255,255,255,.22);border-radius:28px;padding:26px;display:grid;gap:14px;max-width:520px}
+.fl{position:relative}
+.fl input,.fl textarea{width:100%;font:inherit;font-weight:300;font-size:17px;color:#fff;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.45);padding:24px 2px 10px;outline:0;resize:none;transition:border-color .3s}
+.fl input:focus,.fl textarea:focus{border-color:var(--acc2)}
+.fl label{position:absolute;inset-inline-start:2px;top:22px;color:rgba(255,255,255,.7);pointer-events:none;transition:transform .3s var(--e),font-size .3s,color .3s;transform-origin:right top}
+.fl input:focus+label,.fl input:not(:placeholder-shown)+label,.fl textarea:focus+label,.fl textarea:not(:placeholder-shown)+label{transform:translateY(-20px);font-size:12.5px;color:var(--acc2)}
+.gform .btn{width:100%;margin-top:6px;background:#F78B29;color:#1A0508}
+.gform .err{font-size:14px;color:#FFD2C2;min-height:0}
+.gform .meta{font-size:14px;color:rgba(255,255,255,.75)}
+.gform .meta a{text-decoration:underline}
+@media (min-width:900px){.fin .wrap{grid-template-columns:1fr 1fr;align-items:center}}
+</style>
+<section class="fin" id="contact">
+  <div class="ph"><img src="img/beach-road.webp" alt="הדרך לחוף ים המלח" loading="lazy"></div>
+  <div class="wrap">
+    <div><span class="ov rv" style="color:var(--acc2)">צור קשר</span><h2 class="rv" style="--d:1">הדלת פתוחה.<span class="l2">בואו לבקר.</span></h2>
+      <p class="lead rv" style="--d:2">קניון פטרה, קומה שנייה · עין בוקק. חניה במקום, ימים א׳–ה׳ 8:00–20:00. בשבתות ובחגים סגור.</p><div class="cta rv" style="--d:3;display:flex;gap:10px;flex-wrap:wrap;margin-top:22px"><a class="btn tap" style="background:#F78B29;color:#1A0508" href="https://waze.com/ul?q=%D7%A7%D7%A0%D7%99%D7%95%D7%9F%20%D7%A4%D7%98%D7%A8%D7%94%20%D7%A2%D7%99%D7%9F%20%D7%91%D7%95%D7%A7%D7%A7&navigate=yes">ניווט בוויז</a><a class="btn btn-s tap" style="color:#fff" href="https://maps.app.goo.gl/ofrv53r6NBozvVew5">גוגל מפות</a></div></div>
+    <form class="gform rv" id="gform" novalidate style="--d:2">
+      <div class="fl"><input id="fN" name="name" placeholder=" " autocomplete="name"><label for="fN">שם מלא</label></div>
+      <div class="fl"><input id="fP" name="phone" type="tel" inputmode="tel" placeholder=" " autocomplete="tel"><label for="fP">טלפון</label></div>
+      <div class="fl"><textarea id="fM" name="msg" rows="3" placeholder=" "></textarea><label for="fM">במה נוכל לעזור?</label></div>
+      <div class="err" id="fErr" role="alert"></div>
+      <button class="btn tap" type="submit">שליחה בוואטסאפ</button>
+      <div class="meta">או ישירות: הרב שמעון אלהרר <a href="tel:+972547770695">054-777-0695</a></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<style>
+footer{padding:46px 0 120px;color:var(--mute);font-size:14px}
+footer .wrap{display:grid;gap:10px}
+footer b{color:var(--ink);font-weight:400}
+footer a{text-decoration:underline}
+</style>
+<footer><div class="wrap"><b>בית חב״ד ים המלח – מצדה</b><span><a href="accessibility.html">הצהרת נגישות</a> · <a href="terms.html">תנאי שימוש</a> · <a href="privacy.html">מדיניות פרטיות</a></span><span>קניון פטרה, עין בוקק · 054-777-0695 · chabadds@gmail.com</span><span>צילום ים המלח: יוסי רייניץ.</span><span>האתר פותח ועוצב ע״י <a href="https://wa.me/972535035770">מענדי אלהרר</a></span></div></footer>
+
+<!-- floating mobile pill -->
+<style>
+.pill{position:fixed;z-index:60;inset-inline:14px;bottom:max(14px,env(safe-area-inset-bottom));display:flex;gap:8px;padding:8px;border-radius:999px;background:color-mix(in srgb,var(--bg) 62%,transparent);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border:1px solid var(--line);transform:translateY(140%);transition:transform .6s var(--e)}
+.pill.on{transform:none}
+.pill .wa{width:54px;height:54px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;flex:none}
+.pill .btn{flex:1}
+@media (min-width:900px){.pill{display:none}}
+</style>
+<div class="pill" id="pill"><a class="wa tap" href="https://wa.me/972547770695" aria-label="וואטסאפ"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-13.4 7.9L3 21l1.2-4.4A9 9 0 1 1 21 12z"/></svg></a><a class="btn btn-p tap" href="#donate">תרומה</a></div>
+
+<!-- overlays (hash routing) -->
+<style>
+.layer{position:fixed;inset:0;z-index:80;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;transform:translateY(100%);transition:transform .7s var(--e);visibility:hidden}
+.layer.on{transform:none;visibility:visible}
+.layer .top{position:relative;height:62svh;min-height:420px;color:#fff;display:grid;align-items:end;overflow:hidden}
+.layer .top img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.layer .top::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,8,6,.85),rgba(10,8,6,0) 60%)}
+.layer .top .wrap{position:relative;z-index:2;padding-bottom:40px}
+.layer .top h2 .l2{color:var(--acc2)}
+.layer .body{padding-block:56px 70px}
+.layer .body p{max-width:56ch;margin-bottom:16px}
+.layer .body ul{list-style:none;margin:26px 0;display:grid}
+.layer .body li{padding:14px 0;border-top:1px solid var(--line)}
+.layer .body li:last-child{border-bottom:1px solid var(--line)}
+.layer .body .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.back{position:fixed;z-index:85;top:max(14px,env(safe-area-inset-top));inset-inline-start:14px;height:46px;padding:0 18px 0 14px;border-radius:999px;display:none;align-items:center;gap:8px;color:#fff;background:rgba(20,16,12,.35);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.25);font-size:15px}
+.back.on{display:inline-flex}
+</style>
+<a class="back tap" id="back" href="#top"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>חזרה לאתר</a>
+<div id="layers"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const W='972547770695';
+
+/* ---------- mode: sunrise by day, night after sunset ---------- */
+const IC={sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'};
+const setMode=m=>{document.documentElement.dataset.mode=m;document.querySelector('meta[name=theme-color]').content=m==='night'?'#12060A':'#FBF7F3';try{localStorage.setItem('luxe-brand-mode',m)}catch(e){}};
+setMode('sunrise');
+
+/* ---------- intro ---------- */
+const intro=$('#intro'),hero=$('#hero');
+const name='בית חב״ד ים המלח';$('#introName').innerHTML=[...name].map((c,i)=>`<span style="animation-delay:${1.2+i*.05}s">${c===' '?'&nbsp;':c}</span>`).join('');
+let seen=false;try{seen=sessionStorage.getItem('luxe-brand-intro')}catch(e){}
+const endIntro=()=>{if(intro.dataset.done)return;intro.dataset.done=1;try{sessionStorage.setItem('luxe-brand-intro',1)}catch(e){}
+  intro.classList.add('up');hero.classList.add('go');setTimeout(()=>{intro.remove();reveal()},RM?0:1100)};
+if(seen||RM){intro.remove();hero.classList.add('go')}else{intro.addEventListener('click',endIntro);setTimeout(endIntro,3200)}
+
+/* ---------- reveal on scroll ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+function reveal(){$$('.rv').forEach(el=>io.observe(el))}
+if(!document.getElementById('intro'))reveal();
+$$('.inc li').forEach((li,i)=>li.style.setProperty('--d',i%2));
+
+/* ---------- manifesto words ---------- */
+const mp=null;
+
+
+/* ---------- carousel ---------- */
+const tr=$('#track')||document.createElement('div'),pi=$('#progI')||document.createElement('i');
+const prog=()=>{const max=tr.scrollWidth-tr.clientWidth;const p=max>0?Math.abs(tr.scrollLeft)/max:1;pi.style.width=(18+p*82)+'%'};
+tr.addEventListener('scroll',prog,{passive:true});prog();
+const step=d=>{const w=tr.querySelector('.xp').offsetWidth+14;tr.scrollBy({left:-d*w,behavior:RM?'auto':'smooth'})};
+
+
+/* ---------- gallery + lightbox ---------- */
+const G=[['scribe','סופר סת״ם כותב ספר תורה'],['tallit','חתן בר מצווה בטלית'],['chuppa','חופת טלית ושופרות על הפסגה'],['scribe-crowd','מבקרים צופים בסופר על מצדה'],['coffee-corner','פינת הקפה בבית חב״ד'],['mikve-pool','בור הטבילה במקווה'],['rabbi-rebbe','הרב אלהרר עם הרבי'],['shul-hall','אולם השיעורים בבית חב״ד'],['sderot','בית הספר לילדי שדרות'],['lecture','הרצאה לנופשים'],['deadsea-salt','גבישי מלח בחוף ים המלח'],['lounge','פינת הישיבה בבית חב״ד']];
+$('#mason').innerHTML=G.map(([f,a],i)=>`<button class="tap rv" style="--d:${i%3}" data-i="${i}" aria-label="הגדלת תמונה: ${a}"><img src="img/${f}.webp" alt="${a}" loading="lazy"></button>`).join('');
+const lb=$('#lb'),lbI=$('#lbI');let li=0;
+const show=i=>{li=(i+G.length)%G.length;lbI.src='img/'+G[li][0]+'.webp';lbI.alt=G[li][1];$('#lbC').textContent=G[li][1];lbI.style.transform='';lbI.style.opacity=1};
+const openLb=i=>{show(i);lb.classList.add('on');document.documentElement.style.overflow='hidden'};
+const closeLb=()=>{lb.classList.remove('on');document.documentElement.style.overflow=''};
+$('#mason').addEventListener('click',e=>{const b=e.target.closest('button');if(b)openLb(+b.dataset.i)});
+$('#lbX').onclick=closeLb;$('#lbN').onclick=()=>show(li+1);$('#lbP').onclick=()=>show(li-1);
+lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
+let sx=0,sy=0,drag=false;
+lb.addEventListener('pointerdown',e=>{if(e.target!==lbI)return;drag=true;sx=e.clientX;sy=e.clientY;lbI.style.transition='none';lbI.setPointerCapture(e.pointerId)});
+lb.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(dy>0&&Math.abs(dy)>Math.abs(dx)){lbI.style.transform=`translateY(${dy}px) scale(${1-dy/1600})`;lbI.style.opacity=1-dy/600}else lbI.style.transform=`translateX(${dx}px)`});
+lb.addEventListener('pointerup',e=>{if(!drag)return;drag=false;lbI.style.transition='';const dx=e.clientX-sx,dy=e.clientY-sy;
+  if(dy>110&&Math.abs(dy)>Math.abs(dx))closeLb();else if(dx>70)show(li-1);else if(dx<-70)show(li+1);else{lbI.style.transform='';lbI.style.opacity=1}});
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')show(li+1);if(e.key==='ArrowRight')show(li-1)});
+
+/* ---------- one rAF: header, parallax, manifesto, timeline, pill ---------- */
+const hdr=$('#hdr'),pill=$('#pill'),heroPh=$('#heroPh');
+let lastY=scrollY,ticking=false;
+function frame(){ticking=false;const y=scrollY,vh=innerHeight;
+  hdr.classList.add('glass');
+  hdr.classList.toggle('hide',y>lastY+4&&y>300);if(y<lastY-4)hdr.classList.remove('hide');lastY=y;
+  pill.classList.toggle('on',y>vh*.8);
+  
+}
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}},{passive:true});frame();
+
+/* ---------- form → WhatsApp ---------- */
+document.addEventListener('submit',e=>{const f=e.target.closest('.gform');if(!f)return;e.preventDefault();const n=f.name.value.trim(),p=f.phone.value.replace(/[^\d+]/g,''),m=f.msg.value.trim();const er=f.querySelector('.err');
+  if(!n||p.length<9){er.textContent='נא למלא שם וטלפון.';return}er.textContent='';
+  const t='שלום, פנייה מהאתר:\nשם: '+n+'\nטלפון: '+f.phone.value.trim()+(m?'\n\n'+m:'');location.href='https://wa.me/'+W+'?text='+encodeURIComponent(t)});
+
+/* ---------- layers ---------- */
+const L={
+ about:{page:'about.html',img:'rabbi-rebbe',ov:'אודותינו',h:'הרב שמעון',l2:'ורינה אלהרר.',p:['בית חב״ד באזור ים המלח נוסד בשנת 2004 על ידי הרב שמעון אלהרר, שליחו של הרבי מליובאוויטש. הוא חלק מרשת בתי חב״ד שהקים הרבי בכל העולם, כדי להביא את אורה של היהדות והחסידות לכל יהודי – מתוך מאור פנים, כבוד והערכה לזולת.','הרב שמעון אלהרר, יליד איטליה, בן למשפחת רבנים. אביו מכהן כרב קהילת חב״ד בעמנואל משנת 1985, אחרי שליחות של 18 שנים במילאנו. הרב אלהרר למד באיטליה ובישיבות בארץ ובארה״ב, הוסמך לרבנות על ידי הרב הראשי לישראל הרב מרדכי אליהו זצ״ל, וכיהן כמנכ״ל מוסדות אוהל לוי יצחק בערד.','הגב׳ רינה אלהרר, ילידת ארץ ישראל, בתו של הרב הצבאי רס״ר הרב יוסף זהבי ז״ל. בוגרת מכללת בית רבקה בכפר חב״ד, בעלת תואר BA בחינוך מיוחד.'],li:['2004 – הקמת בית חב״ד בים המלח','הקמת מקווה הנשים בין המלונות','פתיחת החוף הנפרד הראשון בים המלח','תשפ״ד – בית ספר זמני לילדי שדרות המפונים'],cta:'לדבר עם הרב'},
+ rebbe:{page:'rebbe.html',img:'rabbi-rebbe',ov:'הרבי שלי',h:'להכיר',l2:'את הרבי.',p:['הרבי מליובאוויטש קרא לחבר בין כל חלקי העם סביב הזהות היהודית המשותפת, בקירוב לבבות ובאהבת ישראל. בתי חב״ד והשלוחים פועלים בשליחותו של הרבי ומגשימים את חזונו.','מוזמנים ומוזמנות להכיר את דמותו של הרבי ולקחת גם אתם חלק בסיפור המחבר בין כולנו.'],li:['<a href="https://www.youtube.com/watch?v=nJVbQYeA-NA" style="text-decoration:underline">לצפייה בסרטון על הרבי ביוטיוב</a>','1902 – נולד בניקולאייב שבאוקראינה','1950 – קיבל על עצמו את הנהגת חב״ד','אלפי שלוחים בכל קצוות תבל'],cta:'שאלה על הרבי'},
+ torah:{page:'torah.html',img:'scribe',ov:'אות בספר תורה',h:'ספר תורה נכתב',l2:'על הר מצדה.',p:['ספר תורה נכתב מדי יום בבית הכנסת העתיק על הר מצדה. מבקרים, משפחות וחתני בר מצווה רוכשים אות ונהיים שותפים בספר התורה לדורות.'],li:['כתיבת אות בנוכחות הסופר, בתיאום מראש','תעודה על כתיבת האות','אפשר לרכוש אות גם מרחוק'],cta:'לרכישת אות'},
+ visitors:{page:'travel.html',img:'beach-road',ov:'לנופשים',h:'מגיעים לים המלח?',l2:'הכל כאן.',p:['מידע שימושי לנופשים במלונות עין בוקק וחמי זוהר. לשבת ולעירוב – ראו את השכבה "שבת בים המלח".'],li:['אוכל כשר: רוב המלונות עם מסעדות בהשגחה · גרג קפה למרגלות מצדה · המלצה בערד: רח׳ יהודה 34, 08-9952085','חוף נפרד צפונית ללאונרדו קלאב: א׳–ו׳, כניסה חינם, מחיצה גם בתוך המים','מרחק הליכה לבית חב״ד: הוד 2 דק׳, הרברט סמואל 3, לאונרדו אין 4, לוט 5, דוד 9, ישרוטל ים המלח 15','חמי זוהר (הרודס, לאונרדו פלאזה וקלאב) – כ־8 דק׳ נסיעה','על אחריותכם לבדוק את תוקף הכשרות בכל מקום'],cta:'שאלה לפני ההגעה'},
+
+ minyan:{page:'minyan.html',img:'coffee-hero',ov:'מניין וקפה',h:'הקפה עלינו.',l2:'המניין עליך.',p:['בית חב״ד בקניון פטרה, קומה שנייה, עם חניה במקום – תחנת עצירה לתפילה, הנחת תפילין, קפה מרענן וכיבוד קל.','כל המתפללים הם נופשים ותיירים, וכל יום מתחלפים האנשים – ולכן אי אפשר לדעת מראש אם יהיה מניין. עזרו לנו: הביאו עוד אנשים איתכם.'],li:['שחרית 8:15, ימים א׳–ה׳','מנחה ומעריב 20 דקות לפני השקיעה','קפה חינם, 8:00–20:00','קבוצה? אפשר להזמין את בית הכנסת מראש','בשבתות ובחגים המקום סגור'],cta:'אני מגיע למניין'},
+ shabbat:{page:'travel.html#eruv',img:'einbokek',ov:'שבת ועירוב',h:'שבת בים המלח.',l2:'עם עירוב.',p:['באזור מלונות עין בוקק יש שני עירובים נפרדים: אחד לאזור הצפוני ואחד לאזור הדרומי (חמי זוהר). אין עירוב שמחבר בין שני האזורים.','המידע נכון לז׳ אלול תשפ״ג. לשאלות על העירוב: ר׳ משה שטרית, המועצה הדתית בקעת הירדן – 054-6830895. המידע הוא שירות לאורח בלבד, ובית חב״ד אינו אחראי לתפעול העירוב, לאחזקתו או לכשרותו. לפני שבת – בדקו שהעירוב תקין.'],li:['עירוב צפון: דוד, הרברט סמואל, מילוס, ורט, לוט, לאונרדו אין, ישרוטל גנים, רויאל, אואזיס ספא קלאב, דניאל, ישרוטל ים המלח','עירוב דרום – חמי זוהר: הרודס, לאונרדו פלאזה, לאונרדו קלאב','בתחום העירוב הדרומי גם מקווה חמי זוהר והחוף הנפרד'],cta:'שאלה על שבת'},
+ mikve:{page:'mikve.html',img:'mikve-hero',ov:'מקווה נשים',h:'מקווה טהרה',l2:'בלב עין בוקק.',p:['מקווה נשים מטופח בין מלונות עין בוקק. הטבילה בתיאום מראש, בשקט ובפרטיות.'],li:['תיאום טבילה מראש בטלפון','חדר הכנה עם אמבטיה ומגבות','מקוואות נוספים באזור: נאות הכיכר וערד'],cta:'לתיאום טבילה'},
+ 'bar-mitzvah':{page:'bar-mitzvah.html',img:'tallit',ov:'בר ובת מצווה',h:'על פסגת מצדה.',l2:'רגע לכל החיים.',p:['בכל שנה נערכים על ההר מאות טקסים של משפחות מכל הגוונים, מהארץ ומחו״ל. הטקסים מתואמים מראש, כך שכל טקס אינטימי ומשפחתי.'],li:['רב שמנחה ועורך את הטקס','ספר תורה, תפילין וטלית בהשאלה','כתיבת אות בספר התורה של מצדה','תעודת בר מצווה ושופר במתנה'],cta:'לתיאום טקס'},
+ lecture:{page:'simcha.html',img:'lecture',ov:'הרצאה',h:'"תמיד בשמחה"',l2:'ערב לנופשים.',p:['הרצאה של הרב שמעון אלהרר המבוססת על ספר התניא, לקהל הנופשים במלונות. בדקו מול המלון מתי היא מתקיימת.'],li:['מתאימה לכל קהל','הזמנה להרצאה: 054-777-0695'],cta:'להזמנת הרצאה'}
+};
+$('#layers').innerHTML=Object.entries(L).map(([k,v])=>`<div class="layer" id="ly-${k}" role="dialog" aria-modal="true" aria-label="${v.ov}"><div class="top"><img src="img/${v.img}.webp" alt=""><div class="wrap"><span class="ov" style="color:var(--acc2)">${v.ov}</span><h2>${v.h}<span class="l2">${v.l2}</span></h2></div></div><div class="body wrap">${v.p.map(x=>`<p>${x}</p>`).join('')}<ul>${v.li.map(x=>`<li>${x}</li>`).join('')}</ul><div class="cta"><a class="btn btn-p tap" href="https://wa.me/${W}?text=${encodeURIComponent('שלום, אשמח לפרטים על '+v.ov)}">${v.cta}</a>${v.page?`<a class="btn btn-s tap" href="${v.page}">לעמוד המלא</a>`:''}<a class="btn btn-s tap" href="tel:+972547770695">054-777-0695</a></div></div></div>`).join('');
+const route=()=>{const k=location.hash.slice(1);const ly=document.getElementById('ly-'+k);
+  $$('.layer.on').forEach(x=>{if(x!==ly)x.classList.remove('on')});
+  if(ly){ly.classList.add('on');ly.scrollTop=0;$('#back').classList.add('on');document.documentElement.style.overflow='hidden'}
+  else{$('#back').classList.remove('on');if(!lb.classList.contains('on'))document.documentElement.style.overflow=''}};
+{const c=document.getElementById('contact'),ft=document.querySelector('footer');
+ $$('.layer').forEach(ly=>{const cc=c.cloneNode(true);cc.removeAttribute('id');cc.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));cc.querySelectorAll('label[for]').forEach(x=>x.removeAttribute('for'));cc.querySelectorAll('.rv').forEach(x=>x.classList.add('in'));
+  ly.appendChild(cc);const fc=ft.cloneNode(true);fc.style.paddingBottom='40px';ly.appendChild(fc)});}
+let inPage=false;addEventListener('hashchange',()=>{inPage=true;route()});route();
+$('#back').addEventListener('click',e=>{e.preventDefault();if(inPage)history.back();else location.hash='experiences'});
+}
+</script>
+<script>
+const FAQ=[
+  ['איך מתאמים בר מצווה או בת מצווה במצדה?','שולחים הודעה בוואטסאפ ל־054-777-0695 או מתקשרים. כל הפרטים, המועדים והשאלות הנפוצות ב<a href="bar-mitzvah.html">עמוד בר המצווה</a>.'],
+  ['האם צריך להיות דתיים כדי לחגוג איתכם?','ממש לא. הטקסים מותאמים לכל משפחה, מכל רקע – בגובה העיניים, עם הרבה חום והומור.'],
+  ['איפה נמצא בית חב״ד?','ב<a href="https://maps.app.goo.gl/ofrv53r6NBozvVew5" target="_blank" rel="noopener" style="color:var(--sea);font-weight:700;text-decoration:underline">קניון פטרה בעין בוקק</a>, קומה שנייה, בין המלונות. חניה במקום.<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><a class="btn btn-sea" style="min-height:44px;padding:8px 18px;font-size:15px" href="https://waze.com/ul?q=%D7%A7%D7%A0%D7%99%D7%95%D7%9F%20%D7%A4%D7%98%D7%A8%D7%94%20%D7%A2%D7%99%D7%9F%20%D7%91%D7%95%D7%A7%D7%A7&navigate=yes" target="_blank" rel="noopener">ניווט בוויז</a><a class="btn btn-line" style="min-height:44px;padding:8px 18px;font-size:15px" href="https://maps.app.goo.gl/ofrv53r6NBozvVew5" target="_blank" rel="noopener">גוגל מפות</a></div>'],
+  ['איפה המקווה ואיך מתאמים טבילה?','במתחם פרימיאר בעין בוקק, 100 מטר צפונית למלון הרודס. מתאמים עם הבלנית לפחות 24 שעות מראש, בין 9:00 ל־14:00. כל הפרטים ב<a href="mikve.html">עמוד המקווה</a>.'],
+  ['יש חוף נפרד בים המלח?','כן, צפונית למלון לאונרדו קלאב. מחיצה מפרידה גם בתוך המים, הכניסה חינם, פתוח א׳–ו׳. שעות ופרטים ב<a href="travel.html#beach">עמוד מטיילים כשר</a>.'],
+  ['מתי נכנסת ויוצאת השבת בים המלח?','הזמנים המעודכנים לעין בוקק מופיעים בראש העמוד ומתעדכנים אוטומטית בכל שבוע.'],
+  ['יש מניין? מתי התפילות?','בימים א׳–ה׳: שחרית ב־8:15, מנחה ומעריב 20 דקות לפני השקיעה. המתפללים הם נופשים – הביאו עוד אנשים איתכם. בשבתות ובחגים המקום סגור. פרטים ב<a href="travel.html#minyan">עמוד מטיילים כשר</a>.'],
+  
+  ['יש עירוב באזור המלונות?','יש עירוב לאזור המלונות הצפוני ועירוב נפרד לאזור הדרומי, ואין עירוב שמחבר ביניהם. כל הפרטים ב<a href="travel.html#eruv">עמוד מטיילים כשר</a>.'],
+  ['איפה יש אוכל כשר?','רשימת מקומות כשרים באזור – ב<a href="travel.html#food">עמוד מטיילים כשר</a>. תמיד בדקו את תוקף הכשרות.'],
+  ['איך אפשר לקחת חלק בכתיבת ספר התורה במצדה?','רוכשים אות בספר התורה. הסיפור והפרטים ב<a href="torah.html">עמוד ספר התורה</a>.'],
+  ['איך תורמים? מקבלים קבלה?','דרך <a href="#donate">עמוד התרומות</a> – תשלום מאובטח באשראי, כולל קבלה למייל. אפשר גם להגדיר הוראת קבע חודשית.']
+];
+{const L2=document.getElementById('faqList'),qi=document.getElementById('fq');
+const render=q=>{const n=t=>t.replace(/<[^>]+>/g,'').replace(/[״"׳']/g,'');const k=n(q||'').trim();
+ L2.innerHTML=FAQ.filter(([a,b])=>!k||n(a+' '+b).includes(k)).map(([a,b])=>`<details class="q"><summary>${a}<i>+</i></summary><div class="a">${b}</div></details>`).join('')||'<p style="padding:20px 0;color:var(--mute)">לא מצאנו. <a href="https://wa.me/972547770695" style="text-decoration:underline">שאלו אותנו בוואטסאפ</a></p>'};
+render('');qi.addEventListener('input',()=>render(qi.value));}
+/* drawer */
+{const dr=document.getElementById('dr'),b=document.getElementById('menuBtn');const tg=v=>{dr.classList.toggle('on',v);dr.setAttribute('aria-hidden',!v);b.setAttribute('aria-expanded',v);document.documentElement.style.overflow=v?'hidden':''};
+b.onclick=()=>tg(true);document.getElementById('drX').onclick=()=>tg(false);document.getElementById('drSc').onclick=()=>tg(false);
+dr.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>tg(false)));document.addEventListener('keydown',e=>{if(e.key==='Escape')tg(false)});}
+</script>
+<script src="hebcal.min.js"></script>
+<script>
+{try{const {Location,Zmanim,HDate}=window.hebcal;const loc=new Location(31.2006,35.3628,true,'Asia/Jerusalem','עין בוקק','IL');
+const f=d=>d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Asia/Jerusalem'});
+const DN=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];const now=new Date();let h='';
+for(let i=0;i<7;i++){const d=new Date(now);d.setDate(now.getDate()+i);const z=new Zmanim(loc,d,false);const ss=z.sunset();const dw=d.getDay();
+ const hd=new HDate(d).renderGematriya().replace(/[\u0591-\u05C7]/g,'').split(' ').slice(0,2).join(' ');
+ let it;if(dw===6)it=['<li>בית חב״ד סגור · שבת שלום</li>'];else if(dw===5)it=[`<li><em>${f(new Date(ss.getTime()-30*60000))}</em>הדלקת נרות</li>`,'<li>שבת שלום מים המלח</li>'];
+ else it=['<li><em>8:15</em>שחרית</li>',`<li><em>${f(new Date(ss.getTime()-20*60000))}</em>מנחה ומעריב</li>`,'<li><em>8–20</em>קפה ותפילין</li>'];
+ h+=`<div class="dy ${i===0?'today':''} ${dw===6?'closed':''}"><div class="d"><b>${i===0?'היום':DN[dw]}</b><small>${hd}</small></div><ul>${it.join('')}</ul></div>`}
+document.getElementById('wk').innerHTML=h}catch(e){}}
+</script>
+<script src="i18n.js"></script>
+<script>
+{try{const {Location,Zmanim,HDate,CandleLightingEvent}=window.hebcal;const loc=new Location(31.2006,35.3628,true,'Asia/Jerusalem','עין בוקק','IL');
+const f=d=>d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Asia/Jerusalem'});
+const now=new Date();const z=new Zmanim(loc,now,false);document.getElementById('tMin').textContent=f(new Date(z.sunset().getTime()-20*60000));
+const d=new Date(now);d.setDate(d.getDate()+((5-d.getDay()+7)%7));const zf=new Zmanim(loc,d,false);
+document.getElementById('tCandle').textContent=f(new Date(zf.sunset().getTime()-30*60000));
+try{const hd=new HDate(now);let par='';try{const {Sedra}=window.hebcal;const sat=new Date(d);sat.setDate(sat.getDate()+1);const se=new Sedra(new HDate(sat).getFullYear(),true);const r=se.lookup(new HDate(sat));if(r&&r.parsha)par=' · פרשת '+r.parsha.map(x=>window.hebcal.Locale.gettext(x,'he')).join('־')}catch(_){}
+ document.getElementById('tHeb').textContent=(hd.renderGematriya()+par).replace(/[\u0591-\u05C7]/g,'')+'. '}catch(_){}
+const dw=now.getDay();if(dw===5||dw===6)document.getElementById('tCandleL').textContent=dw===5?'הדלקת נרות היום':'הדלקת נרות – שישי הבא';
+if(dw===5||dw===6){document.getElementById('tMin').closest('div').querySelector('span').textContent='בשבת בית חב״ד סגור'}
+}catch(e){}}
+</script>
+</body>
+</html>
