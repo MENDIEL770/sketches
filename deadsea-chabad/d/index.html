@@ -74,6 +74,7 @@ header{position:fixed;inset:0 0 auto;z-index:50;transition:transform .5s var(--e
 header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
 header.glass{background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4)}
 header.hide{transform:translateY(-110%)}
+header a,header span{white-space:nowrap}
 header .brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:400;font-size:15px}
 header.glass .brand{color:var(--ink)}
 header .brand img{height:32px;width:auto}
@@ -191,7 +192,7 @@ h2 .l2{font-weight:300!important}
 @keyframes ansIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .bigwrap{display:flex;flex-direction:column;align-items:flex-start;gap:14px;align-self:center}
 .bigic{color:#F78B29;width:clamp(64px,8vw,104px);height:clamp(64px,8vw,104px);fill:none;stroke:#F78B29;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
-.sh2{display:flex;gap:clamp(20px,3vw,44px);align-items:flex-end}.sh2>div{display:flex;flex-direction:column;gap:10px}.sh2 small{font-size:15px;font-weight:500;color:var(--ink)}.sh2 .big{font-size:clamp(48px,6.4vw,104px)!important}
+.sh2{display:flex;gap:clamp(20px,3vw,44px);align-items:flex-end}.sh2>div{display:flex;flex-direction:column;gap:10px}.sh2 small{font-size:15px;font-weight:500;color:var(--ink)}.sh2 .big{font-size:clamp(44px,4.6vw,84px)!important}.sh2{flex-wrap:wrap}
 a.btn[href*="wa.me"]{background:#1FA855!important;border-color:#1FA855!important;color:#fff!important}a.btn[href*="wa.me"]:hover{background:#178A45!important;border-color:#178A45!important}
 .ans .big{font-weight:500;font-size:clamp(64px,10vw,150px);line-height:.85;letter-spacing:-.05em;color:var(--acc)}
 .ans h3{font-weight:500;font-size:clamp(24px,2.6vw,34px);letter-spacing:-.02em;line-height:1.15}
@@ -620,7 +621,7 @@ const hdr=$('#hdr'),pill=$('#pill'),heroPh=$('#heroPh');
 let lastY=scrollY,ticking=false;
 function frame(){ticking=false;const y=scrollY,vh=innerHeight;
   hdr.classList.add('glass');
-  hdr.classList.toggle('hide',y>lastY+4&&y>300);if(y<lastY-4)hdr.classList.remove('hide');lastY=y;
+  lastY=y;
   pill.classList.toggle('on',y>vh*.8);
   
 }
