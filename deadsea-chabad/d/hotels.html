@@ -63,7 +63,25 @@
   <p class="note reveal">זמנים משוערים לפי מסלולי OpenStreetMap, מסודרים מהקרוב לרחוק. מלונות חמי זוהר (הרודס ולאונרדו) בדרום – מומלץ להגיע ברכב.</p>
   <div class="cta"><a class="btn btn-sea" href="https://waze.com/ul?q=%D7%A7%D7%A0%D7%99%D7%95%D7%9F%20%D7%A4%D7%98%D7%A8%D7%94%20%D7%A2%D7%99%D7%9F%20%D7%91%D7%95%D7%A7%D7%A7&navigate=yes" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/></svg>ניווט בוויז לבית חב״ד</a><a class="btn btn-line" href="https://maps.app.goo.gl/ofrv53r6NBozvVew5" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/></svg>פתיחה בגוגל מפות</a></div>
 </div></section>
-<section style="padding-top:6px"><div class="wrap"><div class="support reveal"><h2>הקפה עלינו, המניין עליך</h2><p>עוצרים בבית חב״ד לקפה ולמניין.</p><a class="btn btn-amber" href="minyan.html">הצטרפות למניין</a></div></div></section>
+<section style="padding-top:6px"><div class="wrap"><a class="road reveal" href="minyan.html">
+ <div class="road-m"><video src="img/coffee.mp4" poster="img/coffee-poster.jpg" muted loop playsinline autoplay></video></div>
+ <div class="road-b"><img src="img/chabad-road.webp" alt="חב״ד על הדרך" class="road-l">
+  <h2>הקפה עלינו.<br><span>המניין עליך.</span></h2>
+  <p>מכל מלון בעין בוקק זה כמה דקות הליכה: קפה טרי, מים קרים, פינת ישיבה ממוזגת, מניין ותפילין. א׳–ה׳, 8:00–20:00.</p>
+  <span class="road-c">אני מגיע למניין <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></span></div>
+</a></div></section>
+<style>
+.road{display:grid;grid-template-columns:1.1fr 1fr;background:#FBF7F2;border-radius:28px;overflow:hidden;text-decoration:none!important;color:#2A0A12!important;box-shadow:0 0 0 1px rgba(102,8,34,.08)}
+.road-m{position:relative;min-height:320px;background:#2a0d14}.road-m video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.road-b{padding:clamp(26px,4vw,48px);display:flex;flex-direction:column;gap:14px;justify-content:center;align-items:flex-start}
+.road-l{height:42px;width:auto}
+.road h2{margin:0!important;font-size:clamp(34px,4.2vw,54px)!important;line-height:1!important;letter-spacing:-.03em;font-weight:600!important;color:#2A0A12!important}
+.road h2 span{color:#660822}
+.road p{margin:0;font-size:17px;line-height:1.55;color:#2A0A12!important}
+.road-c{display:inline-flex;align-items:center;gap:8px;height:50px;padding:0 24px;border-radius:999px;background:#F78B29;color:#2A0A12;font-weight:700;font-size:16px;transition:transform .2s,background .2s}
+.road:hover .road-c{background:#ff9a3d;transform:translateX(-4px)}
+@media (max-width:760px){.road{grid-template-columns:1fr}.road-m{min-height:220px}.road-c{width:100%;justify-content:center}}
+</style>
 <footer>
   <div class="wrap">
     <b style="color:#fff">בית חב״ד ים המלח – מצדה</b>

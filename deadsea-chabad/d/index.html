@@ -487,41 +487,7 @@ $('dform').addEventListener('submit',e=>{e.preventDefault();const f=$('dF').valu
 }
 </script>
 
-<!-- final CTA -->
-<style>
-.fin{position:relative;min-height:100svh;padding:0;color:#fff;display:grid;align-items:center;overflow:hidden}
-.fin .ph{position:absolute;inset:0}.fin .ph img{width:100%;height:100%;object-fit:cover}
-.fin::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,8,6,.85),rgba(10,8,6,.35))}
-.fin .wrap{position:relative;z-index:2;display:grid;gap:34px;padding-block:110px}
-.fin h2 .l2{color:var(--acc2)}
-.fin p.lead{color:rgba(255,255,255,.82)}
-.gform{background:rgba(255,255,255,.12);backdrop-filter:blur(22px) saturate(1.3);-webkit-backdrop-filter:blur(22px) saturate(1.3);border:1px solid rgba(255,255,255,.22);border-radius:28px;padding:26px;display:grid;gap:14px;max-width:520px}
-.fl{position:relative}
-.fl input,.fl textarea{width:100%;font:inherit;font-weight:300;font-size:17px;color:#fff;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.45);padding:24px 2px 10px;outline:0;resize:none;transition:border-color .3s}
-.fl input:focus,.fl textarea:focus{border-color:var(--acc2)}
-.fl label{position:absolute;inset-inline-start:2px;top:22px;color:rgba(255,255,255,.7);pointer-events:none;transition:transform .3s var(--e),font-size .3s,color .3s;transform-origin:right top}
-.fl input:focus+label,.fl input:not(:placeholder-shown)+label,.fl textarea:focus+label,.fl textarea:not(:placeholder-shown)+label{transform:translateY(-20px);font-size:12.5px;color:var(--acc2)}
-.gform .btn{width:100%;margin-top:6px;background:#F78B29;color:#1A0508}
-.gform .err{font-size:14px;color:#FFD2C2;min-height:0}
-.gform .meta{font-size:14px;color:rgba(255,255,255,.75)}
-.gform .meta a{text-decoration:underline}
-@media (min-width:900px){.fin .wrap{grid-template-columns:1fr 1fr;align-items:center}}
-</style>
-<section class="fin" id="contact">
-  <div class="ph"><img src="img/lounge.webp" alt="פינת הישיבה בבית חב״ד, קניון פטרה" loading="lazy"></div>
-  <div class="wrap">
-    <div><span class="ov rv" style="color:var(--acc2)">צור קשר</span><h2 class="rv" style="--d:1">הדלת פתוחה.<span class="l2">בואו לבקר.</span></h2>
-      <p class="lead rv" style="--d:2">קניון פטרה, קומה שנייה · עין בוקק. חניה במקום, ימים א׳–ה׳ 8:00–20:00. בשבתות ובחגים סגור.</p><div class="cta rv" style="--d:3;display:flex;gap:10px;flex-wrap:wrap;margin-top:22px"><a class="btn tap" style="background:#F78B29;color:#1A0508" href="https://waze.com/ul?q=%D7%A7%D7%A0%D7%99%D7%95%D7%9F%20%D7%A4%D7%98%D7%A8%D7%94%20%D7%A2%D7%99%D7%9F%20%D7%91%D7%95%D7%A7%D7%A7&navigate=yes">ניווט בוויז</a><a class="btn btn-s tap" style="color:#fff" href="https://maps.app.goo.gl/ofrv53r6NBozvVew5">גוגל מפות</a><a class="btn btn-s tap" style="color:#fff" href="https://www.facebook.com/shimon.elharar.9">פייסבוק</a></div></div>
-    <form class="gform rv" id="gform" novalidate style="--d:2">
-      <div class="fl"><input id="fN" name="name" placeholder=" " autocomplete="name"><label for="fN">שם מלא</label></div>
-      <div class="fl"><input id="fP" name="phone" type="tel" inputmode="tel" placeholder=" " autocomplete="tel"><label for="fP">טלפון</label></div>
-      <div class="fl"><textarea id="fM" name="msg" rows="3" placeholder=" "></textarea><label for="fM">במה נוכל לעזור?</label></div>
-      <div class="err" id="fErr" role="alert"></div>
-      <button class="btn tap" type="submit">שליחה בוואטסאפ</button>
-      <div class="meta">או ישירות: הרב שמעון אלהרר <a href="tel:+972547770695">054-777-0695</a></div>
-    </form>
-  </div>
-</section>
+
 </main>
 
 <style>
@@ -751,6 +717,7 @@ let n=0;const fill=setInterval(()=>{const m=document.getElementById('tMin').text
 {const L=document.getElementById('faqList');let done=false;
 if(L&&'IntersectionObserver' in window){new IntersectionObserver((es,o)=>{es.forEach(e=>{if(e.isIntersecting&&!done){const d=L.querySelector('details');if(d){d.open=true;done=true;o.disconnect()}}})},{threshold:.35}).observe(L)}}
 </script>
+<script src="closing.js"></script>
 <script src="sitefoot.js"></script>
 </body>
 </html>
