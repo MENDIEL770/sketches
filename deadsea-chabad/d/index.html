@@ -750,5 +750,6 @@ let n=0;const fill=setInterval(()=>{const m=document.getElementById('tMin').text
 {const L=document.getElementById('faqList');let done=false;
 if(L&&'IntersectionObserver' in window){new IntersectionObserver((es,o)=>{es.forEach(e=>{if(e.isIntersecting&&!done){const d=L.querySelector('details');if(d){d.open=true;done=true;o.disconnect()}}})},{threshold:.35}).observe(L)}}
 </script>
+<script src="sitefoot.js"></script>
 </body>
 </html>
