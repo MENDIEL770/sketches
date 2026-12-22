@@ -20,7 +20,7 @@ body{padding-bottom:calc(90px + var(--safe-b));background:#fff}
 .story{position:relative;height:360vh;background:#1a0309}
 .story .pin{transform-origin:50% 0;will-change:transform}
 .story .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.story .bg{position:absolute;inset:0;background:url(img/coffee-hero.webp) center 70%/cover no-repeat;will-change:transform,filter;transform-origin:50% 60%}
+.story .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%;will-change:transform,filter;transform-origin:50% 60%}
 .story .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,3,14,.88) 0%,rgba(40,3,14,.55) 38%,rgba(40,3,14,0) 62%,rgba(40,3,14,.35) 100%);will-change:opacity}
 .story .lines{position:absolute;inset:0 0 auto 0;padding:96px 22px 0;z-index:2}
 .story h1{color:#fff;font-size:clamp(48px,14vw,104px);line-height:1;letter-spacing:-.03em}
@@ -37,6 +37,10 @@ body{padding-bottom:calc(90px + var(--safe-b));background:#fff}
 .topbar{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;transition:background .35s,box-shadow .35s}
 .topbar.solid{background:rgba(255,255,255,.9);backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);box-shadow:0 1px 0 var(--line)}
 .topbar .logo{height:38px;width:auto;border-radius:4px}
+#topbar{justify-content:flex-end!important}
+.topbar .logo-a{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.topbar .logo-a img{height:46px!important}
+@media (max-width:600px){.topbar .logo-a img{height:32px!important}#topbar .lang-btn{width:36px!important;height:36px!important;min-width:36px!important;padding:0!important}#topbar{gap:6px}.topbar a.nav{font-size:0!important;gap:0!important;padding:9px!important;width:36px;height:36px;justify-content:center}.topbar a.nav .i{width:20px;height:20px}}
 .topbar a.nav{color:#fff;font-weight:600;font-size:15px;display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.16);padding:8px 14px;border-radius:999px;backdrop-filter:blur(8px)}
 .topbar.solid a.nav{color:var(--sea);background:var(--sand)}
 
@@ -173,6 +177,7 @@ body{padding-bottom:calc(90px + var(--safe-b));background:#fff}
 
 .stick{position:fixed;left:0;right:0;bottom:0;z-index:55;padding:10px 14px calc(10px + var(--safe-b));background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);display:grid;grid-template-columns:1.4fr 1fr;gap:8px;transform:translateY(110%);transition:transform .45s cubic-bezier(.32,.72,0,1)}
 .stick.on{transform:none}
+@media (min-width:900px){.stick{display:none!important}}
 @media (prefers-reduced-motion:reduce){.story{height:auto}.story .pin{position:relative;height:88vh}.steam,.story .hint i{display:none}.band{height:auto}.band .img{position:relative;inset:auto;height:70vh}.band .card{position:relative;inset:auto;margin:-60px 16px 0}.manifest p span{opacity:1}.reel img{transform:none}}
 </style>
 <link rel="stylesheet" href="luxe.css">
@@ -180,15 +185,15 @@ body{padding-bottom:calc(90px + var(--safe-b));background:#fff}
 <body>
 
 <div class="topbar" id="topbar">
-  <a href="index.html"><img class="logo" src="img/chabad-road.webp" alt="חב״ד על הדרך – תחנה לנשמה, כביש 90" style="height:42px"></a>
+  <a class="logo-a" href="index.html"><img class="logo" src="img/chabad-road.webp" alt="חב״ד על הדרך – תחנה לנשמה, כביש 90" style="height:42px"></a>
   <a class="nav" href="#place"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>איך מגיעים</a>
 </div>
 
 <!-- 1. Scrollytelling hero -->
 <section class="story" id="story" style="padding:0">
   <div class="pin">
-    <div class="bg" id="sBg" role="img" aria-label="כוס קפה מהביל מול ים המלח"></div>
-    <div class="steam" id="steam" aria-hidden="true"><b></b><b></b><b></b></div>
+    <video class="bg" id="sBg" src="img/coffee.mp4" poster="img/coffee-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="מכינים קפה מול ים המלח"></video>
+    <div class="steam" id="steam" aria-hidden="true" style="display:none"><b></b><b></b><b></b></div>
     <div class="shade" id="sShade"></div>
     <div class="lines">
       <div class="kicker" style="color:#F9A55A" id="sKick">עוצרים בעין בוקק?</div>
