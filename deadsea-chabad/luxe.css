@@ -53,3 +53,6 @@ footer a{color:#F78B29!important}
 .reveal{transform:translateY(34px);filter:blur(6px);transition:opacity 1s cubic-bezier(.22,1,.36,1),transform 1s cubic-bezier(.22,1,.36,1),filter 1s cubic-bezier(.22,1,.36,1)!important}
 .reveal.in{filter:none}
 @media (prefers-reduced-motion:reduce){.reveal{transform:none;filter:none}}
+
+/* note-pad: small notes sit inside their box */
+.note{padding:12px 18px!important;line-height:1.55!important;border-radius:16px!important}
