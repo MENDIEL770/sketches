@@ -189,7 +189,7 @@ feed.innerHTML=P.map((p,k)=>`<article class="slide" data-k="${k}">
   <button class="add" aria-label="הוספה לסל"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><small class="addl">לסל</small>
   <button class="mute" aria-label="קול"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="x" d="M17 9l4 6M21 9l-4 6"/></svg></button>
  </div>
- ${k===0?'<div class="coach" id="coach"><div><span class="hand"></span><b>ימינה = לסל ההגרלה</b><span>למעלה = הסרטון הבא</span></div></div>':''}
+ ${k===0?'<div class="coach" id="coach"><div><span class="hand"></span><b>ימינה = לסל ההגרלה</b><span>למעלה = הסרטון הבא · נגיעה מפעילה קול</span></div></div>':''}
 </article>`).join('')+`<article class="slide end"><div><h2>זה הכול להיום</h2><p>סל עד ₪250, זוכה אחד, משלוח חינם.</p><button class="cta" id="endCta">לסל ההגרלה</button></div></article>`;
 const slides=[...feed.querySelectorAll('.slide[data-k]')];
 
@@ -211,13 +211,15 @@ $('cartBtn').onclick=()=>openSheet(true);$('endCta').onclick=()=>openSheet(true)
 $('enter').onclick=()=>$('sheet').classList.add('won');
 
 /* נגן: הסרטון הנוכחי מתנגן, הבא והקודם נטענים מראש ומחכים. הסרטון נחשף רק כשהוא באמת מתנגן */
-const players={};let muted=true,active=-1,apiReady=false;
+/* קול פועל כברירת מחדל. דפדפנים חוסמים קול לפני נגיעה ראשונה, לכן הסרטון הראשון מתחיל שקט והקול נדלק בנגיעה הראשונה במסך */
+const players={};let muted=false,unlocked=false,justUnlocked=false,active=-1,apiReady=false;
+const quiet=()=>muted||!unlocked;
 const tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';document.head.append(tag);
 window.onYouTubeIframeAPIReady=()=>{apiReady=true;if(active>=0)activate(active);else ensure(0)};
 function ensure(k){if(!apiReady||k<0||k>=slides.length||players[k])return;const s=slides[k],o=players[k]={ready:false};
  o.p=new YT.Player(s.querySelector('.ph'),{videoId:P[k].id,width:'100%',height:'100%',host:'https://www.youtube-nocookie.com',
   playerVars:{autoplay:0,mute:1,controls:0,playsinline:1,rel:0,modestbranding:1,fs:0,disablekb:1,iv_load_policy:3},
-  events:{onReady:e=>{o.ready=true;e.target.mute();if(k===active&&!muted)e.target.unMute();e.target.playVideo()},
+  events:{onReady:e=>{o.ready=true;e.target.mute();if(k===active&&!quiet())e.target.unMute();e.target.playVideo()},
    onStateChange:e=>{if(e.data===1){if(k===active){s.classList.remove('loading');s.classList.add('playing')}else e.target.pauseVideo()}
     else if(e.data===0){e.target.seekTo(0);e.target.playVideo()}},
    onError:()=>{s.classList.remove('loading');s.classList.add('novid')}}})}
@@ -226,10 +228,13 @@ function drop(k){const o=players[k];if(!o)return;try{o.p.destroy()}catch(e){}del
 function activate(k){active=k;
  Object.keys(players).forEach(i=>{i=+i;if(k<0||Math.abs(i-k)>1)drop(i);else if(i!==k){slides[i].classList.remove('playing','loading');const o=players[i];if(o.ready)try{o.p.pauseVideo();o.p.mute()}catch(e){}}});
  if(k<0)return;const s=slides[k];if(!s.classList.contains('novid')&&!s.classList.contains('playing'))s.classList.add('loading');
- ensure(k);const o=players[k];if(o&&o.ready)try{muted?o.p.mute():o.p.unMute();o.p.playVideo()}catch(e){}
+ ensure(k);const o=players[k];if(o&&o.ready)try{quiet()?o.p.mute():o.p.unMute();o.p.playVideo()}catch(e){}
  ensure(k+1);ensure(k-1)}
-function setMute(m){muted=m;const o=players[active];if(o&&o.ready)try{m?o.p.mute():o.p.unMute();o.p.playVideo()}catch(e){}
- document.querySelectorAll('.mute .x').forEach(x=>x.style.display=m?'':'none')}
+function sound(){const o=players[active],q=quiet();if(o&&o.ready)try{q?o.p.mute():o.p.unMute();o.p.playVideo()}catch(e){}
+ document.querySelectorAll('.mute .x').forEach(x=>x.style.display=q?'':'none');
+ if(!q&&o&&o.ready)setTimeout(()=>{try{if(active>=0&&players[active]===o&&o.p.getPlayerState()===2){o.p.mute();o.p.playVideo();toast('הדפדפן חסם קול. נסה שוב בכפתור הקול')}}catch(e){}},700)}
+function setMute(m){muted=m;unlocked=true;sound()}
+addEventListener('pointerdown',()=>{if(unlocked)return;unlocked=true;justUnlocked=true;setTimeout(()=>justUnlocked=false,600);sound()},true);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const k=e.target.dataset.k===undefined?-1:+e.target.dataset.k;if(k!==active)activate(k)}),{root:feed,threshold:.6});
 feed.querySelectorAll('.slide').forEach(s=>io.observe(s));
 
@@ -251,10 +256,10 @@ slides.forEach(s=>{const k=+s.dataset.k,p=P[k],card=s.querySelector('.card'),sta
  const end=e=>{if(sx==null)return;const was=mode,moved=dx;sx=null;
   if(was==='x'){const a=hist[0],b=hist[hist.length-1],v=b[0]>a[0]?(b[1]-a[1])/(b[0]-a[0])*1000:0;
    if(moved>0&&moved+project(v)>innerWidth*.5)commit();else back()}
-  else if(!was&&e.type==='pointerup')setMute(!muted)};
+  else if(!was&&e.type==='pointerup'&&!justUnlocked)setMute(!muted)};
  t.addEventListener('pointerup',end);t.addEventListener('pointercancel',end);
  s.querySelector('.add').onclick=()=>{if(cart.includes(p.id)){cart=cart.filter(i=>i!==p.id);render();toast('הוסר מהסל')}else commit()};
- s.querySelector('.mute').onclick=()=>setMute(!muted)});
+ s.querySelector('.mute').onclick=()=>{if(!justUnlocked)setMute(!muted)}});
 addEventListener('keydown',e=>{if(e.key==='ArrowRight'&&active>=0)slides[active].querySelector('.add').click();
  if(e.key==='Escape')openSheet(false)});
 setTimeout(()=>{const c=$('coach');if(c)c.classList.add('off')},4200);
