@@ -193,6 +193,11 @@ section{position:relative}
 .manifesto .w{color:rgba(var(--fg),.16);transition:color .35s ease}
 .manifesto .w.on{color:var(--stone)}
 .manifesto .w.on.g{color:var(--gold-hi)}
+.story-video{position:relative;margin-top:44px;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#111;box-shadow:0 24px 60px -20px rgba(0,0,0,.35)}
+.story-video img,.story-video iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.sv-sound{position:absolute;bottom:14px;inset-inline-start:14px;z-index:2;display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.92);color:#1a1510;font:500 .95rem/1 inherit;font-family:inherit;border:0;box-shadow:0 6px 20px rgba(0,0,0,.3);cursor:pointer}
+.sv-sound svg{width:20px;height:20px}
+
 .sign{margin-top:34px;display:flex;align-items:center;gap:14px;color:var(--muted);font-size:.95rem}
 .sign::before{content:"";width:34px;height:1px;background:var(--gold)}
 
@@ -627,6 +632,10 @@ html.snap .ftr{scroll-snap-align:end}
     <span class="eyebrow reveal">הסיפור שלנו</span>
     <p id="manifesto" style="margin-top:26px">צוות בית חב״ד ים המלח הפך את פסגת מצדה לבמה. *1,053 ילדים ומשפחותיהם* עלו איתנו לטקס שלא נשכח: מסורתי ומרגש, ובו בזמן קליל, מצחיק ועכשווי. כי בר מצווה הוא לא עוד אירוע. *זה הרגע שבו ילד פוגש את ההיסטוריה שלו.*</p>
     <div class="sign reveal">הרב שמעון אלהרר וצוות בית חב״ד ים המלח</div>
+    <div class="story-video reveal" id="storyVideo" data-vid="SsebDyiB8qI">
+      <img src="https://i.ytimg.com/vi/SsebDyiB8qI/hqdefault.jpg" alt="" loading="lazy">
+      <button class="sv-sound" id="svSound" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>הפעלת קול</button>
+    </div>
   </div>
 </section>
 
@@ -1406,6 +1415,26 @@ const HebCalc = (() => {
   route();
 
 
+
+  /* ---------- Our-story video: plays (muted) when the section is reached ---------- */
+  { const sv = $('#storyVideo'), snd = $('#svSound');
+    if (sv) {
+      let f = null, playing = false;
+      const cmd = (c, a = []) => f && f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: c, args: a }), '*');
+      const io2 = new IntersectionObserver(es => {
+        const on = es[0].isIntersecting;
+        if (on && !f) {
+          f = document.createElement('iframe');
+          f.src = `https://www.youtube-nocookie.com/embed/${sv.dataset.vid}?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1&enablejsapi=1&loop=1&playlist=${sv.dataset.vid}`;
+          f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.title = 'הסיפור שלנו';
+          sv.appendChild(f); snd.hidden = false; playing = true;
+        } else if (on && !playing) { cmd('playVideo'); playing = true; }
+        else if (!on && playing) { cmd('pauseVideo'); playing = false; }
+      }, { threshold: .5 });
+      io2.observe(sv);
+      snd.addEventListener('click', () => { cmd('unMute'); cmd('setVolume', [100]); cmd('playVideo'); snd.hidden = true; });
+    }
+  }
   /* ---------- Band: silent looping clip (from the site's Masada film, 1:35) ---------- */
   const bv = $('#bandVideo');
   if (bv && !reduce) {
