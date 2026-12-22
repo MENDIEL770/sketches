@@ -351,7 +351,7 @@ document.querySelectorAll('.qMin').forEach(e=>e.textContent=m);document.querySel
 .faq .q:last-child{border-bottom:1px solid var(--line)}
 .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:20px 0;font-size:clamp(18px,2vw,22px);font-weight:300}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary i{flex:none;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:transform .4s var(--e);color:var(--acc2);font-style:normal}
+.faq summary i{flex:none;width:32px;height:32px;line-height:0;padding:0;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:transform .4s var(--e);color:var(--acc2);font-style:normal}
 .faq details[open] summary i{transform:rotate(45deg)}
 .faq .a{padding:0 0 22px;color:var(--mute);max-width:64ch}
 .faq .a a{color:var(--acc);text-decoration:underline}
@@ -655,23 +655,10 @@ $('#back').addEventListener('click',e=>{e.preventDefault();if(inPage)history.bac
 }
 </script>
 <script>
-const FAQ=[
-  ['איך מתאמים בר מצווה או בת מצווה במצדה?','שולחים הודעה בוואטסאפ ל־054-777-0695 או מתקשרים. כל הפרטים, המועדים והשאלות הנפוצות ב<a href="bar-mitzvah.html">עמוד בר המצווה</a>.'],
-  ['האם צריך להיות דתיים כדי לחגוג איתכם?','ממש לא. הטקסים מותאמים לכל משפחה, מכל רקע – בגובה העיניים, עם הרבה חום והומור.'],
-  ['איפה נמצא בית חב״ד?','ב<a href="https://maps.app.goo.gl/ofrv53r6NBozvVew5" target="_blank" rel="noopener" style="color:var(--sea);font-weight:700;text-decoration:underline">קניון פטרה בעין בוקק</a>, קומה שנייה, בין המלונות. חניה במקום.<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><a class="btn btn-sea" style="min-height:44px;padding:8px 18px;font-size:15px" href="https://waze.com/ul?q=%D7%A7%D7%A0%D7%99%D7%95%D7%9F%20%D7%A4%D7%98%D7%A8%D7%94%20%D7%A2%D7%99%D7%9F%20%D7%91%D7%95%D7%A7%D7%A7&navigate=yes" target="_blank" rel="noopener">ניווט בוויז</a><a class="btn btn-line" style="min-height:44px;padding:8px 18px;font-size:15px" href="https://maps.app.goo.gl/ofrv53r6NBozvVew5" target="_blank" rel="noopener">גוגל מפות</a></div>'],
-  ['איפה המקווה ואיך מתאמים טבילה?','במתחם פרימיאר בעין בוקק, 100 מטר צפונית למלון הרודס. מתאמים עם הבלנית לפחות 24 שעות מראש, בין 9:00 ל־14:00. כל הפרטים ב<a href="mikve.html">עמוד המקווה</a>.'],
-  ['יש חוף נפרד בים המלח?','כן, צפונית למלון לאונרדו קלאב. מחיצה מפרידה גם בתוך המים, הכניסה חינם, פתוח א׳–ו׳. שעות ופרטים ב<a href="travel.html#beach">עמוד מטיילים כשר</a>.'],
-  ['מתי נכנסת ויוצאת השבת בים המלח?','הזמנים המעודכנים לעין בוקק מופיעים בראש העמוד ומתעדכנים אוטומטית בכל שבוע.'],
-  ['יש מניין? מתי התפילות?','בימים א׳–ה׳: שחרית ב־8:15, מנחה ומעריב 20 דקות לפני השקיעה. המתפללים הם נופשים – הביאו עוד אנשים איתכם. בשבתות ובחגים המקום סגור. פרטים ב<a href="travel.html#minyan">עמוד מטיילים כשר</a>.'],
-  
-  ['יש עירוב באזור המלונות?','יש עירוב לאזור המלונות הצפוני ועירוב נפרד לאזור הדרומי, ואין עירוב שמחבר ביניהם. כל הפרטים ב<a href="travel.html#eruv">עמוד מטיילים כשר</a>.'],
-  ['איפה יש אוכל כשר?','רשימת מקומות כשרים באזור – ב<a href="travel.html#food">עמוד מטיילים כשר</a>. תמיד בדקו את תוקף הכשרות.'],
-  ['איך אפשר לקחת חלק בכתיבת ספר התורה במצדה?','רוכשים אות בספר התורה. הסיפור והפרטים ב<a href="torah.html">עמוד ספר התורה</a>.'],
-  ['איך תורמים? מקבלים קבלה?','דרך <a href="#donate">עמוד התרומות</a> – תשלום מאובטח באשראי, כולל קבלה למייל. אפשר גם להגדיר הוראת קבע חודשית.']
-];
+const FAQ=[["מה זה בית חב״ד ים המלח?", "בית פתוח לכל יהודי שמגיע לים המלח – נופש, תושב או משפחה שבאה לחגוג. נוסד בשנת 2004 על ידי הרב שמעון ורינה אלהרר, שלוחי הרבי מליובאוויטש. <a href=\"about.html\">הסיפור שלנו</a>."], ["איפה נמצא בית חב״ד ואיך מגיעים?", "בקניון פטרה בעין בוקק, קומה שנייה, בין המלונות. יש חניה במקום. <a href=\"https://waze.com/ul?q=%D7%A7%D7%A0%D7%99%D7%95%D7%9F%20%D7%A4%D7%98%D7%A8%D7%94%20%D7%A2%D7%99%D7%9F%20%D7%91%D7%95%D7%A7%D7%A7&navigate=yes\">ניווט בוויז</a> · <a href=\"hotels.html\">כמה זמן מהמלון שלכם</a>."], ["מתי בית חב״ד פתוח?", "בימים א׳–ה׳, 8:00–20:00. בשבתות ובחגים בית חב״ד סגור."], ["יש מניין? מתי התפילות?", "בימים א׳–ה׳: שחרית ב־8:15, מנחה ומעריב 20 דקות לפני השקיעה. כל המתפללים נופשים – הביאו עוד אנשים איתכם. <a href=\"minyan.html\">אני מגיע למניין</a>."], ["אפשר להניח תפילין אצלכם?", "בהחלט. בכל שעות הפתיחה נכנסים, מניחים תפילין, ונשארים לכוס קפה – הכל חינם."], ["אפשר להזמין את בית הכנסת לקבוצה?", "כן. קבוצות יכולות להזמין מראש את בית הכנסת לתפילה. לפרטים: הרב שמעון אלהרר, 054-777-0695."], ["מה בית חב״ד נותן לנופשים לקראת שבת?", "זמני שבת לעין בוקק, מידע על העירוב בין המלונות, נרות שבת ומקומות לאוכל כשר – הכל ב<a href=\"travel.html\">מדריך לנופש</a>."], ["איך מתאמים טבילה במקווה?", "המקווה נמצא במתחם פרימיאר בעין בוקק. מתאמים עם הבלנית לפחות 24 שעות מראש, בין 9:00 ל־14:00. כל הפרטים ב<a href=\"mikve.html\">עמוד המקווה</a>."], ["איך מתאמים בר מצווה או בת מצווה במצדה?", "מתקשרים ל־054-777-0695 או למשרד 08-372-0997. כל הפרטים והמועדים ב<a href=\"bar-mitzvah.html\">עמוד בר המצווה</a>."], ["האם צריך להיות דתיים כדי להגיע אליכם?", "ממש לא. בית חב״ד פתוח לכל יהודי, מכל רקע – בגובה העיניים, עם הרבה חום."], ["יש הרצאות לנופשים?", "כן – \"תמיד בשמחה\", הרצאה של הרב אלהרר על חשיבה חיובית, באחד ממלונות עין בוקק. <a href=\"simcha.html\">על ההרצאה</a>."], ["איך תורמים? מקבלים קבלה?", "דרך <a href=\"#donate\">איזור התרומה</a> – תשלום מאובטח באשראי עם קבלה לפי סעיף 46 למייל, או בהעברה בנקאית. אפשר גם הוראת קבע חודשית."]];
 {const L2=document.getElementById('faqList'),qi=document.getElementById('fq');
 const render=q=>{const n=t=>t.replace(/<[^>]+>/g,'').replace(/[״"׳']/g,'');const k=n(q||'').trim();
- L2.innerHTML=FAQ.filter(([a,b])=>!k||n(a+' '+b).includes(k)).map(([a,b])=>`<details class="q"><summary>${a}<i>+</i></summary><div class="a">${b}</div></details>`).join('')||'<p style="padding:20px 0;color:var(--mute)">לא מצאנו. <a href="https://wa.me/972547770695" style="text-decoration:underline">שאלו אותנו בוואטסאפ</a></p>'};
+ L2.innerHTML=FAQ.filter(([a,b])=>!k||n(a+' '+b).includes(k)).map(([a,b])=>`<details class="q"><summary><span>${a}</span><i aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i></summary><div class="a">${b}</div></details>`).join('')||'<p style="padding:20px 0;color:var(--mute)">לא מצאנו. <a href="#contact" style="text-decoration:underline">שאלו אותנו בוואטסאפ</a></p>'};
 render('');qi.addEventListener('input',()=>render(qi.value));}
 /* drawer */
 {const dr=document.getElementById('dr'),b=document.getElementById('menuBtn');const tg=v=>{dr.classList.toggle('on',v);dr.setAttribute('aria-hidden',!v);b.setAttribute('aria-expanded',v);document.documentElement.style.overflow=v?'hidden':''};
@@ -715,6 +702,10 @@ const upd=()=>{const mid=innerHeight*.45;let cur=null;for(const x of secs){const
 addEventListener('scroll',upd,{passive:true});document.addEventListener('click',e=>{if(e.target.closest('.chip'))setTimeout(upd,50)});upd();
 let n=0;const fill=setInterval(()=>{const m=document.getElementById('tMin').textContent,c=document.getElementById('tCandle').textContent;
  if(m!=='—'){document.querySelectorAll('.qMin').forEach(e=>e.textContent=m);document.querySelectorAll('.qCandle').forEach(e=>e.textContent=c);clearInterval(fill)}if(++n>40)clearInterval(fill)},250);}
+</script>
+<script>
+{const L=document.getElementById('faqList');let done=false;
+if(L&&'IntersectionObserver' in window){new IntersectionObserver((es,o)=>{es.forEach(e=>{if(e.isIntersecting&&!done){const d=L.querySelector('details');if(d){d.open=true;done=true;o.disconnect()}}})},{threshold:.35}).observe(L)}}
 </script>
 </body>
 </html>
