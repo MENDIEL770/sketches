@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>תכנית חנות אונליין הכהנים</title>
+<meta name="claude:search" content="דף תכנון בעברית, מותאם לנייד, להקמת חנות אונליין לחנות חומרי בניין מקומית. גוללים בין קטעים: התאמה אישית, מסלול ההזמנה עד הלקוח, חלוקת תפקידים, אזור מכירה, מתחרים, פערים בשוק ותכנית 90 יום. עיצוב נקי ובהיר עם צ'קליסט, כרטיסים להחלקה, בוררים ומחשבון בלוקים להדגמה.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* פריסה: נייד בלבד, עמודה אחת. סרגל קטעים שקוף למעלה, כל קטע = כותרת גדולה + כרטיסים מעוגלים בלי קווים */
+:root{--bg:#F5F5F7;--surface:#FFFFFF;--ink:#1D1D1F;--muted:#6E6E73;--line:#E3E3E8;--accent:#0071E3;--accent-soft:#E8F2FD;--fill:#E9E9EC;--bar:rgba(245,245,247,.72);--f:"IBM Plex Sans Hebrew","Arial Hebrew",Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#000000;--surface:#1C1C1E;--ink:#F5F5F7;--muted:#98989D;--line:#2C2C2E;--accent:#2997FF;--accent-soft:#0D2A47;--fill:#2C2C2E;--bar:rgba(0,0,0,.7)}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#000000;--surface:#1C1C1E;--ink:#F5F5F7;--muted:#98989D;--line:#2C2C2E;--accent:#2997FF;--accent-soft:#0D2A47;--fill:#2C2C2E;--bar:rgba(0,0,0,.7)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:62px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);font-size:1.0625rem;line-height:1.55}
+h1,h2,h3{margin:0;font-weight:700;text-wrap:balance}
+p{margin:0}
+a{color:var(--accent);text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:480px;margin:0 auto;padding:0 20px}
+section{padding:44px 0 8px}
+.eyebrow{color:var(--accent);font-weight:600;font-size:.9375rem}
+h2{font-size:1.875rem;line-height:1.12;letter-spacing:-.02em;margin:4px 0 10px}
+.lead{color:var(--muted);margin-bottom:20px}
+.card{background:var(--surface);border-radius:20px;padding:18px}
+.stack{display:flex;flex-direction:column;gap:12px}
+.sub{font-size:1.1875rem;letter-spacing:-.01em;margin:26px 0 12px}
+.pill{display:inline-block;font-size:.8125rem;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent)}
+.pill.me{background:var(--ink);color:var(--bg)}
+.pill.st{background:var(--fill);color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:var(--bar);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%)}
+.nav div{display:flex;gap:4px;overflow-x:auto;padding:9px 16px;max-width:480px;margin:0 auto;scrollbar-width:none}
+.nav div::-webkit-scrollbar{display:none}
+.nav a{flex:none;color:var(--muted);font-weight:500;font-size:.9375rem;padding:8px 13px;border-radius:99px;transition:background .2s,color .2s}
+.nav a.on{background:var(--ink);color:var(--bg)}
+@media (prefers-reduced-transparency:reduce){.nav{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}}
+</style>
+<nav class="nav" aria-label="קטעים"><div>
+<a href="#fit">מתאים לי?</a><a href="#flow">המסלול</a><a href="#roles">תפקידים</a><a href="#area">אזור</a><a href="#market">השוק</a><a href="#gap">מה חסר</a><a href="#deal">העסקה</a><a href="#plan">90 יום</a>
+</div></nav>
+
+<style>
+.hero{padding:40px 0 8px}
+.hero h1{font-size:2.625rem;line-height:1.05;letter-spacing:-.03em;margin:8px 0 16px}
+.hero h1 em{font-style:normal;color:var(--muted)}
+.hero .lead{font-size:1.1875rem;line-height:1.45}
+.bottom{background:var(--ink);color:var(--bg);border-radius:20px;padding:20px}
+.bottom small{display:block;font-size:.8125rem;font-weight:600;opacity:.6;margin-bottom:6px}
+.bottom p{font-size:1.125rem;font-weight:500;line-height:1.45}
+</style>
+<header class="hero"><div class="wrap">
+<p class="eyebrow">הכהנים חומרי בניין · חנות אונליין</p>
+<h1>איך מפעילים את זה. <em>ומה החלק שלך.</em></h1>
+<p class="lead">מענדי בוקצין מנהל את התפעול, אתה מוביל מיתוג, עיצוב ושיווק. החנות כבר מחזיקה מלאי ומשלוחים.</p>
+<div class="bottom"><small>השורה התחתונה</small><p>שווה להיכנס, בשלושה תנאים: מתחילים בשומרון בלבד, התגמול שלך בכתב לפני שנוגעים באתר, ובניית האתר מתומחרת בנפרד מהשיווק.</p></div>
+</div></header>
+
+<main class="wrap">
+
+<style>
+.list{background:var(--surface);border-radius:20px;overflow:hidden}
+.list>*{display:flex;gap:12px;align-items:flex-start;padding:14px 18px;min-height:52px}
+.list>*+*{border-top:1px solid var(--line)}
+.pc h3{font-size:1.0625rem;margin-bottom:8px}
+.pc ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.pc li{padding-inline-start:18px;position:relative}
+.pc li::before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.pc.con li::before{background:var(--muted)}
+.chk{transition:background .15s}
+.chk:active{background:var(--fill)}
+.chk input{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;margin:1px 0 0;border-radius:50%;border:2px solid var(--line);background:var(--surface);transition:background .15s,border-color .15s,transform .15s}
+.chk input:checked{border-color:var(--accent);background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/16px no-repeat}
+.chk input:active{transform:scale(.9)}
+.meter{margin-top:12px;display:flex;align-items:center;gap:14px}
+.meter .bar{flex:none;width:72px;height:8px;border-radius:99px;background:var(--fill);overflow:hidden}
+.meter .bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .35s cubic-bezier(.2,.8,.2,1)}
+.meter b{font-weight:600}
+</style>
+<section id="fit">
+<p class="eyebrow">01</p><h2>האם זה מתאים לך?</h2>
+<p class="lead">מקצועית כן. השאלה האמיתית היא זמן ותגמול.</p>
+<div class="stack">
+<div class="card pc"><h3>בעד</h3><ul>
+<li>מיתוג, עיצוב וקמפיינים הם הליבה שלך</li>
+<li>אתה יכול גם לבנות את האתר, וזה שווה כסף נפרד</li>
+<li>שיווק אפשר לנהל מרחוק, גם מחו״ל</li>
+<li>לחנות יש כבר מלאי, מחסן ומשאיות</li>
+</ul></div>
+<div class="card pc con"><h3>נגד</h3><ul>
+<li>עוד פרויקט שוטף על עומס קיים</li>
+<li>השיווק תלוי בתפעול: משלוח מאחר הורג קמפיין</li>
+<li>רווח גולמי נמוך בחומרים כבדים, אחוזים עלולים לצאת קטנים</li>
+<li>שותפות עם חבר בלי הסכם כתוב</li>
+</ul></div>
+</div>
+<h3 class="sub">סמן מה כבר סגור</h3>
+<div class="list">
+<label class="chk"><input type="checkbox" id="f1"><span>יש לי 6 עד 8 שעות בשבוע קבועות לזה</span></label>
+<label class="chk"><input type="checkbox" id="f2"><span>התגמול שלי מוגדר בכתב</span></label>
+<label class="chk"><input type="checkbox" id="f3"><span>תקציב הפרסום החודשי על החנות, לא עליי</span></label>
+<label class="chk"><input type="checkbox" id="f4"><span>ברור מי מעדכן מחירים ומלאי באתר כל יום</span></label>
+<label class="chk"><input type="checkbox" id="f5"><span>סוכם מה קורה אם אחד מאיתנו יוצא</span></label>
+</div>
+<div class="card meter"><div class="bar"><i id="fitBar"></i></div><b id="verdict" aria-live="polite">0 מתוך 5. עוד לא להתחייב.</b></div>
+</section>
+
+<style>
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 4px;scroll-padding:0 20px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail article{flex:none;width:82%;min-width:0;scroll-snap-align:start;background:var(--surface);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.rail .n{font-size:2.5rem;font-weight:700;letter-spacing:-.03em;line-height:1;color:var(--line)}
+.rail h3{font-size:1.25rem;letter-spacing:-.01em}
+.rail .fail{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:.9375rem}
+.rail .top{display:flex;justify-content:space-between;align-items:center}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:14px}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--line);transition:background .2s,transform .2s}
+.dots i.on{background:var(--ink);transform:scale(1.25)}
+</style>
+<section id="flow">
+<p class="eyebrow">02</p><h2>מהמודעה ועד הפריקה אצל הלקוח</h2>
+<p class="lead">שבעה שלבים. החלק הצידה כדי לראות מי אחראי ומה יכול להשתבש.</p>
+<div class="rail" id="rail" tabindex="0" aria-label="שלבי ההזמנה"></div>
+<div class="dots" id="dots" aria-hidden="true"></div>
+</section>
+
+<style>
+.seg{position:relative;display:grid;background:var(--fill);border-radius:12px;padding:3px;margin-bottom:12px}
+.seg button{position:relative;z-index:1;min-height:40px;font-weight:500;font-size:.9375rem;border-radius:9px;transition:transform .1s ease-out}
+.seg button:active{transform:scale(.97)}
+.seg button[aria-pressed="true"]{font-weight:600}
+.seg .thumb{position:absolute;top:3px;bottom:3px;inset-inline-start:3px;border-radius:9px;background:var(--surface);box-shadow:0 2px 6px rgba(0,0,0,.12);transition:transform .35s cubic-bezier(.2,.9,.25,1)}
+.role ul{margin:12px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px}
+.role li{padding-inline-start:18px;position:relative}
+.role li::before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.role .not{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:.9375rem}
+</style>
+<section id="roles">
+<p class="eyebrow">03</p><h2>מי עושה מה</h2>
+<p class="lead">שלושה צדדים. הגבולות ביניהם הם מה שמונע ריבים.</p>
+<div class="seg" id="roleSeg" style="grid-template-columns:repeat(3,1fr)"><span class="thumb" style="width:calc((100% - 6px)/3)"></span></div>
+<div class="card role" id="roleBox"></div>
+</section>
+
+<style>
+.kv{margin:0;display:flex;flex-direction:column}
+.kv div{padding:13px 0}
+.kv div+div{border-top:1px solid var(--line)}
+.kv div:first-child{padding-top:0}.kv div:last-child{padding-bottom:0}
+.kv dt{font-size:.8125rem;font-weight:600;color:var(--muted);margin-bottom:2px}
+.kv dd{margin:0}
+.ph{display:flex;gap:14px;align-items:flex-start}
+.ph b{flex:none;width:34px;height:34px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:700}
+</style>
+<section id="area">
+<p class="eyebrow">04</p><h2>שומרון קודם, או ישר כל הארץ?</h2>
+<p class="lead">שומרון קודם. שק מלט שוקל 25 ק״ג ועולה מעט, ולכן המשלוח קובע אם יש רווח.</p>
+<div class="seg" id="areaSeg" style="grid-template-columns:repeat(2,1fr)"><span class="thumb" style="width:calc((100% - 6px)/2)"></span></div>
+<div class="card"><dl class="kv" id="areaRows"></dl></div>
+<h3 class="sub">הסדר שאני ממליץ</h3>
+<div class="list">
+<div class="ph"><b>א</b><span>כל הקטלוג, רק ליישובים שהמשאיות שלהם כבר מגיעות אליהם.</span></div>
+<div class="ph"><b>ב</b><span>אחרי 3 חודשים יציבים: מוצרים קלים (כלים, פרזול, צבע, איטום) לכל הארץ בחברת שליחויות.</span></div>
+<div class="ph"><b>ג</b><span>חומר כבד מחוץ לאזור רק אם הנתונים מראים ביקוש ורווח אחרי משלוח.</span></div>
+</div>
+</section>
+
+<style>
+.big{font-size:3.25rem;font-weight:700;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;direction:ltr;text-align:right}
+.stat p{color:var(--muted);margin-top:8px;font-size:.9375rem}
+.comp small{display:block;color:var(--muted);font-size:.8125rem;font-weight:600}
+.comp h3{font-size:1.125rem;margin:2px 0 6px}
+.comp .weak{color:var(--muted);font-size:.9375rem;margin-top:8px}
+.comp.hl{background:var(--accent-soft)}
+.comp.hl small,.comp.hl .weak{color:var(--accent)}
+</style>
+<section id="market">
+<p class="eyebrow">05</p><h2>מצב השוק והמתחרים</h2>
+<p class="lead">השוק קיים וגדל לאט. רוב השחקנים מכוונים לצרכן הביתי או לקבלן הגדול, לא ללקוח המקומי.</p>
+<div class="stack">
+<div class="card stat"><div class="big">$852M</div><p>מכירות אונליין של קטגוריית עשה־זאת־בעצמך בישראל ב־2025, כ־10% עד 15% מכלל הקטגוריה. צפי 2026: צמיחה של 0% עד 5%. <a href="https://ecdb.com/resources/sample-data/market/il/diy">ECDB</a></p></div>
+<div class="card comp"><small>ACE, הום סנטר</small><h3>רשתות לבית</h3><p>אתרים חזקים, משלוח עד הבית, תקציבי פרסום גדולים.</p><p class="weak">חולשה: מוצרי מדף. פחות חומר גולמי בכמויות, פחות שירות לקבלן.</p></div>
+<div class="card comp"><small>טמבור, יעקבי, דבקים</small><h3>מותגי חומרים</h3><p>מוכרים ישירות באתר שלהם ומתחרים זה בזה על אותם חיפושים.</p><p class="weak">חולשה: מותג אחד בלבד, לא סל שלם לפרויקט.</p></div>
+<div class="card comp"><small>dibble, PUNCT</small><h3>אפליקציות לקבלנים</h3><p>dibble מציגה אספקה לאתר הבנייה בתוך שעתיים ותשלום שוטף+60. PUNCT מנהלת רכש לחברות בנייה מול ספקים.</p><p class="weak">חולשה: מכוונות למרכז ולחברות גדולות. לא בדקתי אם הן מגיעות ליישובי השומרון.</p></div>
+<div class="card comp hl"><small>המתחרה האמיתי</small><h3>חנויות מקומיות</h3><p>רובן מוכרות בטלפון ובווטסאפ. למי שיש אתר, לרוב זה קטלוג בלי מחירים ובלי הזמנה.</p><p class="weak">זו ההזדמנות: להיות הראשונים באזור עם הזמנה ומחיר שקוף.</p></div>
+</div>
+</section>
+
+<style>
+.gap{flex-direction:column;gap:2px;align-items:stretch}
+.gap b{font-weight:600}
+.gap span{color:var(--muted);font-size:.9375rem}
+.calc{margin-top:12px}
+.calc h3{font-size:1.25rem;letter-spacing:-.01em;margin:8px 0 14px}
+.calc .in{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.calc label{font-size:.8125rem;font-weight:600;color:var(--muted);display:block;margin-bottom:4px}
+.calc input{width:100%;font:inherit;font-size:1.125rem;font-weight:600;padding:12px 14px;border:0;border-radius:12px;background:var(--fill);color:var(--ink);font-variant-numeric:tabular-nums}
+.calc output{display:block;margin-top:14px;font-size:1.75rem;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.calc .note{font-size:.8125rem;color:var(--muted);margin-top:4px}
+</style>
+<section id="gap">
+<p class="eyebrow">06</p><h2>מה אין בשוק, ואתם יכולים לתת</h2>
+<p class="lead">השערות שלי מתוך הסקירה. כדאי לאמת כל אחת מול 5 קבלנים מקומיים לפני שבונים.</p>
+<div class="list">
+<div class="gap"><b>מחשבון כמויות</b><span>הלקוח מזין מידות ומקבל סל מוכן. מוריד טעויות וחוזרים.</span></div>
+<div class="gap"><b>סל לפרויקט</b><span>״קיר בלוקים״, ״ריצוף מרפסת״, ״פרגולה״: כל החומרים בלחיצה.</span></div>
+<div class="gap"><b>מחיר משלוח לפי יישוב</b><span>בוחרים יישוב, רואים מחיר ויום אספקה לפני התשלום.</span></div>
+<div class="gap"><b>חשבון קבלן</b><span>הזמנה חוזרת בלחיצה, מחירון אישי, חשבוניות במקום אחד.</span></div>
+<div class="gap"><b>עדכון משאית בווטסאפ</b><span>״יצאנו״, ״עוד 20 דקות״. חוסך לקבלן פועל שמחכה.</span></div>
+<div class="gap"><b>ייעוץ מאיש מקצוע</b><span>כפתור ווטסאפ למוכר ותיק מהחנות, לא לבוט.</span></div>
+</div>
+<div class="card calc">
+<span class="pill">הדגמה: כך נראה מחשבון כמויות באתר</span>
+<h3>כמה בלוקים לקיר?</h3>
+<div class="in">
+<div><label for="cLen">אורך (מטר)</label><input id="cLen" type="number" inputmode="decimal" min="0" step="0.1" value="6"></div>
+<div><label for="cHt">גובה (מטר)</label><input id="cHt" type="number" inputmode="decimal" min="0" step="0.1" value="2.6"></div>
+</div>
+<output id="cOut" for="cLen cHt"></output>
+<p class="note" id="cNote"></p>
+</div>
+</section>
+
+<style>
+.deal h3{font-size:1.125rem;margin:8px 0 4px}
+.fine{margin-top:14px;color:var(--muted);font-size:.875rem}
+</style>
+<section id="deal">
+<p class="eyebrow">07</p><h2>איך לבנות את העסקה שלך</h2>
+<p class="lead">שלושה רכיבים נפרדים. לא לערבב אותם לסכום אחד.</p>
+<div class="stack">
+<div class="card deal"><span class="pill">חד פעמי</span><h3>הקמה: מיתוג ובניית האתר</h3><p>תשלום קבוע כמו לכל לקוח. אם אתה בונה גם את האתר, זו הצעת מחיר נפרדת.</p></div>
+<div class="card deal"><span class="pill">חודשי</span><h3>ריטיינר שיווק</h3><p>סכום בסיס שמכסה את השעות שלך גם בחודש חלש. תקציב המדיה עצמו על חשבון החנות.</p></div>
+<div class="card deal"><span class="pill">משתנה</span><h3>אחוז ממכירות האונליין</h3><p>לפני שסוגרים אחוז, לבקש לראות רווח גולמי לפי קטגוריה. אחוז ממחזור על מלט שונה מאוד מאחוז על כלי עבודה.</p></div>
+</div>
+<p class="fine">זו מסגרת למשא ומתן, לא ייעוץ פיננסי. הסכם כתוב קצר בינך, בוקצין והחנות, כדאי שעורך דין יעבור עליו.</p>
+</section>
+
+<style>
+.q{counter-reset:q}
+.q>div{counter-increment:q}
+.q>div::before{content:counter(q);flex:none;width:26px;height:26px;border-radius:50%;background:var(--fill);color:var(--muted);display:grid;place-items:center;font-weight:600;font-size:.875rem}
+.tl h3{font-size:.9375rem;color:var(--accent);font-weight:600;margin-bottom:8px}
+.tl ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px}
+</style>
+<section id="plan">
+<p class="eyebrow">08</p><h2>90 הימים הראשונים</h2>
+<p class="lead">קודם שאלות לחנות, אחר כך בנייה.</p>
+<h3 class="sub" style="margin-top:0">שש שאלות לפגישה הראשונה</h3>
+<div class="list q">
+<div>לאילו יישובים המשאיות יוצאות היום, ובאיזו תדירות?</div>
+<div>איפה מנוהלים המלאי והמחירים, והאם אפשר לחבר את זה לאתר?</div>
+<div>מה הרווח הגולמי בכל קטגוריה?</div>
+<div>מי הלקוחות היום: קבלנים, משפצים או פרטיים?</div>
+<div>כמה הם מוכנים להשקיע בפרסום בחודש?</div>
+<div>מי בחנות עונה ללקוחות האתר בווטסאפ?</div>
+</div>
+<h3 class="sub">לוח זמנים</h3>
+<div class="stack">
+<div class="card tl"><h3>ימים 1 עד 30</h3><ul><li>הסכם, מיתוג, פרופיל גוגל לעסק</li><li>אתר עם 100 עד 200 המוצרים הנמכרים ביותר</li><li>מחירון משלוח לפי יישוב</li></ul></div>
+<div class="card tl"><h3>ימים 31 עד 60</h3><ul><li>השקה שקטה ללקוחות קיימים של החנות</li><li>קמפיין מקומי: קבוצות יישובים, גוגל, שילוט במקום</li><li>תיקון תקלות תפעול לפני שמגדילים תקציב</li></ul></div>
+<div class="card tl"><h3>ימים 61 עד 90</h3><ul><li>מחשבון כמויות וסלי פרויקט</li><li>פתיחת חשבונות קבלן</li><li>החלטה לפי נתונים אם לפתוח מוצרים קלים לכל הארץ</li></ul></div>
+</div>
+</section>
+
+<footer style="padding:36px 0 48px;color:var(--muted);font-size:.8125rem;line-height:1.6">
+מקורות: <a href="https://ecdb.com/resources/sample-data/market/il/diy">ECDB, שוק DIY אונליין בישראל</a> · <a href="https://apps.apple.com/il/app/dibble-hardware-supply/id1521796518">dibble ב־App Store</a> · <a href="https://apps.apple.com/il/app/punct/id1582608608">PUNCT ב־App Store</a> · <a href="https://www.similarweb.com/website/dvakim.com/competitors/">Similarweb, מתחרי dvakim.com</a>. נתוני החנות עצמה (מלאי, אזורי משלוח, רווחיות) לא נבדקו וצריך לקבל אותם מהכהנים.
+</footer>
+</main>
+
+<script>
+const $=i=>document.getElementById(i);
+const P={me:'<span class="pill me">אתה</span>',op:'<span class="pill">בוקצין</span>',st:'<span class="pill st">החנות</span>'};
+
+/* בורר מקוטע עם אגודל מחליק */
+function seg(el,labels,on){const th=el.querySelector('.thumb');
+const bs=labels.map((t,i)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>pick(i);el.append(b);return b});
+function pick(i){bs.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));th.style.transform='translateX('+(-100*i)+'%)';on(i)}
+pick(0)}
+
+/* 01 */
+const fits=['f1','f2','f3','f4','f5'];
+function fit(){const n=fits.filter(i=>$(i).checked).length;$('fitBar').style.width=(n*20)+'%';
+$('verdict').textContent=n+' מתוך 5. '+(n===5?'אפשר להתחיל.':n>=3?'קרוב. לסגור את השאר לפני שבונים.':'עוד לא להתחייב.')}
+fits.forEach(i=>$(i).addEventListener('change',fit));fit();
+
+/* 02 */
+const S=[
+['הלקוח רואה אתכם','מודעה מקומית, חיפוש בגוגל, קבוצת היישוב או שלט בחנות.','me','בלי פרופיל גוגל מעודכן, חיפוש ״חומרי בניין״ באזור מוביל למתחרה.'],
+['בוחר מוצרים באתר','קטלוג עם מחירים אמיתיים, תמונות ברורות ומחשבון כמויות.','me','מחיר באתר ששונה מהמחיר בחנות שובר אמון מיד.'],
+['מזמין ומשלם','בוחר יישוב, רואה מחיר משלוח ויום אספקה, משלם או מזמין באשראי קבלן.','op','אם המלאי באתר לא מעודכן, מוכרים מוצר שאין.'],
+['המחסן מלקט','ההזמנה נכנסת לחנות, עובד מלקט ומעמיס.','st','צריך אדם אחד בחנות שההזמנות מהאתר באחריותו.'],
+['המשאית יוצאת','מנוף לחומר כבד, רכב קטן לכלים ופרזול. הלקוח מקבל עדכון בווטסאפ.','st','חלון אספקה שלא מכובד הוא התלונה הנפוצה ביותר בתחום.'],
+['פריקה אצל הלקוח','פריקה במקום שסוכם, אישור קבלה בצילום.','op','מחלוקת על כמות או נזק בלי תיעוד נגמרת בזיכוי.'],
+['מזמין שוב','הודעת תודה, בקשת ביקורת בגוגל, הזמנה חוזרת בלחיצה.','me','לקוח קבלן שווה עשרות הזמנות. בלי מעקב הוא חוזר לטלפון של המתחרה.']
+];
+$('rail').innerHTML=S.map((s,i)=>'<article><div class="top"><span class="n">'+(i+1)+'</span>'+P[s[2]]+'</div><h3>'+s[0]+'</h3><p>'+s[1]+'</p><p class="fail"><b>מה משתבש:</b> '+s[3]+'</p></article>').join('');
+$('dots').innerHTML=S.map(()=>'<i></i>').join('');
+const cards=[...$('rail').children],dots=[...$('dots').children];dots[0].classList.add('on');
+if('IntersectionObserver' in window){const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const k=cards.indexOf(e.target);dots.forEach((d,i)=>d.classList.toggle('on',i===k))}}),{root:$('rail'),threshold:.6});cards.forEach(c=>ro.observe(c))}
+$('rail').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){const k=dots.findIndex(d=>d.classList.contains('on'))+(e.key==='ArrowLeft'?1:-1);cards[Math.max(0,Math.min(cards.length-1,k))].scrollIntoView({inline:'start',block:'nearest'})}});
+
+/* 03 */
+const R=[
+['אתה','me','שיווק ומותג',['שם, לוגו ושפה למותג האונליין','עיצוב האתר וחוויית הקנייה בנייד','קמפיינים: גוגל, פייסבוק, קבוצות יישובים','צילום מוצרים ותוכן (מדריכים, סלי פרויקט)','דוח חודשי: כמה עלה לקוח, כמה הכניס'],'לא שלך: לענות ללקוחות, לעדכן מלאי, לטפל בתלונות משלוח.'],
+['בוקצין','op','פרויקטור התפעול',['איש הקשר היומי מול החנות','וידוא שמחירים ומלאי באתר מעודכנים','מעקב אחרי כל הזמנה עד הפריקה','שירות לקוחות וטיפול בתקלות','פתיחת חשבונות קבלן'],'לא שלו: להחליט על מסרים, תקציב מדיה או עיצוב.'],
+['החנות','st','מלאי ומשלוחים',['מלאי, מחירים ותנאי אשראי','ליקוט, העמסה ומשאיות','תקציב הפרסום','סליקה וחשבוניות על שמם','אדם אחד בחנות שאחראי להזמנות האתר'],'לא שלהם: ניהול האתר והקמפיינים ביום־יום.']
+];
+seg($('roleSeg'),R.map(r=>r[0]),k=>{const r=R[k];$('roleBox').innerHTML=P[r[1]]+'<h3 style="font-size:1.25rem;letter-spacing:-.01em;margin-top:8px">'+r[2]+'</h3><ul>'+r[3].map(x=>'<li>'+x+'</li>').join('')+'</ul><p class="not">'+r[4]+'</p>'});
+
+/* 04 */
+const A=[[['משלוח','המשאיות של החנות, מסלולים קיימים, עלות ידועה'],['מתחרים','חנויות מקומיות, רובן בלי הזמנה אונליין'],['תקציב פרסום','נמוך: קהל קטן וממוקד, אפשר לפי יישוב'],['סיכון','קטן. טעויות נשארות קרוב ואפשר לתקן באותו יום'],['תקרה','שוק מוגבל בגודלו, אבל לקוחות חוזרים']],
+[['משלוח','צד שלישי לחומר כבד, יקר ביחס לערך הסחורה'],['מתחרים','ACE, הום סנטר, טמבור, dibble, עם תקציבים גדולים'],['תקציב פרסום','גבוה: מתחרים על אותן מילות חיפוש'],['סיכון','גדול. נזקי הובלה, החזרות ושירות מרחוק'],['תקרה','גבוהה, אבל רק במוצרים קלים שמשתלם לשלוח']]];
+seg($('areaSeg'),['שומרון בלבד','כל הארץ'],k=>{$('areaRows').innerHTML=A[k].map(r=>'<div><dt>'+r[0]+'</dt><dd>'+r[1]+'</dd></div>').join('')});
+
+/* 06 */
+function calc(){const l=parseFloat($('cLen').value)||0,h=parseFloat($('cHt').value)||0,a=l*h,n=Math.ceil(a*12.5*1.05);
+$('cOut').textContent=a>0?n.toLocaleString('he-IL')+' בלוקים':'הזן אורך וגובה';
+$('cNote').textContent=a>0?'שטח '+a.toFixed(1)+' מ״ר · 12.5 בלוקים 20×40 למ״ר · 5% פחת':''}
+['cLen','cHt'].forEach(i=>$(i).addEventListener('input',calc));calc();
+
+/* סרגל קטעים */
+const links=[...document.querySelectorAll('.nav a')],bar=document.querySelector('.nav div');
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id));const on=links.find(a=>a.classList.contains('on'));if(on)bar.scrollTo({left:on.offsetLeft-(bar.clientWidth-on.offsetWidth)/2,behavior:'smooth'})}}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section').forEach(s=>io.observe(s))}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
