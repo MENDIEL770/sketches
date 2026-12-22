@@ -195,7 +195,8 @@ section{position:relative}
 .manifesto .w.on.g{color:var(--gold-hi)}
 .story-video{position:relative;margin-top:44px;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#111;box-shadow:0 24px 60px -20px rgba(0,0,0,.35)}
 .story-video img,.story-video iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
-.sv-sound{position:absolute;bottom:14px;inset-inline-start:14px;z-index:2;display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.92);color:#1a1510;font:500 .95rem/1 inherit;font-family:inherit;border:0;box-shadow:0 6px 20px rgba(0,0,0,.3);cursor:pointer}
+.sv-sound{margin:16px auto 0;display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.92);color:#1a1510;font:500 .95rem/1 inherit;font-family:inherit;border:0;box-shadow:0 6px 20px rgba(0,0,0,.3);cursor:pointer}
+.sv-sound[hidden]{display:none}
 .sv-sound svg{width:20px;height:20px}
 
 .sign{margin-top:34px;display:flex;align-items:center;gap:14px;color:var(--muted);font-size:.95rem}
@@ -634,8 +635,8 @@ html.snap .ftr{scroll-snap-align:end}
     <div class="sign reveal">הרב שמעון אלהרר וצוות בית חב״ד ים המלח</div>
     <div class="story-video reveal" id="storyVideo" data-vid="SsebDyiB8qI">
       <img src="https://i.ytimg.com/vi/SsebDyiB8qI/hqdefault.jpg" alt="" loading="lazy">
-      <button class="sv-sound" id="svSound" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>הפעלת קול</button>
     </div>
+    <button class="sv-sound" id="svSound" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>הפעלת קול</button>
   </div>
 </section>
 
