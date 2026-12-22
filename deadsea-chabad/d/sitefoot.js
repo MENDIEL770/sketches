@@ -4,7 +4,7 @@ var css=".sf{background:#F4ECE6!important;color:#2A0A12!important;padding:clamp(
 ".sf *{box-sizing:border-box}.sf .sfw{width:min(1100px,100% - 40px);margin-inline:auto;display:grid;gap:clamp(36px,5vw,56px)}"+
 ".sf a{color:inherit!important;font-weight:inherit!important;text-decoration:none}.sf a:hover{color:#660822!important;text-decoration:underline;text-underline-offset:3px}"+
 ".sf .sft{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}"+
-".sf .sfb{display:flex;align-items:center;gap:18px}.sf .sfb img{height:clamp(64px,7vw,84px);width:auto;display:block}"+
+".sf .sfb{display:flex;align-items:center;gap:18px}.sf .sfb img{height:clamp(96px,10vw,128px);width:auto;display:block}"+
 ".sf .sfb p{margin:0;font-size:clamp(20px,2.2vw,26px);line-height:1.2;font-weight:600;color:#2A0A12;max-width:22ch}.sf .sfb p span{display:block;font-size:16px;font-weight:400;color:#7C6066;margin-top:6px}"+
 ".sf .sfa{display:flex;gap:10px;flex-wrap:wrap}.sf .sfa a{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 22px;border-radius:12px;font-weight:600;font-size:16px;white-space:nowrap;text-decoration:none!important}"+
 ".sf .sfa a{font-weight:600!important}.sf .sfa .p{background:#660822;color:#fff!important}.sf .sfa .p:hover{background:#4E0619;color:#fff!important}.sf .sfa .s{background:#FBF7F3;color:#660822!important}.sf .sfa .s:hover{background:#fff}"+
@@ -20,7 +20,7 @@ var waze='https://waze.com/ul?q=%D7%A7%D7%A0%D7%99%D7%95%D7%9F%20%D7%A4%D7%98%D7
 function L(a){return a.map(function(x){return '<li><a href="'+x[1]+'"'+(/^https?:/.test(x[1])?' target="_blank" rel="noopener"':'')+'>'+x[0]+'</a></li>'}).join('')}
 f.className='sf';f.removeAttribute('style');
 f.innerHTML='<div class="sfw">'+
-'<div class="sft"><a class="sfb" href="index.html" aria-label="בית חב״ד ים המלח – דף הבית"><img src="logo.webp" alt="בית חב״ד ים המלח"><p>בית חב״ד ים המלח ומצדה<span>הכתובת שלכם לכל עניין יהודי באזור</span></p></a>'+
+'<div class="sft"><a class="sfb" href="index.html" aria-label="בית חב״ד ים המלח – דף הבית"><img src="logo-full.webp" alt="בית חב״ד חוף ים המלח ומצדה"><p><span>הכתובת שלכם לכל עניין יהודי באזור</span></p></a>'+
 '<div class="sfa"><a class="p" href="index.html#donate">תרומה</a><a class="s" href="'+waze+'" target="_blank" rel="noopener">ניווט בוויז</a></div></div>'+
 '<nav class="sfc" aria-label="ניווט באתר">'+
 '<div><h3>בית חב״ד</h3><ul>'+L([['דף הבית','index.html'],['הסיפור שלנו','about.html'],['הרבי שלי','rebbe.html'],['הזמנים השבוע','index.html#week'],['שאלות נפוצות','index.html#faq'],['תרומה','index.html#donate']])+'</ul></div>'+
