@@ -66,3 +66,4 @@ footer a{color:#F78B29!important}
 .top .backbtn .i{width:20px;height:20px}
 .top .hdr-end .btn{white-space:nowrap!important;padding:8px 14px!important}
 @media (max-width:380px){.top .backbtn{display:none}}
+a.btn[href*="wa.me"],a.btn-sea[href*="wa.me"]{background:#1FA855!important;border-color:#1FA855!important;color:#fff!important}a.btn[href*="wa.me"]:hover{background:#178A45!important;border-color:#178A45!important}
