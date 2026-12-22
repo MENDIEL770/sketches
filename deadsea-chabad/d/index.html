@@ -180,6 +180,10 @@ h2 .l2{font-weight:300!important}
 .tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:36px calc(var(--pad)*-1) 0;padding:0 var(--pad)}
 .tabs::-webkit-scrollbar{display:none}
 .chip{flex:none;padding:14px 18px;border-radius:var(--sq);background:var(--card);font-size:16px;font-weight:500;color:var(--ink);transition:background .25s,color .25s}
+.ci{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.chip,.dh .qchips a{display:inline-flex;align-items:center;gap:8px}
+.chip .ci{color:#F78B29}.chip[aria-selected=true] .ci{color:#F9A55A}
+.dh .qchips a .ci{color:#F9A55A}.dh .qchips a:hover .ci{color:#1A0508}
 .chip[aria-selected=true]{background:var(--ink);color:var(--bg)}
 .answ{margin-top:10px;background:var(--card);min-height:300px;position:relative}
 .ans{display:none;padding:clamp(26px,4vw,54px);gap:22px}
@@ -250,7 +254,7 @@ h2 .l2{font-weight:300!important}
     <h1 class="rv" style="--d:1">הבית שלך<span>במקום הנמוך בעולם.</span></h1>
     <p class="sub rv" style="--d:2">שלוחי הרבי בים המלח מאז 2004. מניין, תפילין, שבת, מקווה ושמחות – לכל יהודי שמגיע לכאן.</p>
     <p class="ask rv" style="--d:3">במה נוכל לעזור?</p>
-    <div class="qchips rv" style="--d:3"><a class="tap" href="#ask" data-go="pray">להתפלל במניין</a><a class="tap" href="#ask" data-go="shabbat">שבת במלון</a><a class="tap" href="#ask" data-go="mikve">מקווה נשים</a><a class="tap" href="#ask" data-go="beach">חוף נפרד</a><a class="tap" href="#ask" data-go="barmitzvah">בר מצווה במצדה</a><a class="tap" href="#ask" data-go="tefillin">להניח תפילין</a></div>
+    <div class="qchips rv" style="--d:3"><a class="tap" href="#ask" data-go="pray"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V10l8-6 8 6v11"/><path d="M9 21v-6h6v6"/></svg>להתפלל במניין</a><a class="tap" href="#ask" data-go="shabbat"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21V11M16 21V11M6 21h12"/><path d="M8 8c-1-1.2-1-2.6 0-4 1 1.4 1 2.8 0 4zM16 8c-1-1.2-1-2.6 0-4 1 1.4 1 2.8 0 4z"/></svg>שבת במלון</a><a class="tap" href="#ask" data-go="mikve"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg>מקווה נשים</a><a class="tap" href="#ask" data-go="beach"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 16c2 0 2-1.5 4-1.5S8 16 10 16s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M2 20c2 0 2-1.5 4-1.5S8 20 10 20s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><circle cx="17" cy="7" r="3"/></svg>חוף נפרד</a><a class="tap" href="#ask" data-go="barmitzvah"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20h20L15 8l-3 4-2-2z"/><path d="M8 20l2-5"/></svg>בר מצווה במצדה</a><a class="tap" href="#ask" data-go="tefillin"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="4" width="8" height="8" rx="1"/><path d="M12 12v9M8 16h8"/></svg>להניח תפילין</a></div>
   </div>
 </section>
 
@@ -267,7 +271,7 @@ h2 .l2{font-weight:300!important}
 <section class="cc" id="ask">
   <div class="wrap">
     <h2 class="rv">מה אתם מחפשים<span class="l2">בים המלח?</span></h2>
-    <div class="tabs rv" role="tablist" style="--d:1"><button class="chip tap" role="tab" aria-selected="true" data-k="pray">להתפלל במניין</button><button class="chip tap" role="tab" aria-selected="false" data-k="shabbat">שבת במלון</button><button class="chip tap" role="tab" aria-selected="false" data-k="mikve">מקווה נשים</button><button class="chip tap" role="tab" aria-selected="false" data-k="beach">חוף נפרד</button><button class="chip tap" role="tab" aria-selected="false" data-k="barmitzvah">בר מצווה במצדה</button><button class="chip tap" role="tab" aria-selected="false" data-k="tefillin">להניח תפילין</button></div>
+    <div class="tabs rv" role="tablist" style="--d:1"><button class="chip tap" role="tab" aria-selected="true" data-k="pray"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V10l8-6 8 6v11"/><path d="M9 21v-6h6v6"/></svg>להתפלל במניין</button><button class="chip tap" role="tab" aria-selected="false" data-k="shabbat"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21V11M16 21V11M6 21h12"/><path d="M8 8c-1-1.2-1-2.6 0-4 1 1.4 1 2.8 0 4zM16 8c-1-1.2-1-2.6 0-4 1 1.4 1 2.8 0 4z"/></svg>שבת במלון</button><button class="chip tap" role="tab" aria-selected="false" data-k="mikve"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg>מקווה נשים</button><button class="chip tap" role="tab" aria-selected="false" data-k="beach"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 16c2 0 2-1.5 4-1.5S8 16 10 16s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M2 20c2 0 2-1.5 4-1.5S8 20 10 20s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><circle cx="17" cy="7" r="3"/></svg>חוף נפרד</button><button class="chip tap" role="tab" aria-selected="false" data-k="barmitzvah"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20h20L15 8l-3 4-2-2z"/><path d="M8 20l2-5"/></svg>בר מצווה במצדה</button><button class="chip tap" role="tab" aria-selected="false" data-k="tefillin"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="4" width="8" height="8" rx="1"/><path d="M12 12v9M8 16h8"/></svg>להניח תפילין</button></div>
     <div class="answ rv" style="--d:2"><div class="ans on" data-k="pray" role="tabpanel"><b class="big">8:15</b><div><h3>שחרית כל בוקר, א׳–ה׳.</h3><p>מנחה ומעריב 20 דקות לפני השקיעה – היום ב־<b class="qMin">—</b>. כל המתפללים נופשים כמוכם: הביאו עוד מישהו מהמלון, והקפה עלינו.</p><div class="cta"><a class="btn btn-p tap" href="#minyan">אני מגיע למניין</a><a class="btn btn-s tap" href="https://waze.com/ul?q=%D7%A7%D7%A0%D7%99%D7%95%D7%9F%20%D7%A4%D7%98%D7%A8%D7%94%20%D7%A2%D7%99%D7%9F%20%D7%91%D7%95%D7%A7%D7%A7&navigate=yes">ניווט</a></div></div></div><div class="ans" data-k="shabbat" role="tabpanel"><b class="big"><span class="qCandle">—</span></b><div><h3>הדלקת נרות בשישי הקרוב.</h3><p>בשבת ובחג בית חב״ד סגור. לפני כן: זמנים, עירוב בין המלונות, נרות שבת ומידע על אוכל כשר – הכל מחכה לכם בבית.</p><div class="cta"><a class="btn btn-p tap" href="#shabbat">מדריך שבת</a><a class="btn btn-s tap" href="hotels.html">המלון שלי בעירוב?</a></div></div></div><div class="ans" data-k="mikve" role="tabpanel"><b class="big">בתיאום</b><div><h3>בלב עין בוקק, בין המלונות.</h3><p>מקווה מטופח ושקט, בפרטיות מלאה. מתאמים מראש בוואטסאפ או בטלפון ומקבלים את כל הפרטים.</p><div class="cta"><a class="btn btn-p tap" href="#mikve">על המקווה</a><a class="btn btn-s tap" href="https://wa.me/972547770695">לתיאום בוואטסאפ</a></div></div></div><div class="ans" data-k="beach" role="tabpanel"><b class="big">חינם</b><div><h3>חוף רחצה נפרד, צפונית ללאונרדו קלאב.</h3><p>מחיצה גם בתוך המים. פתוח א׳–ו׳: בקיץ 7:00–18:00, בחורף 7:00–16:00. מוקד המועצה: 08-8000210.</p><div class="cta"><a class="btn btn-p tap" href="travel.html">כל המידע לנופש</a><a class="btn btn-s tap" href="https://waze.com/ul?ll=31.1663,35.3676&navigate=yes">ניווט לחוף</a></div></div></div><div class="ans" data-k="barmitzvah" role="tabpanel"><b class="big">מצדה</b><div><h3>טקס על פסגת ההר, מול הנוף.</h3><p>עלייה לתורה, תפילין וכתיבת אות בספר התורה בבית הכנסת העתיק. משפחות מכל הארץ חוגגות איתנו כל שנה.</p><div class="cta"><a class="btn btn-p tap" href="#bar-mitzvah">איך זה עובד</a><a class="btn btn-s tap" href="https://wa.me/972547770695">שיחת ייעוץ</a></div></div></div><div class="ans" data-k="tefillin" role="tabpanel"><b class="big">8–20</b><div><h3>כל יום, בכל שעה שהבית פתוח.</h3><p>קפטן ספינה או מנהל מלון, ילד או סבא – נכנסים לקפה, מניחים תפילין, יוצאים עם מילה טובה.</p><div class="cta"><a class="btn btn-p tap" href="#minyan">לבית חב״ד</a><a class="btn btn-s tap" href="https://waze.com/ul?q=%D7%A7%D7%A0%D7%99%D7%95%D7%9F%20%D7%A4%D7%98%D7%A8%D7%94%20%D7%A2%D7%99%D7%9F%20%D7%91%D7%95%D7%A7%D7%A7&navigate=yes">ניווט</a></div></div></div></div>
   </div>
 </section>
@@ -524,13 +528,13 @@ footer a{text-decoration:underline}
 
 <!-- floating mobile pill -->
 <style>
-.pill{position:fixed;z-index:60;inset-inline:14px;bottom:max(14px,env(safe-area-inset-bottom));display:flex;gap:8px;padding:8px;border-radius:999px;background:color-mix(in srgb,var(--bg) 62%,transparent);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border:1px solid var(--line);transform:translateY(140%);transition:transform .6s var(--e)}
+.pill{position:fixed;z-index:60;inset-inline:12px;bottom:max(12px,env(safe-area-inset-bottom));display:grid;grid-template-columns:1.35fr 1fr;gap:8px;padding:8px;border-radius:14px;background:color-mix(in srgb,var(--bg) 62%,transparent);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border:1px solid var(--line);transform:translateY(140%);transition:transform .6s var(--e)}
 .pill.on{transform:none}
-.pill .wa{width:54px;height:54px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;flex:none}
-.pill .btn{flex:1}
+.pill .btn{height:50px!important;min-height:0!important;padding:0 12px!important;font-size:15.5px!important;border-radius:8px!important;justify-content:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill #ctxBtn{background:#fff!important;color:var(--acc)!important;border:1px solid rgba(102,8,34,.18)!important}
 @media (min-width:900px){.pill{display:none}}
 </style>
-<div class="pill" id="pill"><a class="wa tap" href="https://wa.me/972547770695" aria-label="וואטסאפ"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-13.4 7.9L3 21l1.2-4.4A9 9 0 1 1 21 12z"/></svg></a><a class="btn btn-p tap" href="#donate">תרומה</a></div>
+<div class="pill" id="pill"><a class="btn btn-s tap" id="ctxBtn" href="#ask">במה נוכל לעזור?</a><a class="btn btn-p tap" href="#donate">תרומה</a></div>
 
 <!-- overlays (hash routing) -->
 <style>
@@ -695,6 +699,19 @@ try{const hd=new HDate(now);let par='';try{const {Sedra}=window.hebcal;const sat
 const dw=now.getDay();if(dw===5||dw===6)document.getElementById('tCandleL').textContent=dw===5?'הדלקת נרות היום':'הדלקת נרות – שישי הבא';
 if(dw===5||dw===6){document.getElementById('tMin').closest('div').querySelector('span').textContent='בשבת בית חב״ד סגור'}
 }catch(e){}}
+</script>
+<script>
+/* contextual pill button + live times in answers */
+{const b=document.getElementById('ctxBtn');
+const map={hero:['במה נוכל לעזור?','#ask'],today:['הזמנים השבוע','#week'],letter:['הסיפור שלנו','about.html'],experiences:['מניין וקפה','minyan.html'],week:['אני מגיע למניין','minyan.html'],gallery:['שאלות נפוצות','#faq'],faq:['איך מגיעים','#contact'],donate:['איך מגיעים','#contact'],contact:['ניווט בוויז','https://waze.com/ul?q=%D7%A7%D7%A0%D7%99%D7%95%D7%9F%20%D7%A4%D7%98%D7%A8%D7%94%20%D7%A2%D7%99%D7%9F%20%D7%91%D7%95%D7%A7%D7%A7&navigate=yes']};
+const secs=[...document.querySelectorAll('main section[id], body > section[id]')].filter(x=>map[x.id]||x.id==='ask');
+const set=(t,h)=>{if(b.textContent!==t)b.textContent=t;b.href=h};
+const upd=()=>{const mid=innerHeight*.45;let cur=null;for(const x of secs){const r=x.getBoundingClientRect();if(r.top<=mid&&r.bottom>mid){cur=x;break}}
+ if(!cur)return;if(cur.id==='ask'){const a=document.querySelector('.ans.on .cta a');if(a)set(a.textContent,a.getAttribute('href'));return}
+ const m=map[cur.id];set(m[0],m[1])};
+addEventListener('scroll',upd,{passive:true});document.addEventListener('click',e=>{if(e.target.closest('.chip'))setTimeout(upd,50)});upd();
+let n=0;const fill=setInterval(()=>{const m=document.getElementById('tMin').textContent,c=document.getElementById('tCandle').textContent;
+ if(m!=='—'){document.querySelectorAll('.qMin').forEach(e=>e.textContent=m);document.querySelectorAll('.qCandle').forEach(e=>e.textContent=c);clearInterval(fill)}if(++n>40)clearInterval(fill)},250);}
 </script>
 </body>
 </html>
