@@ -96,7 +96,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .sub{color:var(--muted);font-size:.875rem;margin:2px 0 12px}
 .items{flex:1;min-height:60px;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
 .item{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.06);border-radius:16px;padding:8px 10px}
-.item i{flex:none;width:46px;height:46px;border-radius:12px;background:var(--y);color:#1a1300;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:1.25rem}
+.item i{flex:none;width:46px;height:56px;border-radius:12px;background:#333 center/cover}
 .item b{flex:1;font-weight:600;font-size:.9375rem;line-height:1.25}
 .item span{font-weight:700;font-variant-numeric:tabular-nums}
 .item button{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center}
@@ -144,35 +144,31 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke
   </div>
   <button class="cta" id="enter" disabled>כניסה להגרלה</button>
   <div class="done"><b>הסל שלך בהגרלה</b><span>כאן יופיע טופס שם וטלפון. זו הדגמה, שום דבר לא נשלח.</span></div>
-  <p class="demo">סרטונים זמניים להמחשת התנועה בלבד. שמות המוצרים והמחירים להמחשה.</p>
+  <p class="demo">סרטוני סטוק בגרסת תצוגה עם סימן מים. שמות המוצרים והמחירים להמחשה.</p>
 </section>
 
 <script>
 const LIMIT=250;
-const V=['../barmoreshet/assets/hero-m.mp4','../barmoreshet/assets/band.mp4','../deadsea-chabad/d/img/bm-loop.mp4','../deadsea-chabad/d/img/coffee.mp4','../barmoreshet/assets/hero-d.mp4'];
+const B='https://videocdn.cdnpk.net/videos/';
 const P=[
- {id:'p1',v:V[0],name:'רולר 9 אינץ׳ עם מגש',desc:'כיסוי אחיד לקירות וצבע אקרילי.',price:39,cat:'צבע'},
- {id:'p2',v:V[1],name:'מברגה נטענת 12V',desc:'כולל סוללה, מטען ומזוודה.',price:199,cat:'כלי עבודה'},
- {id:'p3',v:V[2],name:'ערכת דיבלים וברגים 120 יח׳',desc:'לתליית תמונות, מראות ומדפים.',price:25,cat:'תלייה ופרזול'},
- {id:'p4',v:V[3],name:'סרט טפלון, 3 גלילים',desc:'לאיטום הברגות בברזים ובצנרת.',price:12,cat:'אינסטלציה'},
- {id:'p5',v:V[4],name:'ערכת טפטוף לגינה',desc:'צינור, טפטפות ומחברים לערוגה אחת.',price:79,cat:'גינה'},
- {id:'p6',v:V[0],name:'אקדח סיליקון ושפופרת',desc:'לאיטום אמבטיה, כיור וחלונות.',price:32,cat:'איטום'},
- {id:'p7',v:V[1],name:'מדף קיר עם זוויות',desc:'60 ס״מ, כולל ברגים ודיבלים.',price:59,cat:'תלייה ופרזול'},
- {id:'p8',v:V[2],name:'ערכת כלי בית 40 חלקים',desc:'הבסיס לכל תיקון קטן בבית.',price:129,cat:'כלי עבודה'},
- {id:'p9',v:V[3],name:'ערכת תיקון לברז מטפטף',desc:'גומיות, אטמים וראש ברז.',price:22,cat:'אינסטלציה'},
- {id:'p10',v:V[4],name:'שפכטל מוכן 5 ק״ג',desc:'להחלקת קירות לפני צבע.',price:35,cat:'חומרי גמר'},
- {id:'p11',v:V[0],name:'צינור טפטוף 25 מטר',desc:'להשקיית עציצים, ערוגות וגדר חיה.',price:45,cat:'גינה'},
- {id:'p12',v:V[1],name:'צבע אקרילי לבן 5 ליטר',desc:'לקירות פנים, מספיק לחדר ממוצע.',price:89,cat:'צבע'}
+ {id:'s1',v:B+'37b8120b-35be-59a1-969d-d8edad019727/vertical/previews/magnific_watermarked/small.mp4',t:B+'37b8120b-35be-59a1-969d-d8edad019727/vertical/thumbnails/small.jpg',name:'סט צביעה: רולר 9 אינץ׳ ומגש',desc:'כיסוי אחיד לקירות, לצבע אקרילי.',price:49.9,cat:'צבע'},
+ {id:'s2',v:B+'2ee441ad-d7fa-55c1-96f4-fb6040edaf18/vertical/previews/magnific_watermarked/small.mp4',t:B+'2ee441ad-d7fa-55c1-96f4-fb6040edaf18/vertical/thumbnails/small.jpg',name:'מקדחה רוטטת נטענת',desc:'לקידוח בקיר, כולל סוללה ומטען.',price:199,cat:'כלי עבודה'},
+ {id:'s3',v:B+'72f7cf97-611b-5dfc-a486-7f488e084c69/vertical/previews/magnific_watermarked/small.mp4',t:B+'72f7cf97-611b-5dfc-a486-7f488e084c69/vertical/thumbnails/small.jpg',name:'ראש מקלחת עגול כרום',desc:'מתחבר לכל זרוע סטנדרטית.',price:129.9,cat:'אמבטיה'},
+ {id:'s4',v:B+'4e65779a-e2b3-52e0-a2de-8c6a36b7cee0/vertical/previews/magnific_watermarked/small.mp4',t:B+'4e65779a-e2b3-52e0-a2de-8c6a36b7cee0/vertical/thumbnails/small.jpg',name:'צינור גינה 15 מטר עם אקדח',desc:'אקדח 7 מצבים ומחברים לברז.',price:99.9,cat:'גינה'},
+ {id:'s5',v:B+'880f2453-513e-52b4-8473-9ccb3c137b65/vertical/previews/magnific_watermarked/small.mp4',t:B+'880f2453-513e-52b4-8473-9ccb3c137b65/vertical/thumbnails/small.jpg',name:'רדיאטור 9 צלעות',desc:'2000W עם תרמוסטט, לחדר שינה או סלון.',price:229,cat:'חימום'},
+ {id:'s6',v:B+'6c0bd130-c5d5-5517-b99b-8c4e520c0f4f/vertical/previews/magnific_watermarked/small.mp4',t:B+'6c0bd130-c5d5-5517-b99b-8c4e520c0f4f/vertical/thumbnails/small.jpg',name:'ברז פרח לכיור אמבטיה',desc:'כרום, כולל צינורות חיבור.',price:149,cat:'אמבטיה'},
+ {id:'s7',v:B+'9ec3c7a5-b73c-50be-a24b-b1e7f39fd19e/vertical/previews/magnific_watermarked/small.mp4',t:B+'9ec3c7a5-b73c-50be-a24b-b1e7f39fd19e/vertical/thumbnails/small.jpg',name:'צבע לבן 5 ליטר',desc:'לקירות פנים, מספיק לחדר ממוצע.',price:129.9,cat:'צבע'},
+ {id:'s8',v:B+'99276a16-47fb-5104-9080-22a8bf438b9f/vertical/previews/magnific_watermarked/small.mp4',t:B+'99276a16-47fb-5104-9080-22a8bf438b9f/vertical/thumbnails/small.jpg',name:'ברז גן וצינור השקיה',desc:'ברז כדורי 3/4 עם מחבר מהיר.',price:35,cat:'גינה'}
 ];
 const $=i=>document.getElementById(i);
 const feed=$('feed');
-let cart=[];try{cart=(JSON.parse(localStorage.getItem('feedCart2'))||[]).filter(i=>P.some(p=>p.id===i))}catch(e){}
-const total=()=>cart.reduce((s,i)=>s+P.find(p=>p.id===i).price,0);
+let cart=[];try{cart=(JSON.parse(localStorage.getItem('feedCart3'))||[]).filter(i=>P.some(p=>p.id===i))}catch(e){}
+const total=()=>Math.round(cart.reduce((s,i)=>s+P.find(p=>p.id===i).price,0)*10)/10;
 
 /* בניית הפיד */
 feed.innerHTML=P.map((p,k)=>`<article class="slide" data-k="${k}">
  <div class="card">
-  <div class="vid"><video playsinline webkit-playsinline loop muted preload="${k<2?'auto':'metadata'}" src="${p.v}#t=0.1"></video></div>
+  <div class="vid"><video playsinline webkit-playsinline loop muted preload="${k<2?'auto':'metadata'}" poster="${p.t}" src="${p.v}"></video></div>
   <div class="load"></div>
   <div class="stamp">לסל</div>
   <div class="info"><span class="tag">${p.cat}</span><h2>${p.name}</h2><p>${p.desc}</p>
@@ -191,15 +187,15 @@ const slides=[...feed.querySelectorAll('.slide[data-k]')];
 
 /* סל */
 let tt;function toast(t,bad){const el=$('toast');el.textContent=t;el.className='toast on'+(bad?' bad':'');clearTimeout(tt);tt=setTimeout(()=>el.className='toast',1900)}
-function render(pop){const t=total();try{localStorage.setItem('feedCart2',JSON.stringify(cart))}catch(e){}
+function render(pop){const t=total();try{localStorage.setItem('feedCart3',JSON.stringify(cart))}catch(e){}
  $('amt').textContent='₪'+t+' / ₪'+LIMIT;$('cnt').textContent=cart.length;$('bar').style.width=$('bigBar').style.width=(t/LIMIT*100)+'%';
- $('left').textContent='₪'+(LIMIT-t);$('total').textContent='₪'+t;$('enter').disabled=!cart.length;
- $('items').innerHTML=cart.length?cart.map(i=>{const p=P.find(p=>p.id===i);return `<div class="item"><i>${p.cat[0]}</i><b>${p.name}</b><span>₪${p.price}</span><button data-rm="${i}" aria-label="הסרה"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`}).join(''):'<p class="empty">הסל ריק. החלק ימינה על מוצר כדי להוסיף.</p>';
+ $('left').textContent='₪'+Math.round((LIMIT-t)*10)/10;$('total').textContent='₪'+t;$('enter').disabled=!cart.length;
+ $('items').innerHTML=cart.length?cart.map(i=>{const p=P.find(p=>p.id===i);return `<div class="item"><i style="background-image:url(${p.t})"></i><b>${p.name}</b><span>₪${p.price}</span><button data-rm="${i}" aria-label="הסרה"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`}).join(''):'<p class="empty">הסל ריק. החלק ימינה על מוצר כדי להוסיף.</p>';
  slides.forEach(s=>{const inC=cart.includes(P[s.dataset.k].id);s.querySelector('.add').classList.toggle('in',inC);s.querySelector('.addl').textContent=inC?'בסל':'לסל';
   s.querySelector('.add svg').innerHTML=inC?'<path d="M5 12.5l4.5 4.5L19 7.5"/>':'<path d="M12 5v14M5 12h14"/>';const tg=s.querySelector('.tag');tg.classList.toggle('in',inC);tg.textContent=inC?'בסל שלך':P[s.dataset.k].cat});
  if(pop){const b=$('cartBtn');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}}
 function canAdd(p){if(cart.includes(p.id)){toast('כבר בסל');return false}
- if(total()+p.price>LIMIT){toast('חורג מהסל. נשארו ₪'+(LIMIT-total()),true);return false}return true}
+ if(total()+p.price>LIMIT){toast('חורג מהסל. נשארו ₪'+Math.round((LIMIT-total())*10)/10,true);return false}return true}
 function add(p){cart.push(p.id);$('sheet').classList.remove('won');render(true);toast(p.name+' נוסף לסל');if(navigator.vibrate)try{navigator.vibrate(12)}catch(e){}}
 $('items').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b){cart=cart.filter(i=>i!==b.dataset.rm);render()}});
 const openSheet=o=>document.body.classList.toggle('open',o);
