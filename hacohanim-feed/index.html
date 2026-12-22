@@ -116,7 +116,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke
 <body>
 
 <div class="top">
-  <div class="brand">פיד ההשקה<small>חומרי בניין וכלים · הדגמה</small></div>
+  <div class="brand">פיד ההשקה<small>עשה זאת בעצמך · הדגמה</small></div>
   <button class="cartbtn" id="cartBtn" aria-label="פתיחת סל ההגרלה">
     <span><span class="amt" id="amt">₪0 / ₪250</span><span class="bar"><i id="bar"></i></span></span>
     <span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.5 11h10l2-8H6.5"/><circle cx="9" cy="19" r="1.3"/><circle cx="17" cy="19" r="1.3"/></svg><span class="n" id="cnt">0</span></span>
@@ -147,14 +147,17 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke
 const LIMIT=250;
 const P=[
  {id:'cnSw8pcyzgQ',name:'רולר 9 אינץ׳ עם מגש',desc:'כיסוי אחיד לקירות וצבע אקרילי.',price:39,cat:'צבע'},
- {id:'C8DCZaVjyqw',name:'צבע אקרילי לבן 5 ליטר',desc:'לקירות פנים, מספיק לחדר ממוצע.',price:89,cat:'צבע'},
- {id:'aC7olb5aQDk',name:'סט 3 שרוולי רולר',desc:'שלושה אורכי סיב, לקיר חלק ולמחוספס.',price:29,cat:'צבע'},
  {id:'Wcd84VOuhUM',name:'מברגה נטענת 12V',desc:'כולל סוללה, מטען ומזוודה.',price:199,cat:'כלי עבודה'},
- {id:'Vf0yecYWBQY',name:'שפכטל מוכן 5 ק״ג',desc:'להחלקת קירות לפני צבע.',price:35,cat:'חומרי גמר'},
+ {id:'7fLmdIvBSaU',name:'ערכת דיבלים וברגים 120 יח׳',desc:'לתליית תמונות, מראות ומדפים.',price:25,cat:'תלייה ופרזול'},
+ {id:'DQPwrkaQlQg',name:'סרט טפלון, 3 גלילים',desc:'לאיטום הברגות בברזים ובצנרת.',price:12,cat:'אינסטלציה'},
+ {id:'MaQENQAl-70',name:'ערכת טפטוף לגינה',desc:'צינור, טפטפות ומחברים לערוגה אחת.',price:79,cat:'גינה'},
  {id:'HjAZMb7Xz-g',name:'אקדח סיליקון ושפופרת',desc:'לאיטום אמבטיה, כיור וחלונות.',price:32,cat:'איטום'},
+ {id:'LYu_kZReD7Y',name:'מדף קיר עם זוויות',desc:'60 ס״מ, כולל ברגים ודיבלים.',price:59,cat:'תלייה ופרזול'},
  {id:'sriWk5lsvug',name:'ערכת כלי בית 40 חלקים',desc:'הבסיס לכל תיקון קטן בבית.',price:129,cat:'כלי עבודה'},
- {id:'YPeCitQWayk',name:'סיליקון סניטרי שקוף',desc:'עמיד לעובש, למקלחת ולמטבח.',price:19,cat:'איטום'},
- {id:'xFhHmRWNN-w',name:'רולר לקיר מחוספס',desc:'סיב ארוך לשליכט ולקירות חוץ.',price:34,cat:'צבע'}
+ {id:'Wec-0btmd1k',name:'ערכת תיקון לברז מטפטף',desc:'גומיות, אטמים וראש ברז.',price:22,cat:'אינסטלציה'},
+ {id:'Vf0yecYWBQY',name:'שפכטל מוכן 5 ק״ג',desc:'להחלקת קירות לפני צבע.',price:35,cat:'חומרי גמר'},
+ {id:'ucJ44lnOD7w',name:'צינור טפטוף 25 מטר',desc:'להשקיית עציצים, ערוגות וגדר חיה.',price:45,cat:'גינה'},
+ {id:'C8DCZaVjyqw',name:'צבע אקרילי לבן 5 ליטר',desc:'לקירות פנים, מספיק לחדר ממוצע.',price:89,cat:'צבע'}
 ];
 const $=i=>document.getElementById(i),thumb=id=>'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg';
 const feed=$('feed');
