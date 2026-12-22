@@ -58,3 +58,11 @@ footer a{color:#F78B29!important}
 .note{padding:12px 18px!important;line-height:1.55!important;border-radius:16px!important}
 /* stick-desk: bottom action bar on phones only */
 @media (min-width:900px){.stick{display:none!important}}
+/* brand-hdr: subpage header logo uncropped, back button apart */
+.top .brandlink{display:flex;align-items:center;flex:none}
+.top .brandlink img{height:40px!important;width:auto!important;border-radius:0!important;object-fit:contain!important;display:block}
+.top .hdr-end{display:flex;align-items:center;gap:8px}
+.top .backbtn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--sea);background:var(--sand)}
+.top .backbtn .i{width:20px;height:20px}
+.top .hdr-end .btn{white-space:nowrap!important;padding:8px 14px!important}
+@media (max-width:380px){.top .backbtn{display:none}}
