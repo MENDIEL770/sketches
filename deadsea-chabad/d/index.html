@@ -562,6 +562,7 @@ const step=d=>{const w=tr.querySelector('.xp').offsetWidth+14;tr.scrollBy({left:
 /* ---------- gallery + lightbox ---------- */
 const G=[['hug','חיבוק של אבא וחתן בר מצווה על מצדה'],['scribe','סופר סת״ם כותב ספר תורה'],['tallit','חתן בר מצווה בטלית'],['chuppa','חופת טלית ושופרות על הפסגה'],['scribe-crowd','מבקרים צופים בסופר על מצדה'],['coffee-corner','פינת הקפה בבית חב״ד'],['mikve-pool','בור הטבילה במקווה'],['rabbi-rebbe','הרב אלהרר עם הרבי'],['shul-hall','אולם השיעורים בבית חב״ד'],['sderot','בית הספר לילדי שדרות'],['lecture','הרצאה לנופשים'],['deadsea-salt','גבישי מלח בחוף ים המלח'],['lounge','פינת הישיבה בבית חב״ד']];
 $('#mason').innerHTML=G.map(([f,a],i)=>`<button class="tap rv" style="--d:${i%3}" data-i="${i}" aria-label="הגדלת תמונה: ${a}"><img src="img/${f}.webp" alt="${a}" loading="lazy"></button>`).join('');
+try{$$('#mason .rv').forEach(el=>io.observe(el))}catch(_){$$('#mason .rv').forEach(el=>el.classList.add('in'))}
 const lb=$('#lb'),lbI=$('#lbI');let li=0;
 const show=i=>{li=(i+G.length)%G.length;lbI.src='img/'+G[li][0]+'.webp';lbI.alt=G[li][1];$('#lbC').textContent=G[li][1];lbI.style.transform='';lbI.style.opacity=1};
 const openLb=i=>{show(i);lb.classList.add('on');document.documentElement.style.overflow='hidden'};
@@ -610,9 +611,9 @@ const route=()=>{const k=location.hash.slice(1);const ly=document.getElementById
   $$('.layer.on').forEach(x=>{if(x!==ly)x.classList.remove('on')});
   if(ly){ly.classList.add('on');ly.scrollTop=0;$('#back').classList.add('on');document.documentElement.style.overflow='hidden'}
   else{$('#back').classList.remove('on');if(!lb.classList.contains('on'))document.documentElement.style.overflow=''}};
-{const c=document.getElementById('contact'),ft=document.querySelector('footer');
+{const cl=()=>{const c=document.getElementById('contact'),ft=document.querySelector('footer');if(!c||!ft)return;
  $$('.layer').forEach(ly=>{const cc=c.cloneNode(true);cc.removeAttribute('id');cc.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));cc.querySelectorAll('label[for]').forEach(x=>x.removeAttribute('for'));cc.querySelectorAll('.rv').forEach(x=>x.classList.add('in'));
-  ly.appendChild(cc);const fc=ft.cloneNode(true);fc.style.paddingBottom='40px';ly.appendChild(fc)});}
+  ly.appendChild(cc);const fc=ft.cloneNode(true);fc.style.paddingBottom='40px';ly.appendChild(fc)})};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',cl);else cl();}
 let inPage=false;addEventListener('hashchange',()=>{inPage=true;route()});route();
 $('#back').addEventListener('click',e=>{e.preventDefault();if(inPage)history.back();else location.hash='experiences'});
 }
