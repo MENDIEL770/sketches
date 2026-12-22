@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>פיד ההשקה · הדגמה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* הדגמה: פיד סרטונים אנכי. החלקה למעלה = הסרטון הבא, החלקה ימינה = לסל ההגרלה (עד 250 ₪) */
+:root{--ink:#fff;--muted:rgba(255,255,255,.72);--y:#FFC233;--ok:#2FD17A;--bad:#FF5A5F;--glass:rgba(22,22,24,.62);--f:"IBM Plex Sans Hebrew","Arial Hebrew",Arial,sans-serif;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:#000;color:var(--ink);font-family:var(--f);font-size:16px;line-height:1.45;overflow:hidden;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+button:active{transform:scale(.95)}
+h1,h2,h3,p{margin:0}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+#feed{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior-y:contain}
+#feed::-webkit-scrollbar{display:none}
+.slide{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;background:#000}
+.card{position:absolute;inset:0;will-change:transform;transform-origin:50% 120%}
+.card.back{transition:transform .45s cubic-bezier(.2,.9,.3,1.12)}
+.card.fly{transition:transform .32s cubic-bezier(.4,0,.8,.6)}
+.vid{position:absolute;inset:0;background:#111 center/cover no-repeat}
+.vid::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.5),transparent 22%,transparent 48%,rgba(0,0,0,.88))}
+.vid iframe,.vid .ph{position:absolute;inset:0;width:100%;height:100%;border:0}
+.touch{position:absolute;inset:0;z-index:2;touch-action:pan-y}
+.stamp{position:absolute;z-index:3;top:26%;inset-inline-end:8%;transform:rotate(-12deg);border:4px solid var(--ok);color:var(--ok);font-weight:700;font-size:2rem;padding:4px 16px;border-radius:14px;opacity:0;pointer-events:none;background:rgba(0,0,0,.35)}
+.info{position:absolute;z-index:3;inset-inline:0;bottom:0;padding:0 18px calc(20px + env(safe-area-inset-bottom));pointer-events:none;padding-inline-end:84px}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:.8125rem;font-weight:600;background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding:4px 10px;border-radius:99px;margin-bottom:8px}
+.tag.in{background:var(--ok);color:#06331c}
+.info h2{font-size:1.5rem;line-height:1.15;letter-spacing:-.02em;font-weight:700}
+.info p{color:var(--muted);font-size:.9375rem;margin-top:4px}
+.price{display:flex;align-items:baseline;gap:8px;margin-top:10px}
+.price b{font-size:1.875rem;font-weight:700;letter-spacing:-.03em;color:var(--y);font-variant-numeric:tabular-nums}
+.price span{font-size:.8125rem;color:var(--muted)}
+.swipe{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-size:.875rem;font-weight:600;color:#06331c;background:var(--ok);padding:7px 14px;border-radius:99px}
+.swipe svg{width:18px;height:18px;animation:nudge 1.4s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(6px)}}
+.acts{position:absolute;z-index:4;inset-inline-end:12px;bottom:calc(28px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px;align-items:center}
+.acts button{width:54px;height:54px;border-radius:50%;background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);display:grid;place-items:center;transition:transform .1s ease-out,background .2s}
+.acts .add{background:var(--ok);color:#06331c}
+.acts .add.in{background:#fff;color:#111}
+.acts small{display:block;font-size:.6875rem;font-weight:600;text-align:center;margin-top:-8px}
+.yt{pointer-events:auto;color:#fff;font-size:.8125rem;text-decoration:underline;display:none}
+.slide.novid .yt{display:inline-block;margin-top:8px}
+
+.top{position:fixed;z-index:6;top:0;inset-inline:0;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 14px 0;pointer-events:none}
+.top>*{pointer-events:auto}
+.brand{font-weight:700;font-size:1rem;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.brand small{display:block;font-weight:500;font-size:.75rem;color:var(--muted)}
+.cartbtn{display:flex;align-items:center;gap:10px;background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border-radius:99px;padding:7px 8px 7px 14px;border:1px solid rgba(255,255,255,.16)}
+.cartbtn .ico{position:relative;width:38px;height:38px;border-radius:50%;background:var(--y);color:#1a1300;display:grid;place-items:center}
+.cartbtn .ico svg{width:20px;height:20px}
+.cartbtn .n{position:absolute;top:-4px;inset-inline-start:-4px;min-width:18px;height:18px;border-radius:99px;background:#fff;color:#111;font-size:.6875rem;font-weight:700;display:grid;place-items:center;padding:0 4px}
+.cartbtn .amt{font-weight:700;font-size:.9375rem;font-variant-numeric:tabular-nums;line-height:1.1;text-align:start}
+.cartbtn .bar{display:block;width:92px;height:5px;border-radius:99px;background:rgba(255,255,255,.22);margin-top:5px;overflow:hidden}
+.cartbtn .bar i{display:block;height:100%;width:0;background:var(--y);border-radius:99px;transition:width .4s cubic-bezier(.2,.8,.2,1)}
+.cartbtn.pop{animation:pop .4s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pop{40%{transform:scale(1.12)}}
+
+.toast{position:fixed;z-index:9;top:calc(78px + env(safe-area-inset-top));left:50%;transform:translate(-50%,-16px);opacity:0;background:#fff;color:#111;font-weight:600;font-size:.9375rem;padding:9px 16px;border-radius:99px;pointer-events:none;transition:opacity .2s,transform .3s cubic-bezier(.2,.9,.3,1.2);white-space:nowrap;max-width:92vw}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast.bad{background:var(--bad);color:#fff}
+
+.coach{position:absolute;z-index:5;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.55);pointer-events:none;transition:opacity .35s}
+.coach.off{opacity:0}
+.coach div{text-align:center;display:grid;gap:14px;justify-items:center}
+.coach .hand{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.9);animation:hand 1.6s cubic-bezier(.5,0,.3,1) infinite}
+@keyframes hand{0%{transform:translateX(-46px);opacity:0}25%{opacity:1}75%{opacity:1}100%{transform:translateX(70px);opacity:0}}
+.coach b{font-size:1.375rem;font-weight:700}
+.coach span{color:var(--muted);font-size:.9375rem}
+
+.end{display:grid;place-items:center;padding:24px;text-align:center;background:radial-gradient(90% 60% at 50% 30%,#3a2c05,#000 70%)}
+.end h2{font-size:2rem;letter-spacing:-.03em;line-height:1.1}
+.end p{color:var(--muted);margin:10px 0 22px}
+.cta{background:var(--y);color:#1a1300;font-weight:700;font-size:1.0625rem;padding:15px 26px;border-radius:99px;width:100%;transition:transform .1s ease-out}
+.cta:disabled{opacity:.4}
+
+.scrim{position:fixed;z-index:10;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .3s}
+.sheet{position:fixed;z-index:11;inset-inline:0;bottom:0;max-height:86%;display:flex;flex-direction:column;background:#1c1c1e;border-radius:26px 26px 0 0;padding:10px 18px calc(18px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .42s cubic-bezier(.2,.9,.25,1)}
+.open .scrim{opacity:1;pointer-events:auto}
+.open .sheet{transform:none}
+.grab{width:40px;height:5px;border-radius:99px;background:rgba(255,255,255,.25);margin:0 auto 12px}
+.sheet h3{font-size:1.375rem;letter-spacing:-.02em;display:flex;justify-content:space-between;align-items:center}
+.sheet h3 button{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center}
+.sheet h3 svg{width:18px;height:18px}
+.sub{color:var(--muted);font-size:.875rem;margin:2px 0 12px}
+.items{flex:1;min-height:60px;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+.item{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.06);border-radius:16px;padding:8px 10px}
+.item i{flex:none;width:52px;height:52px;border-radius:12px;background:#333 center/cover}
+.item b{flex:1;font-weight:600;font-size:.9375rem;line-height:1.25}
+.item span{font-weight:700;font-variant-numeric:tabular-nums}
+.item button{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center}
+.item button svg{width:15px;height:15px}
+.empty{color:var(--muted);text-align:center;padding:26px 0}
+.sum{margin:14px 0;display:grid;gap:8px}
+.sum div{display:flex;justify-content:space-between;font-size:.9375rem}
+.sum .tot{font-size:1.125rem;font-weight:700}
+.sum .free{color:var(--ok);font-weight:600}
+.big{height:8px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
+.big i{display:block;height:100%;width:0;background:var(--y);border-radius:99px;transition:width .4s cubic-bezier(.2,.8,.2,1)}
+.done{text-align:center;padding:18px 0 6px;display:none}
+.done b{display:block;font-size:1.5rem;letter-spacing:-.02em}
+.done span{color:var(--muted);font-size:.875rem}
+.sheet.won .done{display:block}
+.sheet.won .cta,.sheet.won .items,.sheet.won .sum{display:none}
+.demo{font-size:.75rem;color:var(--muted);text-align:center;margin-top:10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="brand">פיד ההשקה<small>חומרי בניין וכלים · הדגמה</small></div>
+  <button class="cartbtn" id="cartBtn" aria-label="פתיחת סל ההגרלה">
+    <span><span class="amt" id="amt">₪0 / ₪250</span><span class="bar"><i id="bar"></i></span></span>
+    <span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.5 11h10l2-8H6.5"/><circle cx="9" cy="19" r="1.3"/><circle cx="17" cy="19" r="1.3"/></svg><span class="n" id="cnt">0</span></span>
+  </button>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<main id="feed" aria-label="פיד מוצרים"></main>
+
+<div class="scrim" id="scrim"></div>
+<section class="sheet" id="sheet" aria-label="סל ההגרלה">
+  <div class="grab"></div>
+  <h3>סל ההגרלה <button id="closeSheet" aria-label="סגירה"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h3>
+  <p class="sub">ממלאים סל עד ₪250. זוכה אחד מקבל את כל הסל במשלוח חינם.</p>
+  <div class="items" id="items"></div>
+  <div class="sum">
+    <div class="big"><i id="bigBar"></i></div>
+    <div><span>נשאר למלא</span><span id="left">₪250</span></div>
+    <div><span>משלוח</span><span class="free">חינם לזוכה</span></div>
+    <div class="tot"><span>שווי הסל</span><span id="total">₪0</span></div>
+  </div>
+  <button class="cta" id="enter" disabled>כניסה להגרלה</button>
+  <div class="done"><b>הסל שלך בהגרלה</b><span>כאן יופיע טופס שם וטלפון. זו הדגמה, שום דבר לא נשלח.</span></div>
+  <p class="demo">סרטוני דוגמה מיוטיוב. שמות המוצרים והמחירים להמחשה בלבד.</p>
+</section>
+
+<script>
+const LIMIT=250;
+const P=[
+ {id:'cnSw8pcyzgQ',name:'רולר 9 אינץ׳ עם מגש',desc:'כיסוי אחיד לקירות וצבע אקרילי.',price:39,cat:'צבע'},
+ {id:'C8DCZaVjyqw',name:'צבע אקרילי לבן 5 ליטר',desc:'לקירות פנים, מספיק לחדר ממוצע.',price:89,cat:'צבע'},
+ {id:'aC7olb5aQDk',name:'סט 3 שרוולי רולר',desc:'שלושה אורכי סיב, לקיר חלק ולמחוספס.',price:29,cat:'צבע'},
+ {id:'Wcd84VOuhUM',name:'מברגה נטענת 12V',desc:'כולל סוללה, מטען ומזוודה.',price:199,cat:'כלי עבודה'},
+ {id:'Vf0yecYWBQY',name:'שפכטל מוכן 5 ק״ג',desc:'להחלקת קירות לפני צבע.',price:35,cat:'חומרי גמר'},
+ {id:'HjAZMb7Xz-g',name:'אקדח סיליקון ושפופרת',desc:'לאיטום אמבטיה, כיור וחלונות.',price:32,cat:'איטום'},
+ {id:'sriWk5lsvug',name:'ערכת כלי בית 40 חלקים',desc:'הבסיס לכל תיקון קטן בבית.',price:129,cat:'כלי עבודה'},
+ {id:'YPeCitQWayk',name:'סיליקון סניטרי שקוף',desc:'עמיד לעובש, למקלחת ולמטבח.',price:19,cat:'איטום'},
+ {id:'xFhHmRWNN-w',name:'רולר לקיר מחוספס',desc:'סיב ארוך לשליכט ולקירות חוץ.',price:34,cat:'צבע'}
+];
+const $=i=>document.getElementById(i),thumb=id=>'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg';
+const feed=$('feed');
+let cart=[];try{cart=(JSON.parse(localStorage.getItem('feedCart'))||[]).filter(i=>P.some(p=>p.id===i))}catch(e){}
+const total=()=>cart.reduce((s,i)=>s+P.find(p=>p.id===i).price,0);
+
+/* בניית הפיד */
+feed.innerHTML=P.map((p,k)=>`<article class="slide" data-k="${k}">
+ <div class="card">
+  <div class="vid" style="background-image:url(${thumb(p.id)})"><div class="ph"></div></div>
+  <div class="stamp">לסל</div>
+  <div class="info"><span class="tag">${p.cat}</span><h2>${p.name}</h2><p>${p.desc}</p>
+   <div class="price"><b>₪${p.price}</b><span>מחיר להמחשה</span></div>
+   <span class="swipe">החלק ימינה לסל <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+   <br><a class="yt" href="https://www.youtube.com/watch?v=${p.id}">הסרטון לא נטען כאן. צפייה ביוטיוב</a></div>
+  <div class="touch"></div>
+ </div>
+ <div class="acts">
+  <button class="add" aria-label="הוספה לסל"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><small class="addl">לסל</small>
+  <button class="mute" aria-label="קול"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="x" d="M17 9l4 6M21 9l-4 6"/></svg></button>
+ </div>
+ ${k===0?'<div class="coach" id="coach"><div><span class="hand"></span><b>ימינה = לסל ההגרלה</b><span>למעלה = הסרטון הבא</span></div></div>':''}
+</article>`).join('')+`<article class="slide end"><div><h2>זה הכול להיום</h2><p>סל עד ₪250, זוכה אחד, משלוח חינם.</p><button class="cta" id="endCta">לסל ההגרלה</button></div></article>`;
+const slides=[...feed.querySelectorAll('.slide[data-k]')];
+
+/* סל */
+let tt;function toast(t,bad){const el=$('toast');el.textContent=t;el.className='toast on'+(bad?' bad':'');clearTimeout(tt);tt=setTimeout(()=>el.className='toast',1900)}
+function render(pop){const t=total();try{localStorage.setItem('feedCart',JSON.stringify(cart))}catch(e){}
+ $('amt').textContent='₪'+t+' / ₪'+LIMIT;$('cnt').textContent=cart.length;$('bar').style.width=$('bigBar').style.width=(t/LIMIT*100)+'%';
+ $('left').textContent='₪'+(LIMIT-t);$('total').textContent='₪'+t;$('enter').disabled=!cart.length;
+ $('items').innerHTML=cart.length?cart.map(i=>{const p=P.find(p=>p.id===i);return `<div class="item"><i style="background-image:url(${thumb(i)})"></i><b>${p.name}</b><span>₪${p.price}</span><button data-rm="${i}" aria-label="הסרה"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`}).join(''):'<p class="empty">הסל ריק. החלק ימינה על מוצר כדי להוסיף.</p>';
+ slides.forEach(s=>{const inC=cart.includes(P[s.dataset.k].id);s.querySelector('.add').classList.toggle('in',inC);s.querySelector('.addl').textContent=inC?'בסל':'לסל';
+  s.querySelector('.add svg').innerHTML=inC?'<path d="M5 12.5l4.5 4.5L19 7.5"/>':'<path d="M12 5v14M5 12h14"/>';const tg=s.querySelector('.tag');tg.classList.toggle('in',inC);tg.textContent=inC?'בסל שלך':P[s.dataset.k].cat});
+ if(pop){const b=$('cartBtn');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}}
+function canAdd(p){if(cart.includes(p.id)){toast('כבר בסל');return false}
+ if(total()+p.price>LIMIT){toast('חורג מהסל. נשארו ₪'+(LIMIT-total()),true);return false}return true}
+function add(p){cart.push(p.id);$('sheet').classList.remove('won');render(true);toast(p.name+' נוסף לסל');if(navigator.vibrate)try{navigator.vibrate(12)}catch(e){}}
+$('items').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b){cart=cart.filter(i=>i!==b.dataset.rm);render()}});
+const openSheet=o=>document.body.classList.toggle('open',o);
+$('cartBtn').onclick=()=>openSheet(true);$('endCta').onclick=()=>openSheet(true);$('scrim').onclick=$('closeSheet').onclick=()=>openSheet(false);
+$('enter').onclick=()=>$('sheet').classList.add('won');
+
+/* נגן: רק הסרטון שבמסך פעיל */
+let player=null,muted=true,active=-1,apiReady=false;
+const tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';document.head.append(tag);
+window.onYouTubeIframeAPIReady=()=>{apiReady=true;play(active)};
+function play(k){if(k<0||!apiReady)return;const s=slides[k];if(!s)return;
+ if(player){try{player.destroy()}catch(e){}player=null}
+ slides.forEach(x=>{const v=x.querySelector('.vid');if(!v.querySelector('.ph'))v.insertAdjacentHTML('afterbegin','<div class="ph"></div>');v.querySelectorAll('iframe').forEach(f=>f.remove())});
+ const id=P[k].id;
+ player=new YT.Player(s.querySelector('.ph'),{videoId:id,width:'100%',height:'100%',host:'https://www.youtube-nocookie.com',
+  playerVars:{autoplay:1,mute:1,controls:0,playsinline:1,loop:1,playlist:id,rel:0,modestbranding:1,fs:0,disablekb:1,iv_load_policy:3},
+  events:{onReady:e=>{muted?e.target.mute():e.target.unMute();e.target.playVideo()},onError:()=>s.classList.add('novid')}})}
+function setMute(m){muted=m;if(player&&player.mute)try{m?player.mute():player.unMute()}catch(e){}
+ document.querySelectorAll('.mute .x').forEach(x=>x.style.display=m?'':'none');}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.target.dataset.k!==undefined){const k=+e.target.dataset.k;if(k!==active){active=k;play(k)}}
+ else if(e.isIntersecting&&player){try{player.pauseVideo()}catch(x){}active=-1}}),{root:feed,threshold:.7});
+feed.querySelectorAll('.slide').forEach(s=>io.observe(s));
+
+/* מחוות: מעקב 1:1 אחרי האצבע, הכרעה לפי מהירות והיטל, חזרה קפיצית */
+const project=v=>(v/1000)*.99/(1-.99);            /* px/s → מרחק נוסף */
+const rubber=(x,d)=>(x*d*.5)/(d+.5*Math.abs(x));
+slides.forEach(s=>{const k=+s.dataset.k,p=P[k],card=s.querySelector('.card'),stamp=s.querySelector('.stamp'),t=s.querySelector('.touch');
+ let sx,sy,dx,mode,hist;
+ const set=x=>{card.style.transform=x?'translateX('+x+'px) rotate('+(x*.035)+'deg)':'';stamp.style.opacity=Math.max(0,Math.min(1,x/110))};
+ const back=()=>{card.classList.add('back');set(0);setTimeout(()=>card.classList.remove('back'),460)};
+ function commit(){if(!canAdd(p)){back();return}
+  card.classList.add('fly');card.style.transform='translateX('+(innerWidth*1.25)+'px) rotate(18deg)';stamp.style.opacity=1;
+  setTimeout(()=>{add(p);const nx=s.nextElementSibling;if(nx)nx.scrollIntoView({behavior:'smooth',block:'start'});
+   setTimeout(()=>{card.classList.remove('fly');set(0)},380)},300)}
+ t.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;dx=0;mode=null;hist=[[e.timeStamp,e.clientX]];card.classList.remove('back','fly');const c=$('coach');if(c)c.classList.add('off')});
+ t.addEventListener('pointermove',e=>{if(sx==null)return;const mx=e.clientX-sx,my=e.clientY-sy;
+  if(!mode){if(Math.abs(mx)<10&&Math.abs(my)<10)return;mode=Math.abs(mx)>Math.abs(my)?'x':'y';if(mode==='x')try{t.setPointerCapture(e.pointerId)}catch(x){}}
+  if(mode!=='x')return;dx=mx>0?mx:-rubber(-mx,innerWidth)*.5;set(dx);hist.push([e.timeStamp,e.clientX]);if(hist.length>5)hist.shift()});
+ const end=e=>{if(sx==null)return;const was=mode,moved=dx;sx=null;
+  if(was==='x'){const a=hist[0],b=hist[hist.length-1],v=b[0]>a[0]?(b[1]-a[1])/(b[0]-a[0])*1000:0;
+   if(moved>0&&moved+project(v)>innerWidth*.5)commit();else back()}
+  else if(!was&&e.type==='pointerup')setMute(!muted)};
+ t.addEventListener('pointerup',end);t.addEventListener('pointercancel',end);
+ s.querySelector('.add').onclick=()=>{if(cart.includes(p.id)){cart=cart.filter(i=>i!==p.id);render();toast('הוסר מהסל')}else commit()};
+ s.querySelector('.mute').onclick=()=>setMute(!muted)});
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'&&active>=0)slides[active].querySelector('.add').click();
+ if(e.key==='Escape')openSheet(false)});
+setTimeout(()=>{const c=$('coach');if(c)c.classList.add('off')},4200);
+render();
+</script>
+</body>
+</html>
