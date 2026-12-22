@@ -150,32 +150,31 @@ main,body{--sq:4px}
 .btn{border-radius:var(--sq)!important}
 h2{font-weight:500!important;letter-spacing:-.035em!important;line-height:1!important}
 h2 .l2{font-weight:300!important}
-.dh{padding:0;display:grid;min-height:100svh;background:var(--bg)}
-.dh .pics{position:relative;height:56svh;overflow:hidden;background:#d9c9b8}
+.dh{position:relative;padding:0;min-height:100svh;display:flex;align-items:flex-end;background:#1A0609;color:#fff;overflow:hidden}
+.dh .pics{position:absolute;inset:0;height:auto;background:#2a1a14}
 .dh .pics img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 1.6s ease,transform 8s linear}
 .dh .pics img.on{opacity:1;transform:scale(1)}
-.dh .pics .cap{position:absolute;inset:auto 0 0;padding:14px var(--pad);color:#fff;font-size:13px;background:linear-gradient(to top,rgba(0,0,0,.45),transparent)}
-.dh .tx{padding:28px var(--pad) 36px;display:flex;flex-direction:column;justify-content:center}
-.dh .now{display:flex;align-items:center;gap:10px;font-size:14.5px;color:var(--mute)}
-.dh .now i{width:9px;height:9px;border-radius:50%;background:#2E9E5B;flex:none}
-.dh .now.closed i{background:#B0A5A0}
-.dh h1{font-weight:500;font-size:clamp(44px,6vw,86px);line-height:.98;letter-spacing:-.045em;margin:18px 0 0;color:var(--ink)}
-.dh h1 span{display:block;color:var(--acc);font-weight:300}
-.dh .sub{margin-top:18px;font-size:clamp(17px,1.5vw,20px);max-width:38ch;color:var(--ink)}
-.dh .ask{margin-top:30px;font-size:15px;font-weight:500;color:var(--acc2)}
-.dh .qchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.dh .qchips a{padding:12px 16px;background:var(--card);border-radius:var(--sq);font-size:15.5px;transition:background .2s,color .2s}
-.dh .qchips a:hover{background:var(--acc);color:#fff}
-@media (min-width:900px){.dh{grid-template-columns:1fr 1.05fr}.dh .pics{height:100svh;order:2}.dh .tx{padding:120px var(--pad) 60px}}
+.dh .pics::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(20,6,10,.88) 0%,rgba(20,6,10,.55) 45%,rgba(20,6,10,.15) 75%,rgba(20,6,10,.35) 100%)}
+.dh .pics .cap{position:absolute;z-index:2;inset:auto auto 14px var(--pad);left:var(--pad);right:auto;width:auto;padding:0;color:rgba(255,255,255,.7);font-size:12.5px;background:none}
+.dh .tx{position:relative;z-index:2;width:100%;max-width:1180px;margin:0 auto;padding:120px var(--pad) clamp(44px,7vh,80px)}
+.dh .now{display:inline-flex;align-items:center;gap:10px;font-size:14.5px;color:#fff;background:rgba(255,255,255,.14);padding:7px 14px;border-radius:999px;backdrop-filter:blur(6px)}
+.dh .now i{width:9px;height:9px;border-radius:50%;background:#3DD47A;flex:none}
+.dh .now.closed i{background:#C9BFBB}
+.dh h1{font-weight:500;font-size:clamp(46px,7vw,110px);line-height:.98;letter-spacing:-.045em;margin:18px 0 0;color:#fff;max-width:12ch}
+.dh h1 span{display:block;color:#F9A55A;font-weight:300}
+.dh .sub{margin-top:18px;font-size:clamp(17px,1.5vw,21px);max-width:40ch;color:rgba(255,255,255,.9)}
+.dh .ask{margin-top:28px;font-size:15px;font-weight:500;color:#F9A55A}
+.dh .qchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;max-width:760px}
+.dh .qchips a{padding:12px 16px;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:var(--sq);font-size:15.5px;backdrop-filter:blur(6px);transition:background .2s,color .2s}
+.dh .qchips a:hover{background:#F78B29;border-color:#F78B29;color:#1A0508}
 
 .strip{padding:0;background:var(--acc);color:#fff}
-.strip .wrap{display:grid;grid-template-columns:repeat(2,1fr)}
-.strip div{padding:22px 4px;display:grid;gap:2px}
-.strip b{font-weight:300;font-size:clamp(30px,3.6vw,46px);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.strip .wrap{display:grid;grid-template-columns:repeat(2,1fr);gap:0 12px;padding-top:22px;padding-bottom:20px}
+.strip div{padding:10px 0;display:grid;gap:4px;align-content:start}
+.strip b{font-weight:300;font-size:clamp(30px,3.6vw,48px);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;direction:ltr;text-align:right}
 .strip span{font-size:14px;color:rgba(255,255,255,.78)}
-.strip .heb{grid-column:1/-1;padding:0 4px 18px;font-size:14px;color:rgba(255,255,255,.78)}
-@media (min-width:900px){.strip .wrap{grid-template-columns:repeat(4,1fr) 1.2fr;align-items:center}.strip .heb{grid-column:auto;padding:0}}
-
+.strip .heb{grid-column:1/-1;margin-top:10px;padding-top:14px;border-top:1px solid rgba(255,255,255,.16);font-size:14px;color:rgba(255,255,255,.78);text-align:center}
+@media (min-width:900px){.strip .wrap{grid-template-columns:repeat(4,1fr)}}
 .cc{background:var(--bg)}
 .cc h2{font-size:clamp(40px,6vw,84px)}
 .tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:36px calc(var(--pad)*-1) 0;padding:0 var(--pad)}
@@ -245,7 +244,7 @@ h2 .l2{font-weight:300!important}
 </style>
 
 <section class="dh" id="hero">
-  <div class="pics" id="heroPh"><img class="on" src="img/masada-hd.webp" alt="" fetchpriority=high><img class="" src="img/deadsea-hd.webp" alt="" loading=lazy><img class="" src="img/einbokek.webp" alt="" loading=lazy><div class="cap">מצדה · ים המלח · עין בוקק</div></div>
+  <div class="pics" id="heroPh"><img class="on" src="img/masada-hd.webp" alt="" fetchpriority=high><img class="" src="img/deadsea-hd.webp" alt="" loading=lazy><img class="" src="img/masada-drone.webp" alt="" loading=lazy><div class="cap">מצדה · ים המלח · טקס בבית הכנסת העתיק במצדה</div></div>
   <div class="tx">
     <div class="now rv" id="nowS"><i></i><span id="nowT">בית חב״ד ים המלח ומצדה</span></div>
     <h1 class="rv" style="--d:1">הבית שלך<span>במקום הנמוך בעולם.</span></h1>
@@ -261,7 +260,7 @@ h2 .l2{font-weight:300!important}
     <div><b id="tMin">—</b><span>מנחה ומעריב היום</span></div>
     <div><b id="tCandle">—</b><span id="tCandleL">הדלקת נרות בשישי</span></div>
     <div><b dir="ltr">8–20</b><span>פתוח א׳–ה׳ · קפה חינם</span></div>
-    <span class="heb"><span id="tHeb"></span>קניון פטרה, קומה שנייה · עין בוקק</span>
+    <p class="heb"><span id="tHeb"></span> · קניון פטרה, קומה שנייה · עין בוקק</p>
   </div>
 </section>
 
@@ -692,7 +691,7 @@ const now=new Date();const z=new Zmanim(loc,now,false);document.getElementById('
 const d=new Date(now);d.setDate(d.getDate()+((5-d.getDay()+7)%7));const zf=new Zmanim(loc,d,false);
 document.getElementById('tCandle').textContent=f(new Date(zf.sunset().getTime()-30*60000));
 try{const hd=new HDate(now);let par='';try{const {Sedra}=window.hebcal;const sat=new Date(d);sat.setDate(sat.getDate()+1);const se=new Sedra(new HDate(sat).getFullYear(),true);const r=se.lookup(new HDate(sat));if(r&&r.parsha)par=' · פרשת '+r.parsha.map(x=>window.hebcal.Locale.gettext(x,'he')).join('־')}catch(_){}
- document.getElementById('tHeb').textContent=(hd.renderGematriya()+par).replace(/[\u0591-\u05C7]/g,'')+'. '}catch(_){}
+ document.getElementById('tHeb').textContent=(hd.renderGematriya()+par).replace(/[\u0591-\u05C7]/g,'')}catch(_){}
 const dw=now.getDay();if(dw===5||dw===6)document.getElementById('tCandleL').textContent=dw===5?'הדלקת נרות היום':'הדלקת נרות – שישי הבא';
 if(dw===5||dw===6){document.getElementById('tMin').closest('div').querySelector('span').textContent='בשבת בית חב״ד סגור'}
 }catch(e){}}
