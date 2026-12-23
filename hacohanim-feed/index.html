@@ -114,10 +114,37 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .sheet.won .done{display:block}
 .sheet.won .cta,.sheet.won .items,.sheet.won .sum{display:none}
 .demo{font-size:.75rem;color:var(--muted);text-align:center;margin-top:10px}
+.intro{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;justify-content:space-between;gap:18px;padding:calc(34px + env(safe-area-inset-top)) 24px calc(26px + env(safe-area-inset-bottom));background:radial-gradient(110% 55% at 85% 0%,rgba(255,194,51,.3),transparent 62%),radial-gradient(90% 45% at 0% 70%,rgba(47,209,122,.16),transparent 65%),#0d0d0f;transition:transform .6s cubic-bezier(.6,0,.2,1),opacity .45s ease .1s}
+.intro.gone{transform:translateY(-100%);opacity:0;pointer-events:none}
+.intro .ey{font-weight:600;font-size:.9375rem;color:var(--y);animation:up .6s both}
+.intro h1{font-size:min(21vw,12vh,8rem);line-height:.94;letter-spacing:-.045em;font-weight:700;margin-top:10px}
+.intro h1 span{display:block;animation:up .75s cubic-bezier(.2,.8,.2,1) both}
+.intro h1 span:nth-child(1){animation-delay:.08s}.intro h1 span:nth-child(2){animation-delay:.18s}.intro h1 span:nth-child(3){animation-delay:.3s;color:var(--y)}
+.intro .lead{font-size:1.25rem;line-height:1.35;font-weight:500;animation:up .7s .5s both}
+.intro ol{margin:0;padding:0;list-style:none;display:grid;gap:8px;animation:up .7s .65s both}
+.intro li{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.07);border-radius:16px;padding:11px 14px;font-size:1rem}
+.intro li b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--y);color:#1a1300;display:grid;place-items:center;font-weight:700}
+.intro .cta{animation:up .7s .85s both}
+.intro small{display:block;text-align:center;color:var(--muted);font-size:.75rem;margin-top:10px}
+@keyframes up{from{opacity:0;transform:translateY(28px)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+
+<section class="intro" id="intro" aria-label="הגרלת השומרון 2027">
+  <div>
+    <p class="ey">הכהנים · חומרי בניין וכלים</p>
+    <h1><span>הגרלת</span><span>השומרון</span><span>2027</span></h1>
+  </div>
+  <p class="lead">ממלאים את סל הקניות ב׳כהנים׳ ונכנסים להגרלה על כל הסל.</p>
+  <ol>
+    <li><b>1</b>מחליקים בין סרטוני המוצרים</li>
+    <li><b>2</b>ימינה = לסל, עד ₪250</li>
+    <li><b>3</b>נכנסים להגרלה. הזוכה מקבל את הסל במשלוח חינם</li>
+  </ol>
+  <div><button class="cta" id="startBtn">לפיד ההגרלה</button><small>הדגמה. ההגרלה, המוצרים והמחירים להמחשה בלבד.</small></div>
+</section>
 
 <div class="top">
   <div class="brand">פיד ההשקה<small>עשה זאת בעצמך · הדגמה</small></div>
@@ -204,12 +231,12 @@ $('enter').onclick=()=>$('sheet').classList.add('won');
 
 /* נגן: וידאו מקומי. הנוכחי מתנגן, השכנים נטענים מראש. קול פועל כברירת מחדל ונדלק בנגיעה הראשונה (דפדפנים חוסמים קול לפני נגיעה) */
 const vids=slides.map(s=>s.querySelector('video'));
-let muted=false,unlocked=false,justUnlocked=false,active=-1;
+let muted=false,unlocked=false,justUnlocked=false,active=-1,started=false;
 const quiet=()=>muted||!unlocked;
 vids.forEach((v,k)=>{const s=slides[k];
  v.addEventListener('waiting',()=>{if(k===active)s.classList.add('loading')});
  ['playing','canplay'].forEach(ev=>v.addEventListener(ev,()=>s.classList.remove('loading')))});
-function playActive(){const v=vids[active];if(!v)return;v.muted=quiet();const pr=v.play();
+function playActive(){const v=vids[active];if(!v||!started)return;v.muted=quiet();const pr=v.play();
  if(pr&&pr.catch)pr.catch(()=>{v.muted=true;v.play().catch(()=>{})})}
 function activate(k){active=k;vids.forEach((v,i)=>{if(i!==k){v.pause();slides[i].classList.remove('loading')}
   if(Math.abs(i-k)<=1&&v.preload!=='auto')v.preload='auto'});
@@ -245,7 +272,7 @@ slides.forEach(s=>{const k=+s.dataset.k,p=P[k],card=s.querySelector('.card'),sta
  s.querySelector('.mute').onclick=()=>{if(!justUnlocked)setMute(!muted)}});
 addEventListener('keydown',e=>{if(e.key==='ArrowRight'&&active>=0)slides[active].querySelector('.add').click();
  if(e.key==='Escape')openSheet(false)});
-setTimeout(()=>{const c=$('coach');if(c)c.classList.add('off')},4200);
+$('startBtn').onclick=()=>{started=true;unlocked=true;$('intro').classList.add('gone');playActive();sound();setTimeout(()=>{const c=$('coach');if(c)c.classList.add('off')},4200)};
 render();
 </script>
 </body>
